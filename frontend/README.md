@@ -1,5 +1,7 @@
-# Vue 3 + TypeScript + Vite
+# 课程工作台前端
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Vue 3、TypeScript 和 Vite 实现登录注册、智能问答、个人资料库、任务与回答偏好界面。首次演示请从[仓库根目录](../README.md)启动，临时预览脚本会同时启动 API 和前端。
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+在本目录执行 `npm.cmd ci` 安装依赖，`npm.cmd run build` 先运行 vue-tsc，再构建到 dist。部署需保留整个目录，包括 PDF.js 的字体、字符映射、许可证和工作线程。构建产物使用同源的 /api。
+
+独立开发时，先按[部署文档](../docs/数据库初始化与部署验收.md)启动本机后端。执行 `npm.cmd run dev -- --host 127.0.0.1 --port 5173 --strictPort`，默认将 /api 转发至 127.0.0.1:5000。临时演示脚本自动指定对应的本机 Flask 端口，使用独立的开发缓存。请勿在正式账号运行 tests 目录下的浏览器验收脚本。

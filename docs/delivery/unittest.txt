@@ -1,0 +1,499 @@
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+test_allowed_preflight_and_jwt_still_required (tests.test_app_setup.ApplicationTests.test_allowed_preflight_and_jwt_still_required) ... ok
+test_http_errors_keep_protocol_headers_and_json (tests.test_app_setup.ApplicationTests.test_http_errors_keep_protocol_headers_and_json) ... ok
+test_other_origins_and_non_api_paths_receive_no_permission (tests.test_app_setup.ApplicationTests.test_other_origins_and_non_api_paths_receive_no_permission) ... ok
+test_unexpected_failure_rolls_back_without_disclosing_details (tests.test_app_setup.ApplicationTests.test_unexpected_failure_rolls_back_without_disclosing_details) ... ok
+test_dotenv_defaults_and_environment_priority (tests.test_app_setup.ConfigurationTests.test_dotenv_defaults_and_environment_priority) ... ok
+test_explicit_config_skips_dotenv_and_disables_cors_by_default (tests.test_app_setup.ConfigurationTests.test_explicit_config_skips_dotenv_and_disables_cors_by_default) ... ok
+test_invalid_config_fails_before_connecting (tests.test_app_setup.ConfigurationTests.test_invalid_config_fails_before_connecting) ... ok
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+test_body_replacement_and_delete (tests.test_chunk_embeddings.EmbeddingTests.test_body_replacement_and_delete) ... ok
+test_concurrent_rename_and_write (tests.test_chunk_embeddings.EmbeddingTests.test_concurrent_rename_and_write) ... ok
+test_database_constraints (tests.test_chunk_embeddings.EmbeddingTests.test_database_constraints) ... ok
+test_invalid_update_rolls_back (tests.test_chunk_embeddings.EmbeddingTests.test_invalid_update_rolls_back) ... ok
+test_local_model_roundtrip (tests.test_chunk_embeddings.EmbeddingTests.test_local_model_roundtrip) ... ok
+test_migration_roundtrip (tests.test_chunk_embeddings.EmbeddingTests.test_migration_roundtrip) ... INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade af173bc2d1ef -> 9f4b2c73a8de, Allow multiple user-written memories while preserving existing shortcuts.
+INFO  [alembic.runtime.migration] Running downgrade 9f4b2c73a8de -> 5cd7b4f271aa, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running downgrade 5cd7b4f271aa -> 316d1e9766b5, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+ok
+test_noop_rename_and_late_write (tests.test_chunk_embeddings.EmbeddingTests.test_noop_rename_and_late_write) ... ok
+test_owner_version_and_repeat_write (tests.test_chunk_embeddings.EmbeddingTests.test_owner_version_and_repeat_write) ... ok
+test_ambiguity_and_scope (tests.test_conversation.ContextTests.test_ambiguity_and_scope) ... ok
+test_attribute_and_document_reference_keep_scope (tests.test_conversation.ContextTests.test_attribute_and_document_reference_keep_scope) ... ok
+test_explicit_and_new_subject (tests.test_conversation.ContextTests.test_explicit_and_new_subject) ... ok
+test_explicit_metric_takes_priority_over_previous_comparison (tests.test_conversation.ContextTests.test_explicit_metric_takes_priority_over_previous_comparison) ... ok
+test_follow_the_cheaper_option (tests.test_conversation.ContextTests.test_follow_the_cheaper_option) ... ok
+test_grouped_cost_and_followup (tests.test_conversation.ContextTests.test_grouped_cost_and_followup) ... ok
+test_listing_new_subject_does_not_force_the_last_document (tests.test_conversation.ContextTests.test_listing_new_subject_does_not_force_the_last_document) ... ok
+test_named_group_switch_does_not_force_a_source (tests.test_conversation.ContextTests.test_named_group_switch_does_not_force_a_source) ... ok
+test_new_question_drops_unneeded_model_field (tests.test_conversation.ContextTests.test_new_question_drops_unneeded_model_field) ... ok
+test_older_rank_and_topic_switch (tests.test_conversation.ContextTests.test_older_rank_and_topic_switch) ... ok
+test_parallel_followup_needs_unique_field_per_document (tests.test_conversation.ContextTests.test_parallel_followup_needs_unique_field_per_document) ... ok
+test_presentation_clauses_keep_factual_question_and_scope (tests.test_conversation.ContextTests.test_presentation_clauses_keep_factual_question_and_scope) ... ok
+test_same_document_objects (tests.test_conversation.ContextTests.test_same_document_objects) ... ok
+test_semantic_choice_requires_existing_object (tests.test_conversation.ContextTests.test_semantic_choice_requires_existing_object) ... ok
+test_short_property_is_not_an_object (tests.test_conversation.ContextTests.test_short_property_is_not_an_object) ... ok
+test_subject_order_and_previous_attribute (tests.test_conversation.ContextTests.test_subject_order_and_previous_attribute) ... ok
+test_three_subjects_keep_question_order (tests.test_conversation.ContextTests.test_three_subjects_keep_question_order) ... ok
+test_untrusted_model_cannot_add_evidence (tests.test_conversation.ContextTests.test_untrusted_model_cannot_add_evidence) ... ok
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+test_account_tamper_expiry (tests.test_conversation.ConversationApiTests.test_account_tamper_expiry) ... ok
+test_changed_previous_source (tests.test_conversation.ConversationApiTests.test_changed_previous_source) ... ok
+test_client_history_rejected (tests.test_conversation.ConversationApiTests.test_client_history_rejected) ... ok
+test_failed_focus_separate_from_citations (tests.test_conversation.ConversationApiTests.test_failed_focus_separate_from_citations) ... ok
+test_retrieve_again_and_keep_original_api (tests.test_conversation.ConversationApiTests.test_retrieve_again_and_keep_original_api) ... ok
+test_unbound_listing_and_changed_second_citation (tests.test_conversation.ConversationApiTests.test_unbound_listing_and_changed_second_citation) ... ok
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+test_account_boundary_and_lifecycle (tests.test_custom_memory.CustomMemoryTests.test_account_boundary_and_lifecycle) ... ok
+test_failed_model_preserves_answer (tests.test_custom_memory.CustomMemoryTests.test_failed_model_preserves_answer) ... ok
+test_interpret_then_coach (tests.test_custom_memory.CustomMemoryTests.test_interpret_then_coach) ... ok
+test_invalid_duplicate_and_limit (tests.test_custom_memory.CustomMemoryTests.test_invalid_duplicate_and_limit) ... ok
+test_only_presentation_changes (tests.test_custom_memory.CustomMemoryTests.test_only_presentation_changes) ... ok
+test_shortcut_priority (tests.test_custom_memory.CustomMemoryTests.test_shortcut_priority) ... ok
+test_date_quiz_does_not_repeat_mask_or_lose_name (tests.test_custom_memory.CustomStyleTests.test_date_quiz_does_not_repeat_mask_or_lose_name) ... ok
+test_limits_on_study_note (tests.test_custom_memory.CustomStyleTests.test_limits_on_study_note) ... ok
+test_local_semantics (tests.test_custom_memory.CustomStyleTests.test_local_semantics) ... ok
+test_source_and_conflict (tests.test_custom_memory.CustomStyleTests.test_source_and_conflict) ... ok
+test_validate_output (tests.test_custom_memory.CustomStyleTests.test_validate_output) ... ok
+test_admin_script_refuses_existing_target (tests.test_deployment.DeploymentTests.test_admin_script_refuses_existing_target) ... ok
+test_basic_preview_skips_model (tests.test_deployment.DeploymentTests.test_basic_preview_skips_model) ... INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+ok
+test_concurrent_seed_only_returns_one_login (tests.test_deployment.DeploymentTests.test_concurrent_seed_only_returns_one_login) ... INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+ok
+test_existing_account_not_claimed (tests.test_deployment.DeploymentTests.test_existing_account_not_claimed) ... INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+ok
+test_failed_last_insert_rolls_back_entire_sample (tests.test_deployment.DeploymentTests.test_failed_last_insert_rolls_back_entire_sample) ... INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+ok
+test_schema_export_tracks_migrations (tests.test_deployment.DeploymentTests.test_schema_export_tracks_migrations) ... ok
+test_seed_refuses_wrong_revision (tests.test_deployment.DeploymentTests.test_seed_refuses_wrong_revision) ... INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+ok
+test_sql_install_as_normal_owner_and_repeat (tests.test_deployment.DeploymentTests.test_sql_install_as_normal_owner_and_repeat) ... INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.schemas
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.tables
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.types
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.constraints
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.defaults
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.comments
+INFO  [alembic.ddl.postgresql] Detected sequence named 'task_sources_id_seq' as owned by integer column 'task_sources(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'tasks_id_seq' as owned by integer column 'tasks(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'users_id_seq' as owned by integer column 'users(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'chunks_id_seq' as owned by integer column 'chunks(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'memories_id_seq' as owned by integer column 'memories(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'documents_id_seq' as owned by integer column 'documents(id)', assuming SERIAL and omitting
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+ok
+test_conflicts_and_qualifiers (tests.test_document_scope.ScopeTests.test_conflicts_and_qualifiers) ... ok
+test_limits_anywhere (tests.test_document_scope.ScopeTests.test_limits_anywhere) ... ok
+test_media_scope_depends_on_the_explicit_content (tests.test_document_scope.ScopeTests.test_media_scope_depends_on_the_explicit_content) ... ok
+test_missing_or_ambiguous_and_duplicate_titles (tests.test_document_scope.ScopeTests.test_missing_or_ambiguous_and_duplicate_titles) ... ok
+test_titles_and_attributes (tests.test_document_scope.ScopeTests.test_titles_and_attributes) ... ok
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+test_comparison_needs_every_source (tests.test_document_scope.ScopedApiTests.test_comparison_needs_every_source) ... ok
+test_keyword_promotion_and_prompt_isolation (tests.test_document_scope.ScopedApiTests.test_keyword_promotion_and_prompt_isolation) ... ok
+test_missing_private_or_unembedded_does_not_fall_back (tests.test_document_scope.ScopedApiTests.test_missing_private_or_unembedded_does_not_fall_back) ... ok
+test_postfix_restricts_retrieval_even_on_abstention (tests.test_document_scope.ScopedApiTests.test_postfix_restricts_retrieval_even_on_abstention) ... ok
+test_rename_during_embedding (tests.test_document_scope.ScopedApiTests.test_rename_during_embedding) ... ok
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+test_background_rename_late_result_and_delete (tests.test_embedding_jobs.JobTests.test_background_rename_late_result_and_delete) ... ok
+test_batch_resume_and_user_scope (tests.test_embedding_jobs.JobTests.test_batch_resume_and_user_scope) ... ok
+test_outage_keyword_search_and_cli_recovery (tests.test_embedding_jobs.JobTests.test_outage_keyword_search_and_cli_recovery) ... ok
+test_real_model_automatic_generation (tests.test_embedding_jobs.JobTests.test_real_model_automatic_generation) ... ok
+test_rejected_input_isolated_and_retried (tests.test_embedding_jobs.JobTests.test_rejected_input_isolated_and_retried) ... ok
+test_validate_response (tests.test_embedding_jobs.OllamaTests.test_validate_response) ... ok
+test_version_changed_while_loading (tests.test_embedding_jobs.OllamaTests.test_version_changed_while_loading) ... ok
+test_compare_times_by_value_and_require_both (tests.test_evidence.EvidenceTests.test_compare_times_by_value_and_require_both) ... ok
+test_correction_uses_stage_and_rejects_conflicts (tests.test_evidence.EvidenceTests.test_correction_uses_stage_and_rejects_conflicts) ... ok
+test_incomplete_summary_comparison (tests.test_evidence.EvidenceTests.test_incomplete_summary_comparison) ... ok
+test_no_mixed_or_conditional_arithmetic (tests.test_evidence.EvidenceTests.test_no_mixed_or_conditional_arithmetic) ... ok
+test_penalties_respect_cap_and_preference (tests.test_evidence.EvidenceTests.test_penalties_respect_cap_and_preference) ... ok
+test_choices_and_refundable_deposit_are_not_additive (tests.test_facets.FacetTests.test_choices_and_refundable_deposit_are_not_additive) ... ok
+test_direct_calculation_and_due_are_different (tests.test_facets.FacetTests.test_direct_calculation_and_due_are_different) ... ok
+test_independent_price_guards (tests.test_facets.FacetTests.test_independent_price_guards) ... ok
+test_limits_and_stage (tests.test_facets.FacetTests.test_limits_and_stage) ... ok
+test_match_metrics_not_position (tests.test_facets.FacetTests.test_match_metrics_not_position) ... ok
+test_model_returns_only_existing_evidence (tests.test_facets.FacetTests.test_model_returns_only_existing_evidence) ... ok
+test_price_and_specific_question (tests.test_facets.FacetTests.test_price_and_specific_question) ... ok
+test_same_field_conflicts (tests.test_facets.FacetTests.test_same_field_conflicts) ... ok
+test_schedule_not_duration (tests.test_facets.FacetTests.test_schedule_not_duration) ... ok
+test_score_and_conditions (tests.test_facets.FacetTests.test_score_and_conditions) ... ok
+test_cross_document_citations (tests.test_generation_eval.GenerationEvalTests.test_cross_document_citations) ... ok
+test_frozen_context_and_no_answer_leakage (tests.test_generation_eval.GenerationEvalTests.test_frozen_context_and_no_answer_leakage) ... ok
+test_malformed_and_invalid_ids (tests.test_generation_eval.GenerationEvalTests.test_malformed_and_invalid_ids) ... ok
+test_remove_support_not_question (tests.test_generation_eval.GenerationEvalTests.test_remove_support_not_question) ... ok
+test_saved_runs (tests.test_generation_eval.GenerationEvalTests.test_saved_runs) ... ok
+test_alternative_question_can_recover_exact_excerpt (tests.test_intent.IntentTests.test_alternative_question_can_recover_exact_excerpt) ... ok
+test_cost_comparison (tests.test_intent.IntentTests.test_cost_comparison) ... ok
+test_direction_ignores_names_and_titles (tests.test_intent.IntentTests.test_direction_ignores_names_and_titles) ... ok
+test_followup_cannot_expand_or_replace_draft (tests.test_intent.IntentTests.test_followup_cannot_expand_or_replace_draft) ... ok
+test_inverted_comparison_without_shared_suffix (tests.test_intent.IntentTests.test_inverted_comparison_without_shared_suffix) ... ok
+test_name_retry_keeps_restrictions (tests.test_intent.IntentTests.test_name_retry_keeps_restrictions) ... ok
+test_order_preference_not_part_of_question (tests.test_intent.IntentTests.test_order_preference_not_part_of_question) ... ok
+test_order_recalculated_from_evidence (tests.test_intent.IntentTests.test_order_recalculated_from_evidence) ... ok
+test_question_boundary_keeps_statement_only (tests.test_intent.IntentTests.test_question_boundary_keeps_statement_only) ... ok
+test_recheck_subject_never_fabricates_or_changes_speaker (tests.test_intent.IntentTests.test_recheck_subject_never_fabricates_or_changes_speaker) ... ok
+test_reorder_only_with_unambiguous_independent_evidence (tests.test_intent.IntentTests.test_reorder_only_with_unambiguous_independent_evidence) ... ok
+test_retry_attribute_uses_only_checked_pair (tests.test_intent.IntentTests.test_retry_attribute_uses_only_checked_pair) ... ok
+test_reuse_decision_cannot_bypass_refusal (tests.test_intent.IntentTests.test_reuse_decision_cannot_bypass_refusal) ... ok
+test_review_requires_valid_source_indices (tests.test_intent.IntentTests.test_review_requires_valid_source_indices) ... ok
+test_semantic_duplicate_requires_clear_difference (tests.test_intent.IntentTests.test_semantic_duplicate_requires_clear_difference) ... ok
+test_shared_suffix_keeps_longest_distinct_names (tests.test_intent.IntentTests.test_shared_suffix_keeps_longest_distinct_names) ... ok
+test_simple_lookup_is_not_a_ranking (tests.test_intent.IntentTests.test_simple_lookup_is_not_a_ranking) ... ok
+test_source_is_literal_unique_and_current (tests.test_intent.IntentTests.test_source_is_literal_unique_and_current) ... ok
+test_unverified_limit_never_expands_scope (tests.test_intent.IntentTests.test_unverified_limit_never_expands_scope) ... ok
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+test_concurrent_create_does_not_overwrite (tests.test_memories.MemoryTests.test_concurrent_create_does_not_overwrite) ... ok
+test_disabled_key_still_unique (tests.test_memories.MemoryTests.test_disabled_key_still_unique) ... ok
+test_invalid_inputs_and_rollback (tests.test_memories.MemoryTests.test_invalid_inputs_and_rollback) ... ok
+test_lifecycle_across_sessions (tests.test_memories.MemoryTests.test_lifecycle_across_sessions) ... ok
+test_migration_roundtrip_with_existing_data (tests.test_memories.MemoryTests.test_migration_roundtrip_with_existing_data) ... INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade af173bc2d1ef -> 9f4b2c73a8de, Allow multiple user-written memories while preserving existing shortcuts.
+INFO  [alembic.runtime.migration] Running downgrade 9f4b2c73a8de -> 5cd7b4f271aa, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.schemas
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.tables
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.types
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.constraints
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.defaults
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.comments
+INFO  [alembic.ddl.postgresql] Detected sequence named 'task_sources_id_seq' as owned by integer column 'task_sources(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'tasks_id_seq' as owned by integer column 'tasks(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'users_id_seq' as owned by integer column 'users(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'chunks_id_seq' as owned by integer column 'chunks(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'memories_id_seq' as owned by integer column 'memories(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'documents_id_seq' as owned by integer column 'documents(id)', assuming SERIAL and omitting
+ok
+test_owner_scope_and_multiple_keys (tests.test_memories.MemoryTests.test_owner_scope_and_multiple_keys) ... ok
+test_user_delete_cascades_only_to_own_memories (tests.test_memories.MemoryTests.test_user_delete_cascades_only_to_own_memories) ... ok
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+test_bad_query_and_id (tests.test_memory_api.MemoryApiTests.test_bad_query_and_id) ... ok
+test_commit_failure_rolls_back_all_writes (tests.test_memory_api.MemoryApiTests.test_commit_failure_rolls_back_all_writes) ... ok
+test_concurrent_create_returns_one_conflict (tests.test_memory_api.MemoryApiTests.test_concurrent_create_returns_one_conflict) ... ok
+test_concurrent_edits_keep_both_fields (tests.test_memory_api.MemoryApiTests.test_concurrent_edits_keep_both_fields) ... ok
+test_duplicate_create_preserves_enabled_and_disabled_records (tests.test_memory_api.MemoryApiTests.test_duplicate_create_preserves_enabled_and_disabled_records) ... ok
+test_login_manage_relogin_delete_and_recreate (tests.test_memory_api.MemoryApiTests.test_login_manage_relogin_delete_and_recreate) ... ok
+test_missing_expired_invalid_and_deleted_user (tests.test_memory_api.MemoryApiTests.test_missing_expired_invalid_and_deleted_user) ... ok
+test_owner_isolation_and_indistinguishable_missing_id (tests.test_memory_api.MemoryApiTests.test_owner_isolation_and_indistinguishable_missing_id) ... ok
+test_pagination_and_enabled_filter (tests.test_memory_api.MemoryApiTests.test_pagination_and_enabled_filter) ... ok
+test_reject_invalid_create_and_edits_atomically (tests.test_memory_api.MemoryApiTests.test_reject_invalid_create_and_edits_atomically) ... ok
+test_exclusions_before_inference (tests.test_memory_suggestions.ExtractionTests.test_exclusions_before_inference) ... ok
+test_invalid_or_untrustworthy_suggestion (tests.test_memory_suggestions.ExtractionTests.test_invalid_or_untrustworthy_suggestion) ... ok
+test_real_model (tests.test_memory_suggestions.ExtractionTests.test_real_model) ... ok
+test_veto_overrides_preference (tests.test_memory_suggestions.ExtractionTests.test_veto_overrides_preference) ... ok
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+test_no_leak_or_duplicate_and_no_transaction (tests.test_memory_suggestions.SuggestionApiTests.test_no_leak_or_duplicate_and_no_transaction) ... ok
+test_read_only_then_explicit_save (tests.test_memory_suggestions.SuggestionApiTests.test_read_only_then_explicit_save) ... ok
+test_validation_disabled_at_capacity_and_failure (tests.test_memory_suggestions.SuggestionApiTests.test_validation_disabled_at_capacity_and_failure) ... ok
+test_disable_web_docs_but_keep_cli_and_api (tests.test_openapi.OpenApiTests.test_disable_web_docs_but_keep_cli_and_api) ... ok
+test_input_constraints_and_examples (tests.test_openapi.OpenApiTests.test_input_constraints_and_examples) ... ok
+test_offline_assets_and_no_secret_in_spec (tests.test_openapi.OpenApiTests.test_offline_assets_and_no_secret_in_spec) ... ok
+test_openapi_standard (tests.test_openapi.OpenApiTests.test_openapi_standard) ... ok
+test_published_spec_matches_running_app (tests.test_openapi.OpenApiTests.test_published_spec_matches_running_app) ... ok
+test_routes_methods_and_responses (tests.test_openapi.OpenApiTests.test_routes_methods_and_responses) ... ok
+test_security_matches_unauthenticated_requests (tests.test_openapi.OpenApiTests.test_security_matches_unauthenticated_requests) ... ok
+test_real_responses_match_documented_schema (tests.test_openapi.ResponseTests.test_real_responses_match_documented_schema) ... INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+ok
+test_budget_retains_complete_passages_and_remaps_refs (tests.test_rag.GenerationTests.test_budget_retains_complete_passages_and_remaps_refs) ... ok
+test_character_range_keeps_both_bounds_and_unit (tests.test_rag.GenerationTests.test_character_range_keeps_both_bounds_and_unit) ... ok
+test_chat_transport (tests.test_rag.GenerationTests.test_chat_transport) ... ok
+test_parse_rejects_invented_or_inconsistent_references (tests.test_rag.GenerationTests.test_parse_rejects_invented_or_inconsistent_references) ... ok
+test_presentation_keeps_complete_excerpts_and_skips_ambiguous_tasks (tests.test_rag.GenerationTests.test_presentation_keeps_complete_excerpts_and_skips_ambiguous_tasks) ... ok
+test_saved_evaluation (tests.test_rag.GenerationTests.test_saved_evaluation) ... ok
+test_saved_preference_evaluation (tests.test_rag.GenerationTests.test_saved_preference_evaluation) ... ok
+test_stage_numeric_and_time_guards (tests.test_rag.GenerationTests.test_stage_numeric_and_time_guards) ... ok
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+test_auth_and_body (tests.test_rag.RagTests.test_auth_and_body) ... ok
+test_changed_during_generation (tests.test_rag.RagTests.test_changed_during_generation) ... ok
+test_empty_not_ready_and_embedding_failure (tests.test_rag.RagTests.test_empty_not_ready_and_embedding_failure) ... ok
+test_filter_then_number_references_and_check_comparison_before_chat (tests.test_rag.RagTests.test_filter_then_number_references_and_check_comparison_before_chat) ... ok
+test_invalid_generation_preserves_only_owned_originals (tests.test_rag.RagTests.test_invalid_generation_preserves_only_owned_originals) ... ok
+test_only_current_user_and_no_db_transaction_during_generation (tests.test_rag.RagTests.test_only_current_user_and_no_db_transaction_during_generation) ... ok
+test_preference_changes_during_generation_affect_next_question (tests.test_rag.RagTests.test_preference_changes_during_generation_affect_next_question) ... ok
+test_preferences_cannot_turn_failure_or_missing_evidence_into_answer (tests.test_rag.RagTests.test_preferences_cannot_turn_failure_or_missing_evidence_into_answer) ... ok
+test_preferences_lifecycle_does_not_change_retrieval_prompt_or_sources (tests.test_rag.RagTests.test_preferences_lifecycle_does_not_change_retrieval_prompt_or_sources) ... ok
+test_preferences_user_isolation (tests.test_rag.RagTests.test_preferences_user_isolation) ... ok
+test_recheck_only_on_explicit_abstention (tests.test_rag.RagTests.test_recheck_only_on_explicit_abstention) ... ok
+test_unrelated_reports_cannot_supply_missing_lab_evidence (tests.test_rag.RagTests.test_unrelated_reports_cannot_supply_missing_lab_evidence) ... ok
+test_comparison_requires_both_in_budget_and_citations (tests.test_rag.ReportScopeTests.test_comparison_requires_both_in_budget_and_citations) ... ok
+test_missing_topic_and_conflicting_paper_rules (tests.test_rag.ReportScopeTests.test_missing_topic_and_conflicting_paper_rules) ... ok
+test_refuses_wrong_reference_or_mixed_draft (tests.test_rag.ReportScopeTests.test_refuses_wrong_reference_or_mixed_draft) ... ok
+test_scope_with_alias_and_new_title (tests.test_rag.ReportScopeTests.test_scope_with_alias_and_new_title) ... ok
+test_all_four_sources_and_strict_inequality (tests.test_reasoning.CalculationTests.test_all_four_sources_and_strict_inequality) ... ok
+test_bad_inputs (tests.test_reasoning.CalculationTests.test_bad_inputs) ... ok
+test_deadline_before_equal_after (tests.test_reasoning.CalculationTests.test_deadline_before_equal_after) ... ok
+test_exclusive_rules_keep_both_sources (tests.test_reasoning.CalculationTests.test_exclusive_rules_keep_both_sources) ... ok
+test_incomplete_filter_rejected (tests.test_reasoning.CalculationTests.test_incomplete_filter_rejected) ... ok
+test_leap_day_and_order (tests.test_reasoning.CalculationTests.test_leap_day_and_order) ... ok
+test_missing_year_is_not_inferred (tests.test_reasoning.CalculationTests.test_missing_year_is_not_inferred) ... ok
+test_money_exact_no_cost_mixing (tests.test_reasoning.CalculationTests.test_money_exact_no_cost_mixing) ... ok
+test_relative_time_and_equal_units (tests.test_reasoning.CalculationTests.test_relative_time_and_equal_units) ... ok
+test_same_units_different_metrics (tests.test_reasoning.CalculationTests.test_same_units_different_metrics) ... ok
+test_style_keeps_distinct_clauses_and_citations (tests.test_reasoning.CalculationTests.test_style_keeps_distinct_clauses_and_citations) ... ok
+test_titles_do_not_supply_extra_numbers_or_metrics (tests.test_reasoning.CalculationTests.test_titles_do_not_supply_extra_numbers_or_metrics) ... ok
+test_two_events_from_same_document (tests.test_reasoning.CalculationTests.test_two_events_from_same_document) ... ok
+test_unit_conversion (tests.test_reasoning.CalculationTests.test_unit_conversion) ... ok
+test_concurrent_registration (tests.test_registration.RegistrationTests.test_concurrent_registration) ... ok
+test_conflict_cannot_change_existing_password_or_expose_data (tests.test_registration.RegistrationTests.test_conflict_cannot_change_existing_password_or_expose_data) ... ok
+test_failed_commit_does_not_claim_username (tests.test_registration.RegistrationTests.test_failed_commit_does_not_claim_username) ... ERROR [app] 请求处理失败 auth.register (RuntimeError)
+ok
+test_register_token_hash_and_relogin (tests.test_registration.RegistrationTests.test_register_token_hash_and_relogin) ... ok
+test_validation_and_boundaries (tests.test_registration.RegistrationTests.test_validation_and_boundaries) ... ok
+test_cosine_order_and_tie (tests.test_retrieval_eval.RetrievalTests.test_cosine_order_and_tie) ... ok
+test_partial_evidence_and_empty_labels (tests.test_retrieval_eval.RetrievalTests.test_partial_evidence_and_empty_labels) ... ok
+test_saved_rankings (tests.test_retrieval_eval.RetrievalTests.test_saved_rankings) ... ok
+test_ambiguous_version (tests.test_round_ten.RangeTests.test_ambiguous_version) ... ok
+test_cross_document_attribute_is_not_object (tests.test_round_ten.RangeTests.test_cross_document_attribute_is_not_object) ... ok
+test_deadline_trigger (tests.test_round_ten.RangeTests.test_deadline_trigger) ... ok
+test_definition_and_neighbor (tests.test_round_ten.RangeTests.test_definition_and_neighbor) ... ok
+test_duration_equality_is_not_lookup (tests.test_round_ten.RangeTests.test_duration_equality_is_not_lookup) ... ok
+test_explicit_prefix_prevents_secondary_binding (tests.test_round_ten.RangeTests.test_explicit_prefix_prevents_secondary_binding) ... ok
+test_model_does_not_override_explicit_math (tests.test_round_ten.RangeTests.test_model_does_not_override_explicit_math) ... ok
+test_observation_is_not_a_bound (tests.test_round_ten.RangeTests.test_observation_is_not_a_bound) ... ok
+test_paged_number (tests.test_round_ten.RangeTests.test_paged_number) ... ok
+test_pending_is_not_a_fact (tests.test_round_ten.RangeTests.test_pending_is_not_a_fact) ... ok
+test_reason_and_reuse (tests.test_round_ten.RangeTests.test_reason_and_reuse) ... ok
+test_short_words (tests.test_round_ten.RangeTests.test_short_words) ... ok
+test_split_and_shared (tests.test_round_ten.RangeTests.test_split_and_shared) ... ok
+test_table (tests.test_round_ten.RangeTests.test_table) ... ok
+test_version_boundary (tests.test_round_ten.RangeTests.test_version_boundary) ... ok
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+test_auth_password_spaces_and_user_fields (tests.test_schemas.SchemaApiTests.test_auth_password_spaces_and_user_fields) ... ok
+test_bad_json_and_jwt_priority (tests.test_schemas.SchemaApiTests.test_bad_json_and_jwt_priority) ... ok
+test_document_body_and_source_contract (tests.test_schemas.SchemaApiTests.test_document_body_and_source_contract) ... ok
+test_invalid_queries_do_not_start_model (tests.test_schemas.SchemaApiTests.test_invalid_queries_do_not_start_model) ... ok
+test_page_and_filter_rules (tests.test_schemas.SchemaApiTests.test_page_and_filter_rules) ... ok
+test_real_qa_citation_to_task (tests.test_schemas.SchemaApiTests.test_real_qa_citation_to_task) ... ok
+test_task_invalid_input_never_writes (tests.test_schemas.SchemaApiTests.test_task_invalid_input_never_writes) ... ok
+test_task_partial_edit_filters_stats_and_delete (tests.test_schemas.SchemaApiTests.test_task_partial_edit_filters_stats_and_delete) ... ok
+test_load_date_omitted_and_null (tests.test_schemas.SchemaTests.test_load_date_omitted_and_null) ... ok
+test_nested_answer_only_dumps_declared_fields (tests.test_schemas.SchemaTests.test_nested_answer_only_dumps_declared_fields) ... ok
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+test_auth_and_bad_inputs (tests.test_semantic.SemanticTests.test_auth_and_bad_inputs) ... ok
+test_empty_and_pending (tests.test_semantic.SemanticTests.test_empty_and_pending) ... ok
+test_filtered_underfill_falls_back_to_exact (tests.test_semantic.SemanticTests.test_filtered_underfill_falls_back_to_exact) ... ok
+test_hybrid_scope_and_neighbors (tests.test_semantic.SemanticTests.test_hybrid_scope_and_neighbors) ... ok
+test_no_stale_results_after_document_changes (tests.test_semantic.SemanticTests.test_no_stale_results_after_document_changes) ... ok
+test_outage_and_keyword_search (tests.test_semantic.SemanticTests.test_outage_and_keyword_search) ... ok
+test_version_owner_order_ties_and_coverage (tests.test_semantic.SemanticTests.test_version_owner_order_ties_and_coverage) ... ok
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+test_auth_and_two_accounts (tests.test_system_acceptance.SystemAcceptance.test_auth_and_two_accounts) ... ok
+test_failed_replacement_preserves_sources_then_true_replacement_invalidates (tests.test_system_acceptance.SystemAcceptance.test_failed_replacement_preserves_sources_then_true_replacement_invalidates) ... ERROR [app] 更新资料失败 (SQLAlchemyError)
+ok
+test_model_outage_to_keyword_task_and_progress (tests.test_system_acceptance.SystemAcceptance.test_model_outage_to_keyword_task_and_progress) ... ok
+test_relogin_in_new_app_real_retrieval_and_citation (tests.test_system_acceptance.SystemAcceptance.test_relogin_in_new_app_real_retrieval_and_citation) ... ok
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+test_concurrent_append (tests.test_task_sources.TaskSourceTests.test_concurrent_append) ... ok
+test_invalid_or_duplicate_batch (tests.test_task_sources.TaskSourceTests.test_invalid_or_duplicate_batch) ... ok
+test_ownership_and_atomicity (tests.test_task_sources.TaskSourceTests.test_ownership_and_atomicity) ... ok
+test_plain_and_multiple_sources (tests.test_task_sources.TaskSourceTests.test_plain_and_multiple_sources) ... ok
+test_snapshot_rewrite_and_delete (tests.test_task_sources.TaskSourceTests.test_snapshot_rewrite_and_delete) ... ok
+test_unlink_and_cascade (tests.test_task_sources.TaskSourceTests.test_unlink_and_cascade) ... ok
+test_busy_port_and_available_port (tests.test_workspace_start.WorkspaceStartTests.test_busy_port_and_available_port) ... ok
+test_refuse_mismatched_pid_file (tests.test_workspace_start.WorkspaceStartTests.test_refuse_mismatched_pid_file) ... ok
+test_reserved_port_and_unrelated_errors (tests.test_workspace_start.WorkspaceStartTests.test_reserved_port_and_unrelated_errors) ... ok
+test_reuse_does_not_stop_running_instance (tests.test_workspace_start.WorkspaceStartTests.test_reuse_does_not_stop_running_instance) ... ok
+
+----------------------------------------------------------------------
+Ran 238 tests in 122.850s
+
+OK

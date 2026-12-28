@@ -1,0 +1,8 @@
+# Evaluation manifests hash exact bytes, including mixed historical line endings.
+# Do not let core.autocrlf change those bytes on Windows or Linux.
+* -text
+*.pdf binary
+*.png binary
+*.jpg binary
+*.woff2 binary
+*.svg diff

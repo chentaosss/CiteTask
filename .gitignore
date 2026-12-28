@@ -1,0 +1,31 @@
+# Private configuration and local runtime
+.env
+.env.*
+!.env.example
+*.local
+*.key
+*.pem
+*.pfx
+*.dump
+*.backup
+*.sqlite*
+workspace.json
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+node_modules/
+dist/
+*.tsbuildinfo
+/.playwright-cli/
+/tmp/
+/output/
+*.bundle
+# Keep curated test evidence in docs.
+*.log
+!docs/**/*.log
+
+# Keep original student cover sheets out of the public project.
+/选题设计文档/*.pdf
+/docs/选题设计原始提交.pdf

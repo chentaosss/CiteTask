@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>接口文档 · {{ title }}</title>
+  <link rel="icon" href="{{ swagger_ui_url }}favicon-32x32.png">
+  <link rel="stylesheet" href="{{ swagger_ui_url }}swagger-ui.css">
+  <style>
+    :root { color: #182f43; background: #f5f7fa; font-family: system-ui, "Microsoft YaHei", sans-serif }
+    body { margin: 0 0 64px }
+    .frame, .swagger-ui .wrapper { box-sizing: border-box; max-width: 1140px; padding: 0 24px; margin: auto }
+    .intro { background: #102b42; color: white; border-top: 4px solid #35c8b0 }
+    .intro .frame { padding-block: 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap }
+    .intro small { color: #80e1d2; font: bold 13px ui-monospace, monospace; letter-spacing: 1.4px }
+    .intro h1 { margin: 7px 0 0; font-size: clamp(20px, 3vw, 28px); letter-spacing: .03em }
+    .intro a { color: white; border: 1px solid #7792a5; border-radius: 7px; padding: 9px 14px; text-decoration: none; font-size: 14px }
+    .intro a:hover { background: #21445f }
+    .help { font-size: 14px; line-height: 1.85; padding-top: 20px; color: #42576a }
+    .help b { color: #006c65 }
+    .help code { font-size: 14px }
+    .help p { margin: 4px 0 0; color: #83501c }
+    .swagger-ui .information-container { display: none }
+    .swagger-ui .scheme-container { margin: 12px 0; padding: 0; background: transparent; box-shadow: none }
+    .swagger-ui .auth-wrapper .authorize { margin-right: 0; color: #006c65; border-color: #007b70; background: white }
+    .swagger-ui .auth-wrapper .authorize svg { fill: #007b70 }
+    .swagger-ui .filter .operation-filter-input { box-sizing: border-box; border: 1px solid #cbd6df; border-radius: 7px; margin: 0 0 12px; padding: 11px 14px }
+    .swagger-ui .opblock-tag { margin: 14px 0 12px; padding: 10px 0; font-size: 21px; color: #173750 }
+    .swagger-ui .opblock-tag small { font-size: 14px; color: #52697b }
+    .swagger-ui .opblock { box-shadow: none; border-radius: 7px; margin-bottom: 10px }
+    .swagger-ui .opblock .opblock-summary { padding: 9px 12px }
+    .swagger-ui .opblock .opblock-summary-description { font-size: 14px }
+    .swagger-ui .opblock .opblock-summary-method { text-shadow: none }
+    .swagger-ui .opblock.opblock-get .opblock-summary-method { background: #1768b0 }
+    .swagger-ui .opblock.opblock-post .opblock-summary-method { background: #067863 }
+    .swagger-ui .opblock.opblock-put .opblock-summary-method { background: #a75a00 }
+    .swagger-ui .opblock.opblock-delete .opblock-summary-method { background: #bd3947 }
+    @media (max-width: 680px) {
+      .frame, .swagger-ui .wrapper { padding-inline: 12px }
+      .swagger-ui .opblock .opblock-summary-control { flex-wrap: wrap; gap: 6px }
+      .swagger-ui .opblock .opblock-summary-path { font-size: 13px; flex: 1; min-width: 120px }
+      .swagger-ui .opblock .opblock-summary-description { width: 100%; text-align: left }
+      .swagger-ui .opblock .opblock-summary-method { min-width: 62px; font-size: 12px }
+    }
+  </style>
+</head>
+<body>
+  <header class="intro">
+    <div class="frame">
+      <div>
+        <small>API 文档　/　SWAGGER UI　·　v{{ config.API_VERSION }}</small>
+        <h1>{{ title }}</h1>
+      </div>
+      <a href="{{ spec_url }}" target="_blank" rel="noopener">OpenAPI JSON ↗</a>
+    </div>
+  </header>
+  <section class="frame help" aria-label="调试步骤">
+    展开 <b>POST /api/auth/login</b>，点击 <b>Try it out</b>，填写账号和密码后点击 <b>Execute</b>。
+    复制 <code>data.access_token</code> 的值，点击 <b>Authorize</b> 粘贴，无需添加 Bearer。
+    <p>调试会操作当前服务的数据。请使用测试账号，分享截图前遮住密码和令牌。</p>
+  </section>
+  <main id="swagger-ui"></main>
+  <script src="{{ swagger_ui_url }}swagger-ui-bundle.js"></script>
+  <script>
+    SwaggerUIBundle({
+      url: {{ spec_url | tojson }},
+      dom_id: "#swagger-ui",
+      ...{{ swagger_ui_config | tojson }}
+    })
+  </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "dialogues": {
+    "passed": 60,
+    "total": 67,
+    "sha256": "7d4a0494318decd729920ba9c88ece844023ef6f8812df8c75a9430902c157d1",
+    "conversations": 20,
+    "complete": 15
+  },
+  "review": [
+    "D01-4",
+    "D03-2",
+    "D04-3",
+    "D04-4",
+    "D11-3",
+    "D19-2",
+    "D19-3"
+  ]
+}

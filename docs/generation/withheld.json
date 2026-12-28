@@ -1,0 +1,79 @@
+[
+  {
+    "answer": "资料未说明",
+    "refs": [],
+    "valid": true,
+    "elapsed_ms": 288.68,
+    "load_ms": 4.66,
+    "input_tokens": 296,
+    "output_tokens": 15,
+    "tokens_s": 78.96,
+    "qid": "Q10",
+    "query": "期末答辩现场汇报是5分钟还是8分钟？",
+    "candidates": [
+      "B2",
+      "C5",
+      "C4",
+      "C3"
+    ],
+    "declined": true
+  },
+  {
+    "answer": "是，期末答辩材料上传截止时间为6月12日18:00。",
+    "refs": [
+      "B1"
+    ],
+    "valid": true,
+    "elapsed_ms": 482.69,
+    "load_ms": 5.25,
+    "input_tokens": 297,
+    "output_tokens": 32,
+    "tokens_s": 79.72,
+    "qid": "Q13",
+    "query": "期末答辩材料是6月12日截止上传吗？",
+    "candidates": [
+      "C5",
+      "C4",
+      "B1",
+      "C2"
+    ],
+    "declined": false
+  },
+  {
+    "answer": "资料未说明",
+    "refs": [],
+    "valid": true,
+    "elapsed_ms": 285.87,
+    "load_ms": 4.71,
+    "input_tokens": 292,
+    "output_tokens": 15,
+    "tokens_s": 74.92,
+    "qid": "Q16",
+    "query": "期末答辩能不能用录屏代替现场操作？",
+    "candidates": [
+      "B4",
+      "C2",
+      "F5",
+      "C1"
+    ],
+    "declined": true
+  },
+  {
+    "answer": "资料未说明",
+    "refs": [],
+    "valid": true,
+    "elapsed_ms": 290.18,
+    "load_ms": 4.79,
+    "input_tokens": 262,
+    "output_tokens": 15,
+    "tokens_s": 74.88,
+    "qid": "Q21",
+    "query": "期末答辩在哪间教室，成绩占总评多少？",
+    "candidates": [
+      "C5",
+      "C4",
+      "C2"
+    ],
+    "declined": true
+  }
+]

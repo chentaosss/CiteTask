@@ -1,0 +1,55 @@
+[
+  [
+    "概要的篇幅有限制吗？",
+    {},
+    "answered",
+    "《报告要求》正文前须有100～200字摘要。"
+  ],
+  [
+    "概要的篇幅有限制吗？",
+    {
+      "answer_detail": "brief",
+      "answer_order": "tasks_first"
+    },
+    "answered",
+    "待办\n• 正文前须有100～200字摘要。"
+  ],
+  [
+    "概要的篇幅有限制吗？",
+    {
+      "answer_detail": "expanded"
+    },
+    "answered",
+    "《报告要求》正文前须有100～200字摘要。"
+  ],
+  [
+    "概要的篇幅有限制吗？",
+    {
+      "answer_detail": "expanded",
+      "answer_order": "conclusion_first"
+    },
+    "answered",
+    "结论\n正文前须有100～200字摘要。"
+  ],
+  [
+    "中期检查的进度摘要要写多少字？",
+    {
+      "answer_detail": "expanded",
+      "answer_order": "conclusion_first"
+    },
+    "answered",
+    "结论\n进度摘要应写300～500字"
+  ],
+  [
+    "摘要用什么字体？",
+    {},
+    "insufficient",
+    null
+  ],
+  [
+    "概要的篇幅有限制吗？",
+    {},
+    "answered",
+    "《报告要求》正文前须有100～200字摘要。"
+  ]
+]

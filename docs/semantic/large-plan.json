@@ -1,0 +1,76 @@
+{
+  "Execution Time": 0.533,
+  "Plan": {
+    "Node Type": "Limit",
+    "Actual Rows": 5.0,
+    "Actual Loops": 1,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Actual Rows": 5.0,
+        "Actual Loops": 1,
+        "Plans": [
+          {
+            "Node Type": "Subquery Scan",
+            "Actual Rows": 5.0,
+            "Actual Loops": 1,
+            "Plans": [
+              {
+                "Node Type": "Limit",
+                "Actual Rows": 5.0,
+                "Actual Loops": 1,
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Actual Rows": 6.0,
+                    "Actual Loops": 1,
+                    "Plans": [
+                      {
+                        "Node Type": "Nested Loop",
+                        "Actual Rows": 12.0,
+                        "Actual Loops": 1,
+                        "Plans": [
+                          {
+                            "Node Type": "Index Scan",
+                            "Relation Name": "chunk_embeddings",
+                            "Index Name": "ix_chunk_embeddings_cosine",
+                            "Actual Rows": 12.0,
+                            "Actual Loops": 1,
+                            "Plans": []
+                          },
+                          {
+                            "Node Type": "Index Scan",
+                            "Relation Name": "chunks",
+                            "Index Name": "chunks_pkey",
+                            "Actual Rows": 1.0,
+                            "Actual Loops": 12,
+                            "Plans": []
+                          }
+                        ]
+                      },
+                      {
+                        "Node Type": "Memoize",
+                        "Actual Rows": 0.5,
+                        "Actual Loops": 12,
+                        "Plans": [
+                          {
+                            "Node Type": "Index Scan",
+                            "Relation Name": "documents",
+                            "Index Name": "documents_pkey",
+                            "Actual Rows": 0.67,
+                            "Actual Loops": 9,
+                            "Plans": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

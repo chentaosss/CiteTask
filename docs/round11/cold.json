@@ -1,0 +1,127 @@
+{
+  "initial": [],
+  "qa": [
+    {
+      "status": "answered",
+      "answer": "数据库实验报告要交纸质版，封面要写姓名和学号。",
+      "applied_preferences": {
+        "memory_status": "no_match"
+      },
+      "timing_ms": {
+        "generate": 563.91,
+        "prepare": 104.79,
+        "retrieve": 7.94
+      },
+      "query": "数据库实验报告要交纸质版吗？封面要写什么？",
+      "ms": 5617,
+      "refs": [
+        1
+      ]
+    },
+    {
+      "status": "answered",
+      "answer": "数据库实验报告的截止日期是4月8日。",
+      "applied_preferences": {
+        "custom": [
+          "学习提示"
+        ],
+        "memory_status": "applied",
+        "study_note": "先遮住答案，试着回忆一下，刚才提到的截止时间是什么时候？"
+      },
+      "timing_ms": {
+        "generate": 1451.68,
+        "prepare": 76.6,
+        "retrieve": 4.07
+      },
+      "query": "数据库实验报告的截止日期是什么时候？",
+      "ms": 1702,
+      "refs": [
+        2
+      ]
+    },
+    {
+      "status": "answered",
+      "answer": "数据库实验报告要交纸质版，封面要写姓名和学号。",
+      "applied_preferences": {
+        "memory_status": "no_match"
+      },
+      "timing_ms": {
+        "generate": 517.78,
+        "prepare": 48.51,
+        "retrieve": 3.11
+      },
+      "query": "数据库实验报告要交纸质版吗？封面要写什么？",
+      "ms": 774,
+      "refs": [
+        1
+      ]
+    },
+    {
+      "status": "answered",
+      "answer": "数据库实验报告的截止日期是4月8日。",
+      "applied_preferences": {
+        "custom": [
+          "学习提示"
+        ],
+        "memory_status": "applied",
+        "study_note": "先遮住答案，试着回忆一下，刚才提到的截止时间是什么时候？"
+      },
+      "timing_ms": {
+        "generate": 1156.82,
+        "prepare": 81.45,
+        "retrieve": 2.68
+      },
+      "query": "数据库实验报告的截止日期是什么时候？",
+      "ms": 1422,
+      "refs": [
+        2
+      ]
+    },
+    {
+      "status": "answered",
+      "answer": "数据库实验报告要交纸质版，封面要写姓名和学号。",
+      "applied_preferences": {
+        "memory_status": "no_match"
+      },
+      "timing_ms": {
+        "generate": 523.16,
+        "prepare": 72.51,
+        "retrieve": 3.27
+      },
+      "query": "数据库实验报告要交纸质版吗？封面要写什么？",
+      "ms": 799,
+      "refs": [
+        1
+      ]
+    },
+    {
+      "status": "answered",
+      "answer": "数据库实验报告的截止日期是4月8日。",
+      "applied_preferences": {
+        "custom": [
+          "学习提示"
+        ],
+        "memory_status": "applied",
+        "study_note": "先遮住答案，试着回忆一下，刚才提到的截止时间是什么时候？"
+      },
+      "timing_ms": {
+        "generate": 1168.28,
+        "prepare": 83.2,
+        "retrieve": 2.73
+      },
+      "query": "数据库实验报告的截止日期是什么时候？",
+      "ms": 1402,
+      "refs": [
+        2
+      ]
+    }
+  ],
+  "index_ms": 2916,
+  "before_qa": [
+    "qwen3-embedding:0.6b"
+  ],
+  "after": [
+    "qwen3:4b-instruct-2507-q4_K_M",
+    "qwen3-embedding:0.6b"
+  ]
+}

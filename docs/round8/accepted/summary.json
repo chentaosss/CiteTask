@@ -1,0 +1,90 @@
+{
+  "field": {
+    "passed": 96,
+    "total": 96,
+    "sha256": "85be97fe0f23b00e4ad6520cddafd2eb501cddd9946af08d14bae39e21d3f2d9"
+  },
+  "holdout": {
+    "passed": 48,
+    "total": 48,
+    "sha256": "91587751ed9913a580963650f3d48b511f9050ee10523de4bbbd91aabf655aeb"
+  },
+  "fresh": {
+    "passed": 32,
+    "total": 32,
+    "sha256": "7c827d86ba99c3ea80c3006e4fec4c9f38a6236ec392cdc2ba3a22b3d22eb813"
+  },
+  "blind": {
+    "passed": 24,
+    "total": 24,
+    "sha256": "890c858ca0d7c6f4f9d0a764de5f109527ed2d959fb66363ae9153b2b83e0f6f"
+  },
+  "fifth": {
+    "passed": 48,
+    "total": 48,
+    "sha256": "96ffea78d6c1eab4284f7a4352f8e9014aab3e56772ae5ee11d8f6274e8d93a0"
+  },
+  "transfer": {
+    "passed": 16,
+    "total": 16,
+    "sha256": "9f98d70a3a5e3dcc3822b471c9b8f75ed06c3c0a19d93609e1c4ce3ba83667d7"
+  },
+  "six": {
+    "passed": 48,
+    "total": 48,
+    "sha256": "cfba99bece3839d9a609dde6ddd58f48457d644cc3a987ca4f9884220a253dd8"
+  },
+  "extra": {
+    "passed": 32,
+    "total": 32,
+    "sha256": "7c4a8fb4e565e7e919b604d2f8aa29a90d88159ec517f77119d0152497c22932"
+  },
+  "dialogues": {
+    "passed": 67,
+    "total": 67,
+    "sha256": "7d4a0494318decd729920ba9c88ece844023ef6f8812df8c75a9430902c157d1",
+    "conversations": 20,
+    "complete": 20
+  },
+  "independent": {
+    "passed": 48,
+    "total": 48,
+    "sha256": "296c135500bcbfeeef9bd1f9a8be56fa671663a80ae9d473476ca0a2548e342e",
+    "conversations": 16,
+    "complete": 16
+  },
+  "transfer7": {
+    "passed": 36,
+    "total": 36,
+    "sha256": "edc6341e8e035a7dbaa46ae47c232192e66d560d798e1877f8cafcb4b8d421aa",
+    "conversations": 12,
+    "complete": 12
+  },
+  "scenarios": {
+    "passed": 81,
+    "total": 83,
+    "sha256": "3851524f19400026d80e36ec32339e4d6cc07a1bdd3a770658347d94cc90a43c",
+    "conversations": 22,
+    "complete": 21
+  },
+  "holdout8": {
+    "passed": 48,
+    "total": 48,
+    "sha256": "986cbb4d2f1925a8049936a2bd0967b2316448f9458c1b21217abe1ba327fdaa",
+    "conversations": 12,
+    "complete": 12
+  },
+  "transfer8": {
+    "passed": 22,
+    "total": 24,
+    "sha256": "a107accf933873447e861b1cec74af95cab93b71dbf43258b9d7b1933d1cf4e5",
+    "conversations": 6,
+    "complete": 5
+  },
+  "review": [
+    "R8-D03-2",
+    "R8-D03-3",
+    "T8-D04-3",
+    "T8-D04-4"
+  ]
+}

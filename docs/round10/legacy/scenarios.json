@@ -1,0 +1,1507 @@
+[
+  {
+    "q": "云杉学堂和海棠学堂哪个学费更低？",
+    "refs": "A1 B1",
+    "terms": "云杉 低",
+    "scope": "",
+    "reset": false,
+    "id": "R8-D01-1",
+    "group": "多轮回指",
+    "status": "answered",
+    "answer": "云杉学堂学费更低（460元），海棠学堂为580元。",
+    "actual": [
+      "A1",
+      "B1"
+    ],
+    "candidates": [],
+    "resolved": "《云杉学堂课程通知》和《海棠学堂课程通知》，云杉学堂和海棠学堂哪个学费更低？",
+    "errors": [],
+    "ms": 2240
+  },
+  {
+    "q": "前者在哪上课？",
+    "refs": "A2",
+    "terms": "竹林楼",
+    "scope": "A",
+    "reset": false,
+    "id": "R8-D01-2",
+    "group": "多轮回指",
+    "status": "answered",
+    "answer": "在竹林楼一层上课",
+    "actual": [
+      "A2"
+    ],
+    "candidates": [],
+    "resolved": "根据《云杉学堂课程通知》，在哪上课",
+    "errors": [],
+    "ms": 1054
+  },
+  {
+    "q": "学费更贵的那家谁授课？",
+    "refs": "B3",
+    "terms": "黄老师",
+    "scope": "B",
+    "reset": false,
+    "id": "R8-D01-3",
+    "group": "多轮回指",
+    "status": "answered",
+    "answer": "黄老师",
+    "actual": [
+      "B3"
+    ],
+    "candidates": [],
+    "resolved": "根据《海棠学堂课程通知》，谁授课",
+    "errors": [],
+    "ms": 1000
+  },
+  {
+    "q": "另一家呢？",
+    "refs": "A3",
+    "terms": "秦老师",
+    "scope": "A",
+    "reset": false,
+    "id": "R8-D01-4",
+    "group": "多轮回指",
+    "status": "answered",
+    "answer": "秦老师",
+    "actual": [
+      "A3"
+    ],
+    "candidates": [],
+    "resolved": "根据《云杉学堂课程通知》，谁授课",
+    "errors": [],
+    "ms": 1021
+  },
+  {
+    "q": "霁月队和霞光队谁先发车？",
+    "refs": "E2 D2",
+    "terms": "霞光 早",
+    "scope": "",
+    "reset": false,
+    "id": "R8-D02-1",
+    "group": "反向指代",
+    "status": "answered",
+    "answer": "霞光队更早发车（07:15），霁月队为08:45。",
+    "actual": [
+      "E2",
+      "D2"
+    ],
+    "candidates": [],
+    "resolved": "《霁月队出行安排》和《霞光队出行安排》，霁月队和霞光队谁先发车？",
+    "errors": [],
+    "ms": 1349
+  },
+  {
+    "q": "发车晚的那队在哪集合？",
+    "refs": "E1",
+    "terms": "西门",
+    "scope": "E",
+    "reset": false,
+    "id": "R8-D02-2",
+    "group": "反向指代",
+    "status": "answered",
+    "answer": "在西门集合",
+    "actual": [
+      "E1"
+    ],
+    "candidates": [],
+    "resolved": "根据《霁月队出行安排》，在哪集合",
+    "errors": [],
+    "ms": 937
+  },
+  {
+    "q": "另外那队呢？",
+    "refs": "D1",
+    "terms": "南门",
+    "scope": "D",
+    "reset": false,
+    "id": "R8-D02-3",
+    "group": "反向指代",
+    "status": "answered",
+    "answer": "在南门集合",
+    "actual": [
+      "D1"
+    ],
+    "candidates": [],
+    "resolved": "根据《霞光队出行安排》，在哪集合",
+    "errors": [],
+    "ms": 783
+  },
+  {
+    "q": "回到刚才那两队，车费差多少元？",
+    "refs": "D3 E3",
+    "terms": "13元",
+    "scope": "DE",
+    "reset": false,
+    "id": "R8-D02-4",
+    "group": "反向指代",
+    "status": "answered",
+    "answer": "霁月队的费用比霞光队低13元。霁月队为22元，霞光队为35元。",
+    "actual": [
+      "E3",
+      "D3"
+    ],
+    "candidates": [],
+    "resolved": "根据《霁月队出行安排》和《霞光队出行安排》，车费差多少元",
+    "errors": [],
+    "ms": 113
+  },
+  {
+    "q": "海棠学堂和云杉学堂哪个先开课？",
+    "refs": "A4 B4",
+    "terms": "海棠 早",
+    "scope": "",
+    "reset": false,
+    "id": "R8-D03-1",
+    "group": "对象选择",
+    "status": "answered",
+    "answer": "海棠学堂更早开课（08:10），云杉学堂为09:20。",
+    "actual": [
+      "B4",
+      "A4"
+    ],
+    "candidates": [],
+    "resolved": "《海棠学堂课程通知》和《云杉学堂课程通知》，海棠学堂和云杉学堂哪个先开课？",
+    "errors": [],
+    "ms": 1385
+  },
+  {
+    "q": "开课较晚的那家费用是多少？",
+    "refs": "A1",
+    "terms": "460",
+    "scope": "A",
+    "reset": false,
+    "id": "R8-D03-2",
+    "group": "对象选择",
+    "status": "needs_review",
+    "answer": "",
+    "actual": [],
+    "candidates": [],
+    "resolved": "根据《云杉学堂课程通知》，费用是多少",
+    "errors": [
+      "漏答"
+    ],
+    "ms": 118
+  },
+  {
+    "q": "之前先开课的那家呢？",
+    "refs": "B1",
+    "terms": "580",
+    "scope": "B",
+    "reset": false,
+    "id": "R8-D03-3",
+    "group": "对象选择",
+    "status": "needs_review",
+    "answer": "",
+    "actual": [],
+    "candidates": [],
+    "resolved": "根据《海棠学堂课程通知》，费用是多少？",
+    "errors": [
+      "漏答"
+    ],
+    "ms": 98
+  },
+  {
+    "q": "云杉和海棠的学费分别是多少？",
+    "refs": "A1 B1",
+    "terms": "460 580",
+    "scope": "",
+    "reset": false,
+    "id": "R8-D04-1",
+    "group": "双指标比较",
+    "status": "answered",
+    "answer": "《云杉学堂课程通知》云杉学堂的学费为460元。\n《海棠学堂课程通知》海棠学堂的学费为580元。",
+    "actual": [
+      "A1",
+      "B1"
+    ],
+    "candidates": [],
+    "resolved": "《云杉学堂课程通知》和《海棠学堂课程通知》，云杉和海棠的学费分别是多少？",
+    "errors": [],
+    "ms": 2602
+  },
+  {
+    "q": "这两家的报名费分别多少？",
+    "refs": "A5 B5",
+    "terms": "20 30",
+    "scope": "AB",
+    "reset": false,
+    "id": "R8-D04-2",
+    "group": "双指标比较",
+    "status": "answered",
+    "answer": "《云杉学堂课程通知》云杉学堂的报名费为30元。\n《海棠学堂课程通知》海棠学堂的报名费为20元。",
+    "actual": [
+      "A5",
+      "B5"
+    ],
+    "candidates": [],
+    "resolved": "根据《云杉学堂课程通知》和《海棠学堂课程通知》，报名费分别多少",
+    "errors": [],
+    "ms": 2931
+  },
+  {
+    "q": "学费更高的那家在哪里上课？",
+    "refs": "B2",
+    "terms": "明月楼",
+    "scope": "B",
+    "reset": false,
+    "id": "R8-D04-3",
+    "group": "双指标比较",
+    "status": "answered",
+    "answer": "海棠学堂的上课地点在明月楼二层。",
+    "actual": [
+      "B2"
+    ],
+    "candidates": [],
+    "resolved": "根据《海棠学堂课程通知》，在哪里上课",
+    "errors": [],
+    "ms": 1581
+  },
+  {
+    "q": "报名费更高的那家呢？",
+    "refs": "A2",
+    "terms": "竹林楼",
+    "scope": "A",
+    "reset": false,
+    "id": "R8-D04-4",
+    "group": "双指标比较",
+    "status": "answered",
+    "answer": "云杉学堂的上课地点在竹林楼一层。",
+    "actual": [
+      "A2"
+    ],
+    "candidates": [],
+    "resolved": "根据《云杉学堂课程通知》，在哪里上课",
+    "errors": [],
+    "ms": 1519
+  },
+  {
+    "q": "青石馆的入口在哪里？",
+    "refs": "F1",
+    "terms": "东门",
+    "scope": "",
+    "reset": false,
+    "id": "R8-D05-1",
+    "group": "跨话题返回",
+    "status": "answered",
+    "answer": "青石馆的入口在东门。",
+    "actual": [
+      "F1"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 1483
+  },
+  {
+    "q": "换个话题，月光社的负责人是谁？",
+    "refs": "H2",
+    "terms": "郭老师",
+    "scope": "",
+    "reset": false,
+    "id": "R8-D05-2",
+    "group": "跨话题返回",
+    "status": "answered",
+    "answer": "月光社的负责人是郭老师。",
+    "actual": [
+      "H2"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 1352
+  },
+  {
+    "q": "回到刚才那个馆，几点闭馆？",
+    "refs": "F2",
+    "terms": "17:30",
+    "scope": "F",
+    "reset": false,
+    "id": "R8-D05-3",
+    "group": "跨话题返回",
+    "status": "answered",
+    "answer": "青石馆的闭馆时间为17:30。",
+    "actual": [
+      "F2"
+    ],
+    "candidates": [],
+    "resolved": "根据《青石馆参观须知》，闭馆时间是什么时候？",
+    "errors": [],
+    "ms": 1486
+  },
+  {
+    "q": "它允许个人预约吗？",
+    "refs": "F3",
+    "terms": "团队",
+    "scope": "F",
+    "reset": false,
+    "id": "R8-D05-4",
+    "group": "跨话题返回",
+    "status": "answered",
+    "answer": "青石馆仅允许团队预约。",
+    "actual": [
+      "F3"
+    ],
+    "candidates": [],
+    "resolved": "根据《青石馆参观须知》，允许个人预约吗",
+    "errors": [],
+    "ms": 1355
+  },
+  {
+    "q": "霞光队和霁月队谁的车费更低？",
+    "refs": "D3 E3",
+    "terms": "霁月 低",
+    "scope": "",
+    "reset": false,
+    "id": "R8-D06-1",
+    "group": "回到比较",
+    "status": "answered",
+    "answer": "霁月队费用更低（22元），霞光队为35元。",
+    "actual": [
+      "D3",
+      "E3"
+    ],
+    "candidates": [],
+    "resolved": "《霞光队出行安排》和《霁月队出行安排》，霞光队和霁月队谁的车费更低？",
+    "errors": [],
+    "ms": 1402
+  },
+  {
+    "q": "换个问题，青石馆的入口在哪里？",
+    "refs": "F1",
+    "terms": "东门",
+    "scope": "",
+    "reset": false,
+    "id": "R8-D06-2",
+    "group": "回到比较",
+    "status": "answered",
+    "answer": "青石馆的入口在东门。",
+    "actual": [
+      "F1"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 1150
+  },
+  {
+    "q": "刚才那两队分别在哪集合？",
+    "refs": "D1 E1",
+    "terms": "南门 西门",
+    "scope": "DE",
+    "reset": false,
+    "id": "R8-D06-3",
+    "group": "回到比较",
+    "status": "answered",
+    "answer": "霞光队在南门集合，霁月队在西门集合。",
+    "actual": [
+      "D1",
+      "E1"
+    ],
+    "candidates": [],
+    "resolved": "根据《霞光队出行安排》和《霁月队出行安排》，分别在哪集合",
+    "errors": [],
+    "ms": 1584
+  },
+  {
+    "q": "这两队的车费合计多少？",
+    "refs": "D3 E3",
+    "terms": "57元",
+    "scope": "DE",
+    "reset": false,
+    "id": "R8-D06-4",
+    "group": "回到比较",
+    "status": "answered",
+    "answer": "合计57元。霞光队为35元，霁月队为22元。",
+    "actual": [
+      "D3",
+      "E3"
+    ],
+    "candidates": [],
+    "resolved": "根据《霞光队出行安排》和《霁月队出行安排》，车费合计多少",
+    "errors": [],
+    "ms": 129
+  },
+  {
+    "q": "月光社负责人是谁？",
+    "refs": "H2",
+    "terms": "郭老师",
+    "scope": "",
+    "reset": false,
+    "id": "R8-D07-1",
+    "group": "多主题相同属性",
+    "status": "answered",
+    "answer": "月光社的负责人是郭老师。",
+    "actual": [
+      "H2"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 984
+  },
+  {
+    "q": "霞光队领队是谁？",
+    "refs": "D4",
+    "terms": "邹老师",
+    "scope": "",
+    "reset": false,
+    "id": "R8-D07-2",
+    "group": "多主题相同属性",
+    "status": "answered",
+    "answer": "霞光队领队是邹老师。",
+    "actual": [
+      "D4"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 1280
+  },
+  {
+    "q": "回到那个社团，申请材料交到哪里？",
+    "refs": "H1",
+    "terms": "学习平台",
+    "scope": "H",
+    "reset": false,
+    "id": "R8-D07-3",
+    "group": "多主题相同属性",
+    "status": "answered",
+    "answer": "学习平台",
+    "actual": [
+      "H1"
+    ],
+    "candidates": [],
+    "resolved": "根据《月光社报名办法》，申请材料交到哪里",
+    "errors": [],
+    "ms": 785
+  },
+  {
+    "q": "它的截止时间呢？",
+    "refs": "H3",
+    "terms": "17:00",
+    "scope": "H",
+    "reset": false,
+    "id": "R8-D07-4",
+    "group": "多主题相同属性",
+    "status": "answered",
+    "answer": "月光社的报名截止时间为2032年6月1日17:00。",
+    "actual": [
+      "H3"
+    ],
+    "candidates": [],
+    "resolved": "根据《月光社报名办法》，截止时间呢",
+    "errors": [],
+    "ms": 1525
+  },
+  {
+    "q": "青石馆几点闭馆？",
+    "refs": "F2",
+    "terms": "17:30",
+    "scope": "",
+    "reset": false,
+    "id": "R8-D08-1",
+    "group": "最近对象",
+    "status": "answered",
+    "answer": "青石馆的闭馆时间为17:30。",
+    "actual": [
+      "F2"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 1489
+  },
+  {
+    "q": "碧水馆呢？",
+    "refs": "G2",
+    "terms": "18:00",
+    "scope": "G",
+    "reset": false,
+    "id": "R8-D08-2",
+    "group": "最近对象",
+    "status": "answered",
+    "answer": "碧水馆的闭馆时间为18:00。",
+    "actual": [
+      "G2"
+    ],
+    "candidates": [],
+    "resolved": "根据《碧水馆参观须知》，闭馆时间",
+    "errors": [],
+    "ms": 1354
+  },
+  {
+    "q": "上一家在哪入场？",
+    "refs": "F1",
+    "terms": "东门",
+    "scope": "F",
+    "reset": false,
+    "id": "R8-D08-3",
+    "group": "最近对象",
+    "status": "answered",
+    "answer": "在东门入场",
+    "actual": [
+      "F1"
+    ],
+    "candidates": [],
+    "resolved": "根据《青石馆参观须知》，在哪入场",
+    "errors": [],
+    "ms": 1204
+  },
+  {
+    "q": "刚才另一家呢？",
+    "refs": "G1",
+    "terms": "北门",
+    "scope": "G",
+    "reset": false,
+    "id": "R8-D08-4",
+    "group": "最近对象",
+    "status": "answered",
+    "answer": "在北门入场",
+    "actual": [
+      "G1"
+    ],
+    "candidates": [],
+    "resolved": "根据《碧水馆参观须知》，在哪入场",
+    "errors": [],
+    "ms": 999
+  },
+  {
+    "q": "《云杉学堂课程通知》里学费多少？",
+    "refs": "A1",
+    "terms": "460",
+    "scope": "A",
+    "reset": false,
+    "id": "R8-D09-1",
+    "group": "话题切换",
+    "status": "answered",
+    "answer": "云杉学堂的学费为460元。",
+    "actual": [
+      "A1"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 1137
+  },
+  {
+    "q": "另外问一下，月光社报名截止时间是什么时候？",
+    "refs": "H3",
+    "terms": "17:00",
+    "scope": "H",
+    "reset": false,
+    "id": "R8-D09-2",
+    "group": "话题切换",
+    "status": "answered",
+    "answer": "月光社的报名截止时间为2032年6月1日17:00。",
+    "actual": [
+      "H3"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 1545
+  },
+  {
+    "q": "那报名费是多少？",
+    "refs": "",
+    "terms": "",
+    "scope": "H",
+    "reset": false,
+    "id": "R8-D09-3",
+    "group": "话题切换",
+    "status": "insufficient",
+    "answer": "",
+    "actual": [],
+    "candidates": [
+      "H1",
+      "H3",
+      "H2"
+    ],
+    "resolved": "根据《月光社报名办法》，报名费是多少",
+    "errors": [],
+    "ms": 1737
+  },
+  {
+    "q": "那里面有没有云杉学堂的学费？",
+    "refs": "",
+    "terms": "",
+    "scope": "H",
+    "reset": false,
+    "id": "R8-D09-4",
+    "group": "话题切换",
+    "status": "needs_review",
+    "answer": "",
+    "actual": [],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 44
+  },
+  {
+    "q": "青石馆和碧水馆分别几点闭馆？",
+    "refs": "F2 G2",
+    "terms": "17:30 18:00",
+    "scope": "",
+    "reset": false,
+    "id": "R8-D10-1",
+    "group": "跨主题纠错",
+    "status": "answered",
+    "answer": "《青石馆参观须知》青石馆的闭馆时间为17:30。\n《碧水馆参观须知》碧水馆的闭馆时间为18:00。",
+    "actual": [
+      "F2",
+      "G2"
+    ],
+    "candidates": [],
+    "resolved": "《青石馆参观须知》和《碧水馆参观须知》，青石馆和碧水馆分别几点闭馆？",
+    "errors": [],
+    "ms": 1699
+  },
+  {
+    "q": "我说的是前者，它在哪入场？",
+    "refs": "F1",
+    "terms": "东门",
+    "scope": "F",
+    "reset": false,
+    "id": "R8-D10-2",
+    "group": "跨主题纠错",
+    "status": "answered",
+    "answer": "青石馆的入口在东门。",
+    "actual": [
+      "F1"
+    ],
+    "candidates": [],
+    "resolved": "根据《青石馆参观须知》，它在哪入场",
+    "errors": [],
+    "ms": 736
+  },
+  {
+    "q": "不对，我是问后者的入口。",
+    "refs": "G1",
+    "terms": "北门",
+    "scope": "G",
+    "reset": false,
+    "id": "R8-D10-3",
+    "group": "跨主题纠错",
+    "status": "answered",
+    "answer": "碧水馆的入口在北门。",
+    "actual": [
+      "G1"
+    ],
+    "candidates": [],
+    "resolved": "根据《碧水馆参观须知》，入口",
+    "errors": [],
+    "ms": 729
+  },
+  {
+    "q": "这家可以个人预约吗？",
+    "refs": "G3",
+    "terms": "个人",
+    "scope": "G",
+    "reset": false,
+    "id": "R8-D10-4",
+    "group": "跨主题纠错",
+    "status": "answered",
+    "answer": "碧水馆允许个人预约。",
+    "actual": [
+      "G3"
+    ],
+    "candidates": [],
+    "resolved": "根据《碧水馆参观须知》，可以个人预约吗",
+    "errors": [],
+    "ms": 613
+  },
+  {
+    "q": "云杉学堂、白榆学堂和海棠学堂分别在哪里上课？",
+    "refs": "A2 C2 B2",
+    "terms": "竹林楼 体育馆 明月楼",
+    "scope": "",
+    "reset": false,
+    "id": "R8-D11-1",
+    "group": "三对象",
+    "status": "answered",
+    "answer": "云杉学堂在竹林楼一层上课，白榆学堂在体育馆东厅上课，海棠学堂在明月楼二层上课。",
+    "actual": [
+      "A2",
+      "C2",
+      "B2"
+    ],
+    "candidates": [],
+    "resolved": "《云杉学堂课程通知》和《白榆学堂课程通知》和《海棠学堂课程通知》，云杉学堂、白榆学堂和海棠学堂分别在哪里上课？",
+    "errors": [],
+    "ms": 1455
+  },
+  {
+    "q": "第二家是谁授课？",
+    "refs": "C3",
+    "terms": "方老师",
+    "scope": "C",
+    "reset": false,
+    "id": "R8-D11-2",
+    "group": "三对象",
+    "status": "answered",
+    "answer": "方老师",
+    "actual": [
+      "C3"
+    ],
+    "candidates": [],
+    "resolved": "根据《白榆学堂课程通知》，是谁授课",
+    "errors": [],
+    "ms": 583
+  },
+  {
+    "q": "第三家呢？",
+    "refs": "B3",
+    "terms": "黄老师",
+    "scope": "B",
+    "reset": false,
+    "id": "R8-D11-3",
+    "group": "三对象",
+    "status": "answered",
+    "answer": "黄老师",
+    "actual": [
+      "B3"
+    ],
+    "candidates": [],
+    "resolved": "根据《海棠学堂课程通知》，是谁授课",
+    "errors": [],
+    "ms": 603
+  },
+  {
+    "q": "第一家呢？",
+    "refs": "A3",
+    "terms": "秦老师",
+    "scope": "A",
+    "reset": false,
+    "id": "R8-D11-4",
+    "group": "三对象",
+    "status": "answered",
+    "answer": "秦老师",
+    "actual": [
+      "A3"
+    ],
+    "candidates": [],
+    "resolved": "根据《云杉学堂课程通知》，是谁授课",
+    "errors": [],
+    "ms": 734
+  },
+  {
+    "q": "云杉学堂和海棠学堂以及白榆学堂的学费分别是多少？",
+    "refs": "A1 B1 C1",
+    "terms": "460 580 520",
+    "scope": "",
+    "reset": false,
+    "id": "R8-D12-1",
+    "group": "三对象选择",
+    "status": "answered",
+    "answer": "《云杉学堂课程通知》云杉学堂的学费为460元。\n《海棠学堂课程通知》海棠学堂的学费为580元。\n《白榆学堂课程通知》白榆学堂的学费为520元。",
+    "actual": [
+      "A1",
+      "B1",
+      "C1"
+    ],
+    "candidates": [],
+    "resolved": "《云杉学堂课程通知》和《海棠学堂课程通知》和《白榆学堂课程通知》，云杉学堂和海棠学堂以及白榆学堂的学费分别是多少？",
+    "errors": [],
+    "ms": 1895
+  },
+  {
+    "q": "最贵的那家哪位老师授课？",
+    "refs": "B3",
+    "terms": "黄老师",
+    "scope": "B",
+    "reset": false,
+    "id": "R8-D12-2",
+    "group": "三对象选择",
+    "status": "answered",
+    "answer": "黄老师",
+    "actual": [
+      "B3"
+    ],
+    "candidates": [],
+    "resolved": "根据《海棠学堂课程通知》，哪位老师授课",
+    "errors": [],
+    "ms": 653
+  },
+  {
+    "q": "最便宜的那家呢？",
+    "refs": "A3",
+    "terms": "秦老师",
+    "scope": "A",
+    "reset": false,
+    "id": "R8-D12-3",
+    "group": "三对象选择",
+    "status": "answered",
+    "answer": "云杉学堂的授课老师是秦老师。",
+    "actual": [
+      "A3"
+    ],
+    "candidates": [],
+    "resolved": "根据《云杉学堂课程通知》，老师",
+    "errors": [],
+    "ms": 854
+  },
+  {
+    "q": "青石馆和碧水馆的门票分别多少钱？",
+    "refs": "F4 G4",
+    "terms": "35",
+    "scope": "",
+    "reset": false,
+    "id": "R8-D13-1",
+    "group": "拒绝歧义",
+    "status": "answered",
+    "answer": "《青石馆参观须知》青石馆的门票为35元。\n《碧水馆参观须知》碧水馆的门票为35元。",
+    "actual": [
+      "F4",
+      "G4"
+    ],
+    "candidates": [],
+    "resolved": "《青石馆参观须知》和《碧水馆参观须知》，青石馆和碧水馆的门票分别多少钱？",
+    "errors": [],
+    "ms": 2073
+  },
+  {
+    "q": "便宜的那个馆入口在哪？",
+    "refs": "",
+    "terms": "",
+    "scope": "FG",
+    "reset": false,
+    "id": "R8-D13-2",
+    "group": "拒绝歧义",
+    "status": "needs_review",
+    "answer": "",
+    "actual": [],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 44
+  },
+  {
+    "q": "我指碧水馆的入口。",
+    "refs": "G1",
+    "terms": "北门",
+    "scope": "G",
+    "reset": false,
+    "id": "R8-D13-3",
+    "group": "拒绝歧义",
+    "status": "answered",
+    "answer": "碧水馆的入口在北门。",
+    "actual": [
+      "G1"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 970
+  },
+  {
+    "q": "《云杉学堂课程通知》中的上课地点在哪里？",
+    "refs": "A2",
+    "terms": "竹林楼",
+    "scope": "A",
+    "reset": false,
+    "id": "R8-D14-1",
+    "group": "未提及对象",
+    "status": "answered",
+    "answer": "云杉学堂的上课地点在竹林楼一层。",
+    "actual": [
+      "A2"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 1692
+  },
+  {
+    "q": "那松柏学堂呢？",
+    "refs": "",
+    "terms": "",
+    "scope": "",
+    "reset": false,
+    "id": "R8-D14-2",
+    "group": "未提及对象",
+    "status": "needs_review",
+    "answer": "",
+    "actual": [],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 44
+  },
+  {
+    "q": "那这份资料里有没有写海棠的学费？",
+    "refs": "",
+    "terms": "",
+    "scope": "A",
+    "reset": false,
+    "id": "R8-D14-3",
+    "group": "未提及对象",
+    "status": "needs_review",
+    "answer": "",
+    "actual": [],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 33
+  },
+  {
+    "q": "《器材室借用清单》中投影仪的押金是多少？",
+    "refs": "I1",
+    "terms": "100",
+    "scope": "I",
+    "reset": false,
+    "id": "R8-D15-1",
+    "group": "同一资料",
+    "status": "answered",
+    "answer": "投影仪的借用押金为100元。",
+    "actual": [
+      "I1"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 1359
+  },
+  {
+    "q": "那话筒呢？",
+    "refs": "I2",
+    "terms": "50",
+    "scope": "I",
+    "reset": false,
+    "id": "R8-D15-2",
+    "group": "同一资料",
+    "status": "answered",
+    "answer": "话筒的借用押金为50元。",
+    "actual": [
+      "I2"
+    ],
+    "candidates": [],
+    "resolved": "根据《器材室借用清单》，话筒押金",
+    "errors": [],
+    "ms": 1341
+  },
+  {
+    "q": "它要还到哪里？",
+    "refs": "I4",
+    "terms": "东楼库房",
+    "scope": "I",
+    "reset": false,
+    "id": "R8-D15-3",
+    "group": "同一资料",
+    "status": "answered",
+    "answer": "话筒归还地点为东楼库房。",
+    "actual": [
+      "I4"
+    ],
+    "candidates": [],
+    "resolved": "根据《器材室借用清单》，话筒要还到哪里",
+    "errors": [],
+    "ms": 2501
+  },
+  {
+    "q": "投影仪呢？",
+    "refs": "I3",
+    "terms": "西楼库房",
+    "scope": "I",
+    "reset": false,
+    "id": "R8-D15-4",
+    "group": "同一资料",
+    "status": "answered",
+    "answer": "投影仪归还地点为西楼库房。",
+    "actual": [
+      "I3"
+    ],
+    "candidates": [],
+    "resolved": "根据《器材室借用清单》，投影仪话筒要还到哪里",
+    "errors": [],
+    "ms": 1627
+  },
+  {
+    "q": "《器材室借用清单》里投影仪和话筒哪个押金更高？",
+    "refs": "I1 I2",
+    "terms": "投影仪 高",
+    "scope": "",
+    "reset": false,
+    "id": "R8-D16-1",
+    "group": "同文档比较",
+    "status": "answered",
+    "answer": "投影仪押金更高（100元），话筒为50元。",
+    "actual": [
+      "I1",
+      "I2"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 1781
+  },
+  {
+    "q": "便宜的那个在哪里归还？",
+    "refs": "I4",
+    "terms": "东楼库房",
+    "scope": "I",
+    "reset": false,
+    "id": "R8-D16-2",
+    "group": "同文档比较",
+    "status": "answered",
+    "answer": "话筒归还地点为东楼库房。",
+    "actual": [
+      "I4"
+    ],
+    "candidates": [],
+    "resolved": "根据《器材室借用清单》，话筒在哪里归还",
+    "errors": [],
+    "ms": 741
+  },
+  {
+    "q": "另一个呢？",
+    "refs": "I3",
+    "terms": "西楼库房",
+    "scope": "I",
+    "reset": false,
+    "id": "R8-D16-3",
+    "group": "同文档比较",
+    "status": "answered",
+    "answer": "投影仪归还地点为西楼库房。",
+    "actual": [
+      "I3"
+    ],
+    "candidates": [],
+    "resolved": "根据《器材室借用清单》，投影仪话筒在哪里归还",
+    "errors": [],
+    "ms": 752
+  },
+  {
+    "q": "霞光队的发车时间是什么时候？",
+    "refs": "D2",
+    "terms": "07:15",
+    "scope": "",
+    "reset": false,
+    "id": "R8-D17-1",
+    "group": "新对象与旧对象",
+    "status": "answered",
+    "answer": "霞光队的发车时间为07:15。",
+    "actual": [
+      "D2"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 881
+  },
+  {
+    "q": "那霁月队呢？",
+    "refs": "E2",
+    "terms": "08:45",
+    "scope": "E",
+    "reset": false,
+    "id": "R8-D17-2",
+    "group": "新对象与旧对象",
+    "status": "answered",
+    "answer": "霁月队的发车时间为08:45。",
+    "actual": [
+      "E2"
+    ],
+    "candidates": [],
+    "resolved": "根据《霁月队出行安排》，发车时间",
+    "errors": [],
+    "ms": 644
+  },
+  {
+    "q": "刚才先发车的那队领队是谁？",
+    "refs": "D4",
+    "terms": "邹老师",
+    "scope": "D",
+    "reset": false,
+    "id": "R8-D17-3",
+    "group": "新对象与旧对象",
+    "status": "answered",
+    "answer": "霞光队的领队是邹老师。",
+    "actual": [
+      "D4"
+    ],
+    "candidates": [],
+    "resolved": "根据《霞光队出行安排》，领队是谁",
+    "errors": [],
+    "ms": 722
+  },
+  {
+    "q": "另外一队呢？",
+    "refs": "E4",
+    "terms": "齐老师",
+    "scope": "E",
+    "reset": false,
+    "id": "R8-D17-4",
+    "group": "新对象与旧对象",
+    "status": "answered",
+    "answer": "领队是齐老师",
+    "actual": [
+      "E4"
+    ],
+    "candidates": [],
+    "resolved": "根据《霁月队出行安排》，领队",
+    "errors": [],
+    "ms": 661
+  },
+  {
+    "q": "只看《碧水馆参观须知》，闭馆时间是多少？",
+    "refs": "G2",
+    "terms": "18:00",
+    "scope": "G",
+    "reset": false,
+    "id": "R8-D18-1",
+    "group": "越界拒答",
+    "status": "answered",
+    "answer": "碧水馆的闭馆时间为18:00。",
+    "actual": [
+      "G2"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 1390
+  },
+  {
+    "q": "仅凭这份资料能知道青石馆的入口吗？",
+    "refs": "",
+    "terms": "",
+    "scope": "G",
+    "reset": false,
+    "id": "R8-D18-2",
+    "group": "越界拒答",
+    "status": "needs_review",
+    "answer": "",
+    "actual": [],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 38
+  },
+  {
+    "q": "现在改查《青石馆参观须知》，入口在哪？",
+    "refs": "F1",
+    "terms": "东门",
+    "scope": "F",
+    "reset": false,
+    "id": "R8-D18-3",
+    "group": "越界拒答",
+    "status": "answered",
+    "answer": "青石馆的入口在东门。",
+    "actual": [
+      "F1"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 822
+  },
+  {
+    "q": "这个馆的门票呢？",
+    "refs": "F4",
+    "terms": "35",
+    "scope": "F",
+    "reset": false,
+    "id": "R8-D18-4",
+    "group": "越界拒答",
+    "status": "answered",
+    "answer": "青石馆的门票为35元。",
+    "actual": [
+      "F4"
+    ],
+    "candidates": [],
+    "resolved": "根据《青石馆参观须知》，馆的门票呢",
+    "errors": [],
+    "ms": 981
+  },
+  {
+    "q": "云杉学堂和海棠学堂哪个学费更高？",
+    "refs": "A1 B1",
+    "terms": "海棠 高",
+    "scope": "",
+    "reset": false,
+    "id": "R8-D19-1",
+    "group": "历史回溯",
+    "status": "answered",
+    "answer": "海棠学堂学费更高（580元），云杉学堂为460元。",
+    "actual": [
+      "A1",
+      "B1"
+    ],
+    "candidates": [],
+    "resolved": "《云杉学堂课程通知》和《海棠学堂课程通知》，云杉学堂和海棠学堂哪个学费更高？",
+    "errors": [],
+    "ms": 1202
+  },
+  {
+    "q": "云杉学堂在哪里上课？",
+    "refs": "A2",
+    "terms": "竹林楼",
+    "scope": "A",
+    "reset": false,
+    "id": "R8-D19-2",
+    "group": "历史回溯",
+    "status": "answered",
+    "answer": "云杉学堂的上课地点在竹林楼一层。",
+    "actual": [
+      "A2"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 1327
+  },
+  {
+    "q": "那谁教？",
+    "refs": "A3",
+    "terms": "秦老师",
+    "scope": "A",
+    "reset": false,
+    "id": "R8-D19-3",
+    "group": "历史回溯",
+    "status": "answered",
+    "answer": "秦老师",
+    "actual": [
+      "A3"
+    ],
+    "candidates": [],
+    "resolved": "根据《云杉学堂课程通知》，谁教",
+    "errors": [],
+    "ms": 927
+  },
+  {
+    "q": "它几点开课？",
+    "refs": "A4",
+    "terms": "09:20",
+    "scope": "A",
+    "reset": false,
+    "id": "R8-D19-4",
+    "group": "历史回溯",
+    "status": "answered",
+    "answer": "云杉学堂开课时间为09:20。",
+    "actual": [
+      "A4"
+    ],
+    "candidates": [],
+    "resolved": "根据《云杉学堂课程通知》，开课时间是什么时候？",
+    "errors": [],
+    "ms": 1280
+  },
+  {
+    "q": "最开始比较的另一家呢？",
+    "refs": "B4",
+    "terms": "08:10",
+    "scope": "B",
+    "reset": false,
+    "id": "R8-D19-5",
+    "group": "历史回溯",
+    "status": "answered",
+    "answer": "海棠学堂开课时间为08:10。",
+    "actual": [
+      "B4"
+    ],
+    "candidates": [],
+    "resolved": "根据《海棠学堂课程通知》，开课时间",
+    "errors": [],
+    "ms": 1204
+  },
+  {
+    "q": "青石馆的闭馆时间是几点？",
+    "refs": "F2",
+    "terms": "17:30",
+    "scope": "",
+    "reset": false,
+    "id": "R8-D20-1",
+    "group": "上下文重置",
+    "status": "answered",
+    "answer": "青石馆的闭馆时间为17:30。",
+    "actual": [
+      "F2"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 1197
+  },
+  {
+    "q": "换个话题，月光社报名截止时间是什么时候？",
+    "refs": "H3",
+    "terms": "17:00",
+    "scope": "",
+    "reset": false,
+    "id": "R8-D20-2",
+    "group": "上下文重置",
+    "status": "answered",
+    "answer": "月光社的报名截止时间为2032年6月1日17:00。",
+    "actual": [
+      "H3"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 1542
+  },
+  {
+    "q": "它的负责人呢？",
+    "refs": "H2",
+    "terms": "郭老师",
+    "scope": "H",
+    "reset": false,
+    "id": "R8-D20-3",
+    "group": "上下文重置",
+    "status": "answered",
+    "answer": "月光社的负责人是郭老师。",
+    "actual": [
+      "H2"
+    ],
+    "candidates": [],
+    "resolved": "根据《月光社报名办法》，负责人呢",
+    "errors": [],
+    "ms": 956
+  },
+  {
+    "q": "刚才那家馆的入口呢？",
+    "refs": "",
+    "terms": "",
+    "scope": "",
+    "reset": true,
+    "id": "R8-D20-4",
+    "group": "上下文重置",
+    "status": "needs_review",
+    "answer": "",
+    "actual": [],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 38
+  },
+  {
+    "q": "霞光队和霁月队的车费分别多少？",
+    "refs": "D3 E3",
+    "terms": "35 22",
+    "scope": "",
+    "reset": false,
+    "id": "R8-D21-1",
+    "group": "语义指代",
+    "status": "answered",
+    "answer": "《霞光队出行安排》霞光队的车费为35元。\n《霁月队出行安排》霁月队的车费为22元。",
+    "actual": [
+      "D3",
+      "E3"
+    ],
+    "candidates": [],
+    "resolved": "《霞光队出行安排》和《霁月队出行安排》，霞光队和霁月队的车费分别多少？",
+    "errors": [],
+    "ms": 2202
+  },
+  {
+    "q": "花钱少的那队几点发车？",
+    "refs": "E2",
+    "terms": "08:45",
+    "scope": "E",
+    "reset": false,
+    "id": "R8-D21-2",
+    "group": "语义指代",
+    "status": "answered",
+    "answer": "霁月队的发车时间为08:45。",
+    "actual": [
+      "E2"
+    ],
+    "candidates": [],
+    "resolved": "根据《霁月队出行安排》，发车时间是什么时候？",
+    "errors": [],
+    "ms": 1121
+  },
+  {
+    "q": "花钱多的那个呢？",
+    "refs": "D2",
+    "terms": "07:15",
+    "scope": "D",
+    "reset": false,
+    "id": "R8-D21-3",
+    "group": "语义指代",
+    "status": "answered",
+    "answer": "霞光队的发车时间为07:15。",
+    "actual": [
+      "D2"
+    ],
+    "candidates": [],
+    "resolved": "根据《霞光队出行安排》，发车时间",
+    "errors": [],
+    "ms": 1772
+  },
+  {
+    "q": "青石馆和碧水馆谁更晚闭馆？",
+    "refs": "F2 G2",
+    "terms": "碧水 晚",
+    "scope": "",
+    "reset": false,
+    "id": "R8-D22-1",
+    "group": "比较范围恢复",
+    "status": "answered",
+    "answer": "碧水馆更晚（18:00），青石馆为17:30。",
+    "actual": [
+      "F2",
+      "G2"
+    ],
+    "candidates": [],
+    "resolved": "《青石馆参观须知》和《碧水馆参观须知》，青石馆和碧水馆谁更晚闭馆？",
+    "errors": [],
+    "ms": 1213
+  },
+  {
+    "q": "较早的那个馆可以个人预约吗？",
+    "refs": "F3",
+    "terms": "团队",
+    "scope": "F",
+    "reset": false,
+    "id": "R8-D22-2",
+    "group": "比较范围恢复",
+    "status": "answered",
+    "answer": "青石馆仅允许团队预约。",
+    "actual": [
+      "F3"
+    ],
+    "candidates": [],
+    "resolved": "根据《青石馆参观须知》，馆可以个人预约吗",
+    "errors": [],
+    "ms": 1187
+  },
+  {
+    "q": "两家闭馆时间差几分钟？",
+    "refs": "F2 G2",
+    "terms": "30分钟",
+    "scope": "FG",
+    "reset": false,
+    "id": "R8-D22-3",
+    "group": "比较范围恢复",
+    "status": "answered",
+    "answer": "青石馆闭馆时间比碧水馆早30分钟。青石馆为17:30，碧水馆为18:00。",
+    "actual": [
+      "F2",
+      "G2"
+    ],
+    "candidates": [],
+    "resolved": "根据《青石馆参观须知》和《碧水馆参观须知》，两家闭馆时间差几分钟",
+    "errors": [],
+    "ms": 89
+  },
+  {
+    "q": "那两家入口分别在哪？",
+    "refs": "F1 G1",
+    "terms": "北门 东门",
+    "scope": "FG",
+    "reset": false,
+    "id": "R8-D22-4",
+    "group": "比较范围恢复",
+    "status": "answered",
+    "answer": "青石馆的入口在东门，碧水馆的入口在北门。",
+    "actual": [
+      "F1",
+      "G1"
+    ],
+    "candidates": [],
+    "resolved": "根据《青石馆参观须知》和《碧水馆参观须知》，两家入口分别在哪",
+    "errors": [],
+    "ms": 1412
+  }
+]

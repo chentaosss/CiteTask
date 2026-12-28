@@ -1,0 +1,207 @@
+{
+  "registration": [
+    "校验",
+    "重名",
+    "切换清空密码",
+    "注册后自动登录",
+    "独立空工作区",
+    "重新登录",
+    "桌面和窄屏"
+  ],
+  "demo": {
+    "account": "demo",
+    "status": "answered",
+    "total": 30,
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/api/documents",
+        "status": 200,
+        "api": "http://127.0.0.1:52300",
+        "allowed": "http://127.0.0.1:63977"
+      },
+      {
+        "method": "GET",
+        "path": "/api/stats/tasks",
+        "status": 200,
+        "api": "http://127.0.0.1:52300",
+        "allowed": "http://127.0.0.1:63977"
+      },
+      {
+        "method": "GET",
+        "path": "/api/tasks",
+        "status": 200,
+        "api": "http://127.0.0.1:52300",
+        "allowed": "http://127.0.0.1:63977"
+      },
+      {
+        "method": "GET",
+        "path": "/api/documents",
+        "status": 200,
+        "api": "http://127.0.0.1:52300",
+        "allowed": "http://127.0.0.1:63977"
+      },
+      {
+        "method": "GET",
+        "path": "/api/memories",
+        "status": 200,
+        "api": "http://127.0.0.1:52300",
+        "allowed": "http://127.0.0.1:63977"
+      },
+      {
+        "method": "POST",
+        "path": "/api/memories",
+        "status": 201,
+        "api": "http://127.0.0.1:52300",
+        "allowed": "http://127.0.0.1:63977"
+      },
+      {
+        "method": "PUT",
+        "path": "/api/memories/1",
+        "status": 200,
+        "api": "http://127.0.0.1:52300",
+        "allowed": "http://127.0.0.1:63977"
+      },
+      {
+        "method": "PUT",
+        "path": "/api/memories/1",
+        "status": 200,
+        "api": "http://127.0.0.1:52300",
+        "allowed": "http://127.0.0.1:63977"
+      },
+      {
+        "method": "POST",
+        "path": "/api/qa",
+        "status": 200,
+        "api": "http://127.0.0.1:52300",
+        "allowed": "http://127.0.0.1:63977"
+      },
+      {
+        "method": "GET",
+        "path": "/api/documents/1",
+        "status": 200,
+        "api": "http://127.0.0.1:52300",
+        "allowed": "http://127.0.0.1:63977"
+      },
+      {
+        "method": "GET",
+        "path": "/api/memories",
+        "status": 200,
+        "api": "http://127.0.0.1:52300",
+        "allowed": "http://127.0.0.1:63977"
+      },
+      {
+        "method": "GET",
+        "path": "/api/memories/1",
+        "status": 200,
+        "api": "http://127.0.0.1:52300",
+        "allowed": "http://127.0.0.1:63977"
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/memories/1",
+        "status": 200,
+        "api": "http://127.0.0.1:52300",
+        "allowed": "http://127.0.0.1:63977"
+      }
+    ]
+  },
+  "guest": {
+    "account": "guest",
+    "status": "empty",
+    "total": 0,
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/api/documents",
+        "status": 200,
+        "api": "http://127.0.0.1:52300",
+        "allowed": "http://127.0.0.1:63977"
+      },
+      {
+        "method": "GET",
+        "path": "/api/tasks",
+        "status": 200,
+        "api": "http://127.0.0.1:52300",
+        "allowed": "http://127.0.0.1:63977"
+      },
+      {
+        "method": "GET",
+        "path": "/api/stats/tasks",
+        "status": 200,
+        "api": "http://127.0.0.1:52300",
+        "allowed": "http://127.0.0.1:63977"
+      },
+      {
+        "method": "GET",
+        "path": "/api/documents",
+        "status": 200,
+        "api": "http://127.0.0.1:52300",
+        "allowed": "http://127.0.0.1:63977"
+      },
+      {
+        "method": "GET",
+        "path": "/api/memories",
+        "status": 200,
+        "api": "http://127.0.0.1:52300",
+        "allowed": "http://127.0.0.1:63977"
+      },
+      {
+        "method": "POST",
+        "path": "/api/memories",
+        "status": 201,
+        "api": "http://127.0.0.1:52300",
+        "allowed": "http://127.0.0.1:63977"
+      },
+      {
+        "method": "PUT",
+        "path": "/api/memories/2",
+        "status": 200,
+        "api": "http://127.0.0.1:52300",
+        "allowed": "http://127.0.0.1:63977"
+      },
+      {
+        "method": "PUT",
+        "path": "/api/memories/2",
+        "status": 200,
+        "api": "http://127.0.0.1:52300",
+        "allowed": "http://127.0.0.1:63977"
+      },
+      {
+        "method": "POST",
+        "path": "/api/qa",
+        "status": 200,
+        "api": "http://127.0.0.1:52300",
+        "allowed": "http://127.0.0.1:63977"
+      },
+      {
+        "method": "GET",
+        "path": "/api/memories",
+        "status": 200,
+        "api": "http://127.0.0.1:52300",
+        "allowed": "http://127.0.0.1:63977"
+      },
+      {
+        "method": "GET",
+        "path": "/api/memories/2",
+        "status": 200,
+        "api": "http://127.0.0.1:52300",
+        "allowed": "http://127.0.0.1:63977"
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/memories/2",
+        "status": 200,
+        "api": "http://127.0.0.1:52300",
+        "allowed": "http://127.0.0.1:63977"
+      }
+    ]
+  },
+  "swagger": {
+    "user": "demo",
+    "status": "answered",
+    "source": "报告要求",
+    "position": 2,
+    "afterReload": 401
+  }
+}

@@ -1,0 +1,874 @@
+[
+  {
+    "q": "竹林营和海星营哪个住宿费更高？",
+    "refs": "A1 B1",
+    "terms": "竹林 高",
+    "scope": "",
+    "reset": false,
+    "id": "H8-D01-1",
+    "group": "前后切换",
+    "status": "answered",
+    "answer": "竹林营住宿费更高（260元），海星营为210元。",
+    "actual": [
+      "B1",
+      "A1"
+    ],
+    "candidates": [],
+    "resolved": "《竹林营活动通知》和《海星营活动通知》，竹林营和海星营哪个住宿费更高？",
+    "errors": [],
+    "ms": 503
+  },
+  {
+    "q": "更便宜的那家在哪里集合？",
+    "refs": "A2",
+    "terms": "滨江公园",
+    "scope": "A",
+    "reset": false,
+    "id": "H8-D01-2",
+    "group": "前后切换",
+    "status": "answered",
+    "answer": "滨江公园",
+    "actual": [
+      "A2"
+    ],
+    "candidates": [],
+    "resolved": "根据《海星营活动通知》，在哪里集合",
+    "errors": [],
+    "ms": 316
+  },
+  {
+    "q": "另外一家呢？",
+    "refs": "B2",
+    "terms": "体育场",
+    "scope": "B",
+    "reset": false,
+    "id": "H8-D01-3",
+    "group": "前后切换",
+    "status": "answered",
+    "answer": "体育场西门",
+    "actual": [
+      "B2"
+    ],
+    "candidates": [],
+    "resolved": "根据《竹林营活动通知》，在哪里集合",
+    "errors": [],
+    "ms": 348
+  },
+  {
+    "q": "先前较便宜的那家负责人是谁？",
+    "refs": "A3",
+    "terms": "杨老师",
+    "scope": "A",
+    "reset": false,
+    "id": "H8-D01-4",
+    "group": "前后切换",
+    "status": "answered",
+    "answer": "海星营的负责人是杨老师。",
+    "actual": [
+      "A3"
+    ],
+    "candidates": [],
+    "resolved": "根据《海星营活动通知》，负责人是谁",
+    "errors": [],
+    "ms": 399
+  },
+  {
+    "q": "海星营的负责人是谁？",
+    "refs": "A3",
+    "terms": "杨老师",
+    "scope": "",
+    "reset": false,
+    "id": "H8-D02-1",
+    "group": "跨话题回指",
+    "status": "answered",
+    "answer": "海星营的负责人是杨老师。",
+    "actual": [
+      "A3"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 395
+  },
+  {
+    "q": "换个话题，彩虹社的面试地点在哪？",
+    "refs": "F1",
+    "terms": "教研楼",
+    "scope": "F",
+    "reset": false,
+    "id": "H8-D02-2",
+    "group": "跨话题回指",
+    "status": "answered",
+    "answer": "彩虹社的面试地点是教研楼五层。",
+    "actual": [
+      "F1"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 447
+  },
+  {
+    "q": "回到刚才那个营，几点出发？",
+    "refs": "A4",
+    "terms": "08:25",
+    "scope": "A",
+    "reset": false,
+    "id": "H8-D02-3",
+    "group": "跨话题回指",
+    "status": "answered",
+    "answer": "海星营的出发时间为08:25。",
+    "actual": [
+      "A4"
+    ],
+    "candidates": [],
+    "resolved": "根据《海星营活动通知》，出发时间是什么时候？",
+    "errors": [],
+    "ms": 416
+  },
+  {
+    "q": "那集合地点呢？",
+    "refs": "A2",
+    "terms": "滨江公园",
+    "scope": "A",
+    "reset": false,
+    "id": "H8-D02-4",
+    "group": "跨话题回指",
+    "status": "answered",
+    "answer": "集合地点是滨江公园。",
+    "actual": [
+      "A2"
+    ],
+    "candidates": [],
+    "resolved": "根据《海星营活动通知》，集合地点呢",
+    "errors": [],
+    "ms": 369
+  },
+  {
+    "q": "江岸营、海星营和竹林营各自的住宿费是多少？",
+    "refs": "C1 A1 B1",
+    "terms": "185 210 260",
+    "scope": "",
+    "reset": false,
+    "id": "H8-D03-1",
+    "group": "三方选择",
+    "status": "answered",
+    "answer": "《江岸营活动通知》江岸营的住宿费为185元。\n《海星营活动通知》海星营的住宿费为210元。\n《竹林营活动通知》竹林营的住宿费为260元。",
+    "actual": [
+      "C1",
+      "A1",
+      "B1"
+    ],
+    "candidates": [],
+    "resolved": "《江岸营活动通知》和《海星营活动通知》和《竹林营活动通知》，江岸营、海星营和竹林营各自的住宿费是多少？",
+    "errors": [],
+    "ms": 983
+  },
+  {
+    "q": "第三家在哪里集合？",
+    "refs": "B2",
+    "terms": "体育场",
+    "scope": "B",
+    "reset": false,
+    "id": "H8-D03-2",
+    "group": "三方选择",
+    "status": "answered",
+    "answer": "体育场西门",
+    "actual": [
+      "B2"
+    ],
+    "candidates": [],
+    "resolved": "根据《竹林营活动通知》，在哪里集合",
+    "errors": [],
+    "ms": 366
+  },
+  {
+    "q": "第二家呢？",
+    "refs": "A2",
+    "terms": "滨江公园",
+    "scope": "A",
+    "reset": false,
+    "id": "H8-D03-3",
+    "group": "三方选择",
+    "status": "answered",
+    "answer": "滨江公园",
+    "actual": [
+      "A2"
+    ],
+    "candidates": [],
+    "resolved": "根据《海星营活动通知》，在哪里集合",
+    "errors": [],
+    "ms": 279
+  },
+  {
+    "q": "第一家的负责人呢？",
+    "refs": "C3",
+    "terms": "周老师",
+    "scope": "C",
+    "reset": false,
+    "id": "H8-D03-4",
+    "group": "三方选择",
+    "status": "answered",
+    "answer": "江岸营的负责人是周老师。",
+    "actual": [
+      "C3"
+    ],
+    "candidates": [],
+    "resolved": "根据《江岸营活动通知》，负责人呢",
+    "errors": [],
+    "ms": 426
+  },
+  {
+    "q": "天鹅剧场和山雀剧场谁的票价更低？",
+    "refs": "D2 E2",
+    "terms": "天鹅 低",
+    "scope": "",
+    "reset": false,
+    "id": "H8-D04-1",
+    "group": "跨轮指标",
+    "status": "answered",
+    "answer": "天鹅剧场票价更低（88元），山雀剧场为108元。",
+    "actual": [
+      "D2",
+      "E2"
+    ],
+    "candidates": [],
+    "resolved": "《天鹅剧场演出须知》和《山雀剧场演出须知》，天鹅剧场和山雀剧场谁的票价更低？",
+    "errors": [],
+    "ms": 484
+  },
+  {
+    "q": "那两家开场时间相差多少分钟？",
+    "refs": "D1 E1",
+    "terms": "55分钟",
+    "scope": "DE",
+    "reset": false,
+    "id": "H8-D04-2",
+    "group": "跨轮指标",
+    "status": "needs_review",
+    "answer": "",
+    "actual": [],
+    "candidates": [
+      "D1",
+      "E1",
+      "D2",
+      "E2",
+      "D3"
+    ],
+    "resolved": "根据《天鹅剧场演出须知》和《山雀剧场演出须知》，票价两家开场时间相差多少分钟",
+    "errors": [
+      "漏答"
+    ],
+    "ms": 91
+  },
+  {
+    "q": "票价较高的那家用什么票入场？",
+    "refs": "E3",
+    "terms": "电子票",
+    "scope": "E",
+    "reset": false,
+    "id": "H8-D04-3",
+    "group": "跨轮指标",
+    "status": "answered",
+    "answer": "山雀剧场只接受电子票。",
+    "actual": [
+      "E3"
+    ],
+    "candidates": [],
+    "resolved": "根据《山雀剧场演出须知》，需要什么票才能入场？",
+    "errors": [],
+    "ms": 398
+  },
+  {
+    "q": "另一家呢？",
+    "refs": "D3",
+    "terms": "纸质票",
+    "scope": "D",
+    "reset": false,
+    "id": "H8-D04-4",
+    "group": "跨轮指标",
+    "status": "answered",
+    "answer": "需要凭纸质票入场",
+    "actual": [
+      "D3"
+    ],
+    "candidates": [],
+    "resolved": "根据《天鹅剧场演出须知》，需要什么票才能入场？",
+    "errors": [],
+    "ms": 348
+  },
+  {
+    "q": "《材料储物柜借用办法》里数码相机的押金是多少？",
+    "refs": "G2",
+    "terms": "240",
+    "scope": "G",
+    "reset": false,
+    "id": "H8-D05-1",
+    "group": "同一文档",
+    "status": "answered",
+    "answer": "数码相机的借用押金是240元。",
+    "actual": [
+      "G2"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 446
+  },
+  {
+    "q": "那平板电脑呢？",
+    "refs": "G1",
+    "terms": "150",
+    "scope": "G",
+    "reset": false,
+    "id": "H8-D05-2",
+    "group": "同一文档",
+    "status": "answered",
+    "answer": "平板电脑的借用押金是150元。",
+    "actual": [
+      "G1"
+    ],
+    "candidates": [],
+    "resolved": "根据《材料储物柜借用办法》，平板电脑押金",
+    "errors": [],
+    "ms": 419
+  },
+  {
+    "q": "它要还到哪里？",
+    "refs": "G3",
+    "terms": "一楼服务台",
+    "scope": "G",
+    "reset": false,
+    "id": "H8-D05-3",
+    "group": "同一文档",
+    "status": "answered",
+    "answer": "平板电脑要还到一楼服务台。",
+    "actual": [
+      "G3"
+    ],
+    "candidates": [],
+    "resolved": "根据《材料储物柜借用办法》，平板电脑要还到哪里",
+    "errors": [],
+    "ms": 406
+  },
+  {
+    "q": "数码相机呢？",
+    "refs": "G4",
+    "terms": "三楼器材间",
+    "scope": "G",
+    "reset": false,
+    "id": "H8-D05-4",
+    "group": "同一文档",
+    "status": "answered",
+    "answer": "数码相机的归还地点在三楼器材间。",
+    "actual": [
+      "G4"
+    ],
+    "candidates": [],
+    "resolved": "根据《材料储物柜借用办法》，数码相机平板电脑要还到哪里",
+    "errors": [],
+    "ms": 446
+  },
+  {
+    "q": "《彩虹社招新公告》里面试在哪儿？",
+    "refs": "F1",
+    "terms": "教研楼",
+    "scope": "F",
+    "reset": false,
+    "id": "H8-D06-1",
+    "group": "来源限制",
+    "status": "answered",
+    "answer": "面试地点是教研楼五层。",
+    "actual": [
+      "F1"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 414
+  },
+  {
+    "q": "同一份资料里有海星营的集合地点吗？",
+    "refs": "",
+    "terms": "",
+    "scope": "F",
+    "reset": false,
+    "id": "H8-D06-2",
+    "group": "来源限制",
+    "status": "needs_review",
+    "answer": "",
+    "actual": [],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 32
+  },
+  {
+    "q": "那里面有没有写山雀剧场的入口？",
+    "refs": "",
+    "terms": "",
+    "scope": "F",
+    "reset": false,
+    "id": "H8-D06-3",
+    "group": "来源限制",
+    "status": "needs_review",
+    "answer": "",
+    "actual": [],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 31
+  },
+  {
+    "q": "那指导老师呢？",
+    "refs": "F2",
+    "terms": "白老师",
+    "scope": "F",
+    "reset": false,
+    "id": "H8-D06-4",
+    "group": "来源限制",
+    "status": "answered",
+    "answer": "指导老师是白老师",
+    "actual": [
+      "F2"
+    ],
+    "candidates": [],
+    "resolved": "根据《彩虹社招新公告》，指导老师呢",
+    "errors": [],
+    "ms": 329
+  },
+  {
+    "q": "天鹅剧场和山雀剧场几点开场？",
+    "refs": "D1 E1",
+    "terms": "19:15 18:20",
+    "scope": "",
+    "reset": false,
+    "id": "H8-D07-1",
+    "group": "回到双方",
+    "status": "answered",
+    "answer": "《天鹅剧场演出须知》天鹅剧场的开场时间为19:15。\n《山雀剧场演出须知》山雀剧场的开场时间为18:20。",
+    "actual": [
+      "D1",
+      "E1"
+    ],
+    "candidates": [],
+    "resolved": "《天鹅剧场演出须知》和《山雀剧场演出须知》，天鹅剧场和山雀剧场几点开场？",
+    "errors": [],
+    "ms": 746
+  },
+  {
+    "q": "换个问题，彩虹社是谁指导？",
+    "refs": "F2",
+    "terms": "白老师",
+    "scope": "",
+    "reset": false,
+    "id": "H8-D07-2",
+    "group": "回到双方",
+    "status": "answered",
+    "answer": "彩虹社由白老师指导。",
+    "actual": [
+      "F2"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 392
+  },
+  {
+    "q": "回到刚才那两家，票价相差多少元？",
+    "refs": "D2 E2",
+    "terms": "20元",
+    "scope": "DE",
+    "reset": false,
+    "id": "H8-D07-3",
+    "group": "回到双方",
+    "status": "answered",
+    "answer": "天鹅剧场的费用比山雀剧场低20元。天鹅剧场为88元，山雀剧场为108元。",
+    "actual": [
+      "D2",
+      "E2"
+    ],
+    "candidates": [],
+    "resolved": "根据《天鹅剧场演出须知》和《山雀剧场演出须知》，票价相差多少元",
+    "errors": [],
+    "ms": 85
+  },
+  {
+    "q": "更贵的那家的入口在哪？",
+    "refs": "E4",
+    "terms": "西侧",
+    "scope": "E",
+    "reset": false,
+    "id": "H8-D07-4",
+    "group": "回到双方",
+    "status": "answered",
+    "answer": "入口位于西侧。",
+    "actual": [
+      "E4"
+    ],
+    "candidates": [],
+    "resolved": "根据《山雀剧场演出须知》，入口在哪",
+    "errors": [],
+    "ms": 324
+  },
+  {
+    "q": "竹林营的出发时间是几点？",
+    "refs": "B4",
+    "terms": "07:45",
+    "scope": "",
+    "reset": false,
+    "id": "H8-D08-1",
+    "group": "问法切换",
+    "status": "answered",
+    "answer": "竹林营的出发时间为07:45。",
+    "actual": [
+      "B4"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 475
+  },
+  {
+    "q": "海星营呢？",
+    "refs": "A4",
+    "terms": "08:25",
+    "scope": "A",
+    "reset": false,
+    "id": "H8-D08-2",
+    "group": "问法切换",
+    "status": "answered",
+    "answer": "海星营的出发时间为08:25。",
+    "actual": [
+      "A4"
+    ],
+    "candidates": [],
+    "resolved": "根据《海星营活动通知》，出发时间",
+    "errors": [],
+    "ms": 489
+  },
+  {
+    "q": "先出发的那家是谁负责？",
+    "refs": "B3",
+    "terms": "袁老师",
+    "scope": "B",
+    "reset": false,
+    "id": "H8-D08-3",
+    "group": "问法切换",
+    "status": "answered",
+    "answer": "袁老师",
+    "actual": [
+      "B3"
+    ],
+    "candidates": [],
+    "resolved": "根据《竹林营活动通知》，是谁负责",
+    "errors": [],
+    "ms": 280
+  },
+  {
+    "q": "另一家呢？",
+    "refs": "A3",
+    "terms": "杨老师",
+    "scope": "A",
+    "reset": false,
+    "id": "H8-D08-4",
+    "group": "问法切换",
+    "status": "answered",
+    "answer": "杨老师",
+    "actual": [
+      "A3"
+    ],
+    "candidates": [],
+    "resolved": "根据《海星营活动通知》，是谁负责",
+    "errors": [],
+    "ms": 292
+  },
+  {
+    "q": "海星营和江岸营谁的住宿费更低？",
+    "refs": "A1 C1",
+    "terms": "江岸 低",
+    "scope": "",
+    "reset": false,
+    "id": "H8-D09-1",
+    "group": "消除歧义",
+    "status": "answered",
+    "answer": "江岸营住宿费更低（185元），海星营为210元。",
+    "actual": [
+      "A1",
+      "C1"
+    ],
+    "candidates": [],
+    "resolved": "《海星营活动通知》和《江岸营活动通知》，海星营和江岸营谁的住宿费更低？",
+    "errors": [],
+    "ms": 445
+  },
+  {
+    "q": "它在哪集合？",
+    "refs": "",
+    "terms": "",
+    "scope": "AC",
+    "reset": false,
+    "id": "H8-D09-2",
+    "group": "消除歧义",
+    "status": "needs_review",
+    "answer": "",
+    "actual": [],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 38
+  },
+  {
+    "q": "前者的集合地点呢？",
+    "refs": "A2",
+    "terms": "滨江公园",
+    "scope": "A",
+    "reset": false,
+    "id": "H8-D09-3",
+    "group": "消除歧义",
+    "status": "answered",
+    "answer": "集合地点是滨江公园。",
+    "actual": [
+      "A2"
+    ],
+    "candidates": [],
+    "resolved": "根据《海星营活动通知》，集合地点呢",
+    "errors": [],
+    "ms": 395
+  },
+  {
+    "q": "后者呢？",
+    "refs": "C2",
+    "terms": "南湖码头",
+    "scope": "C",
+    "reset": false,
+    "id": "H8-D09-4",
+    "group": "消除歧义",
+    "status": "answered",
+    "answer": "南湖码头",
+    "actual": [
+      "C2"
+    ],
+    "candidates": [],
+    "resolved": "根据《江岸营活动通知》，集合地点",
+    "errors": [],
+    "ms": 349
+  },
+  {
+    "q": "《山雀剧场演出须知》写的是几点开场？",
+    "refs": "E1",
+    "terms": "18:20",
+    "scope": "E",
+    "reset": false,
+    "id": "H8-D10-1",
+    "group": "纠正对象",
+    "status": "answered",
+    "answer": "山雀剧场的开场时间为18:20。",
+    "actual": [
+      "E1"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 349
+  },
+  {
+    "q": "不，我想问天鹅剧场的开场时间。",
+    "refs": "D1",
+    "terms": "19:15",
+    "scope": "D",
+    "reset": false,
+    "id": "H8-D10-2",
+    "group": "纠正对象",
+    "status": "answered",
+    "answer": "天鹅剧场的开场时间为19:15。",
+    "actual": [
+      "D1"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 461
+  },
+  {
+    "q": "它的入口呢？",
+    "refs": "D4",
+    "terms": "东侧",
+    "scope": "D",
+    "reset": false,
+    "id": "H8-D10-3",
+    "group": "纠正对象",
+    "status": "answered",
+    "answer": "天鹅剧场的入口位于东侧。",
+    "actual": [
+      "D4"
+    ],
+    "candidates": [],
+    "resolved": "根据《天鹅剧场演出须知》，入口呢",
+    "errors": [],
+    "ms": 435
+  },
+  {
+    "q": "之前那一家入口呢？",
+    "refs": "E4",
+    "terms": "西侧",
+    "scope": "E",
+    "reset": false,
+    "id": "H8-D10-4",
+    "group": "纠正对象",
+    "status": "answered",
+    "answer": "山雀剧场的入口位于西侧。",
+    "actual": [
+      "E4"
+    ],
+    "candidates": [],
+    "resolved": "根据《山雀剧场演出须知》，入口呢",
+    "errors": [],
+    "ms": 368
+  },
+  {
+    "q": "江岸营和竹林营哪个先出发？",
+    "refs": "C4 B4",
+    "terms": "竹林 早",
+    "scope": "",
+    "reset": false,
+    "id": "H8-D11-1",
+    "group": "新话题边界",
+    "status": "answered",
+    "answer": "竹林营更早出发（07:45），江岸营为09:30。",
+    "actual": [
+      "C4",
+      "B4"
+    ],
+    "candidates": [],
+    "resolved": "《江岸营活动通知》和《竹林营活动通知》，江岸营和竹林营哪个先出发？",
+    "errors": [],
+    "ms": 500
+  },
+  {
+    "q": "换个话题，彩虹社面试地点在哪？",
+    "refs": "F1",
+    "terms": "教研楼",
+    "scope": "",
+    "reset": false,
+    "id": "H8-D11-2",
+    "group": "新话题边界",
+    "status": "answered",
+    "answer": "彩虹社的面试地点是教研楼五层。",
+    "actual": [
+      "F1"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 427
+  },
+  {
+    "q": "后者的费用多少？",
+    "refs": "",
+    "terms": "",
+    "scope": "F",
+    "reset": false,
+    "id": "H8-D11-3",
+    "group": "新话题边界",
+    "status": "needs_review",
+    "answer": "",
+    "actual": [],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 31
+  },
+  {
+    "q": "回到之前那两家，住宿费合计多少元？",
+    "refs": "C1 B1",
+    "terms": "445元",
+    "scope": "BC",
+    "reset": false,
+    "id": "H8-D11-4",
+    "group": "新话题边界",
+    "status": "answered",
+    "answer": "合计445元。江岸营为185元，竹林营为260元。",
+    "actual": [
+      "C1",
+      "B1"
+    ],
+    "candidates": [],
+    "resolved": "根据《江岸营活动通知》和《竹林营活动通知》，住宿费合计多少元",
+    "errors": [],
+    "ms": 85
+  },
+  {
+    "q": "海星营和竹林营哪个住宿费更高？",
+    "refs": "A1 B1",
+    "terms": "竹林 高",
+    "scope": "",
+    "reset": false,
+    "id": "H8-D12-1",
+    "group": "六轮回指",
+    "status": "answered",
+    "answer": "竹林营住宿费更高（260元），海星营为210元。",
+    "actual": [
+      "A1",
+      "B1"
+    ],
+    "candidates": [],
+    "resolved": "《海星营活动通知》和《竹林营活动通知》，海星营和竹林营哪个住宿费更高？",
+    "errors": [],
+    "ms": 502
+  },
+  {
+    "q": "海星营的集合地点呢？",
+    "refs": "A2",
+    "terms": "滨江公园",
+    "scope": "A",
+    "reset": false,
+    "id": "H8-D12-2",
+    "group": "六轮回指",
+    "status": "answered",
+    "answer": "海星营的集合地点是滨江公园。",
+    "actual": [
+      "A2"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 426
+  },
+  {
+    "q": "它的负责人是谁？",
+    "refs": "A3",
+    "terms": "杨老师",
+    "scope": "A",
+    "reset": false,
+    "id": "H8-D12-3",
+    "group": "六轮回指",
+    "status": "answered",
+    "answer": "海星营的负责人是杨老师。",
+    "actual": [
+      "A3"
+    ],
+    "candidates": [],
+    "resolved": "根据《海星营活动通知》，负责人是谁",
+    "errors": [],
+    "ms": 455
+  },
+  {
+    "q": "几点出发？",
+    "refs": "A4",
+    "terms": "08:25",
+    "scope": "A",
+    "reset": false,
+    "id": "H8-D12-4",
+    "group": "六轮回指",
+    "status": "answered",
+    "answer": "海星营的出发时间为08:25。",
+    "actual": [
+      "A4"
+    ],
+    "candidates": [],
+    "resolved": "根据《海星营活动通知》，出发时间是什么时候？",
+    "errors": [],
+    "ms": 395
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "field": {
+    "rag": 48,
+    "memory": 48,
+    "total": 96,
+    "sha256": "85be97fe0f23b00e4ad6520cddafd2eb501cddd9946af08d14bae39e21d3f2d9"
+  },
+  "holdout": {
+    "rag": 24,
+    "memory": 24,
+    "total": 48,
+    "sha256": "91587751ed9913a580963650f3d48b511f9050ee10523de4bbbd91aabf655aeb"
+  },
+  "fresh": {
+    "rag": 15,
+    "memory": 16,
+    "total": 32,
+    "sha256": "7c827d86ba99c3ea80c3006e4fec4c9f38a6236ec392cdc2ba3a22b3d22eb813"
+  },
+  "blind": {
+    "rag": 12,
+    "memory": 12,
+    "total": 24,
+    "sha256": "890c858ca0d7c6f4f9d0a764de5f109527ed2d959fb66363ae9153b2b83e0f6f"
+  },
+  "fifth": {
+    "rag": 21,
+    "memory": 24,
+    "total": 48,
+    "sha256": "96ffea78d6c1eab4284f7a4352f8e9014aab3e56772ae5ee11d8f6274e8d93a0"
+  },
+  "review": [
+    "V6",
+    "Q01",
+    "Q02",
+    "Q14"
+  ]
+}

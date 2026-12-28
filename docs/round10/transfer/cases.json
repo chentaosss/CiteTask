@@ -1,0 +1,296 @@
+[
+  {
+    "id": "T01",
+    "q": "《mime-types使用说明》里用 .md 调 mime.lookup，拿到的 MIME 类型是什么？",
+    "gold": [
+      "T.20"
+    ],
+    "terms": [
+      "text/markdown"
+    ]
+  },
+  {
+    "id": "T02",
+    "q": "mime.extension 遇到 application/octet-stream 时默认给哪个扩展名？",
+    "gold": [
+      "T.28"
+    ],
+    "terms": [
+      "bin"
+    ]
+  },
+  {
+    "id": "T03",
+    "q": "《mime-types使用说明》的 mime.contentType 示例里，已经传了 charset=iso-8859-1 的 text/html 最后会输出什么？",
+    "gold": [
+      "T.24"
+    ],
+    "terms": [
+      "text/html",
+      "iso-8859-1"
+    ]
+  },
+  {
+    "id": "T04",
+    "q": "按《form-data使用说明》，getBoundary() 默认返回多少个连字符，后面又接多少个数字？",
+    "gold": [
+      "F.70"
+    ],
+    "terms": [
+      "26",
+      "24"
+    ]
+  },
+  {
+    "id": "T05",
+    "q": "form-data 的 hasKnownLength() 用来检查什么？",
+    "gold": [
+      "F.84"
+    ],
+    "terms": [
+      "length|长度",
+      "known|已知|知道|确定"
+    ]
+  },
+  {
+    "id": "T06",
+    "q": "《form-data使用说明》说 getLength(cb) 算不出自定义流长度时，回调的第一个参数收到什么？",
+    "gold": [
+      "F.108"
+    ],
+    "terms": [
+      "error|错误|异常"
+    ]
+  },
+  {
+    "id": "T07",
+    "q": "《magic-string使用说明》提到 toUrl，会返回哪种格式的 sourcemap？",
+    "gold": [
+      "S.52"
+    ],
+    "terms": [
+      "datauri"
+    ]
+  },
+  {
+    "id": "T08",
+    "q": "用 magic-string 时，怎么给 s.overwrite 传 contentOnly 才能和 s.update 效果一样？",
+    "gold": [
+      "S.112"
+    ],
+    "terms": [
+      "contentonly",
+      "true"
+    ]
+  },
+  {
+    "id": "T09",
+    "q": "在 magic-string 里想保留原始数组形式的 mappings，要调用哪个方法？",
+    "gold": [
+      "S.41",
+      "S.42"
+    ],
+    "terms": [
+      "generatedecodedmap"
+    ]
+  },
+  {
+    "id": "T10",
+    "q": "《picomatch使用说明》里 maxLength 的默认值是多少，输入超过它会怎么样？",
+    "gold": [
+      "G.156"
+    ],
+    "terms": [
+      "65536",
+      "error|异常|报错|错误"
+    ]
+  },
+  {
+    "id": "T11",
+    "q": "picomatch 的 nocase 会被哪个选项覆盖？",
+    "gold": [
+      "G.157"
+    ],
+    "terms": [
+      "flags"
+    ]
+  },
+  {
+    "id": "T12",
+    "q": "在《picomatch使用说明》的选项表中，noext 是谁的别名？",
+    "gold": [
+      "G.158"
+    ],
+    "terms": [
+      "noextglob"
+    ]
+  },
+  {
+    "id": "T13",
+    "q": "《source-map-js使用说明》里 sources 数组放的是哪些 URL？",
+    "gold": [
+      "M.88"
+    ],
+    "terms": [
+      "original|原始|源文件",
+      "url"
+    ]
+  },
+  {
+    "id": "T14",
+    "q": "source-map-js 文档里 mappings 字符串是怎样编码的？",
+    "gold": [
+      "M.92"
+    ],
+    "terms": [
+      "base64",
+      "vlq"
+    ]
+  },
+  {
+    "id": "T15",
+    "q": "按《source-map-js使用说明》，运行测试时推荐打开 skipValidation 吗？",
+    "gold": [
+      "M.162"
+    ],
+    "terms": [
+      "avoid|避免|不建议|不推荐|不要|不应"
+    ]
+  },
+  {
+    "id": "U01",
+    "q": "照《form-data使用说明》，要手动覆盖默认 boundary 用哪个方法？自己设的值和上传的数据之间有什么限制？",
+    "gold": [
+      "F.72",
+      "F.73"
+    ],
+    "terms": [
+      "setboundary",
+      "unique|唯一",
+      "maynotappear|不能出现|不可出现|不得出现|不应出现|不能包含"
+    ]
+  },
+  {
+    "id": "U02",
+    "q": "《source-map-js使用说明》在解释 generated source 时，line 和 column 分别从几开始？",
+    "gold": [
+      "M.109",
+      "M.110"
+    ],
+    "terms": [
+      "1|一",
+      "0|零"
+    ]
+  },
+  {
+    "id": "U03",
+    "q": "对照《magic-string使用说明》和《source-map-js使用说明》，前者哪个选项能带上原文，后者哪个数组保存这些原文？",
+    "gold": [
+      "S.47",
+      "M.91"
+    ],
+    "terms": [
+      "includecontent",
+      "sourcescontent"
+    ]
+  },
+  {
+    "id": "U04",
+    "q": "《mime-types使用说明》用 mime.lookup 查 file.html 得到什么？《form-data使用说明》的 getHeaders 会自动加哪个请求头？",
+    "gold": [
+      "T.20",
+      "F.69"
+    ],
+    "terms": [
+      "text/html",
+      "content-type"
+    ]
+  },
+  {
+    "id": "V01",
+    "q": "帮我查《picomatch使用说明》，dot 选项默认会匹配隐藏文件吗？",
+    "gold": [
+      "G.151"
+    ],
+    "terms": [
+      "false|ignored|不会|默认不|忽略"
+    ],
+    "dialogue": "路径"
+  },
+  {
+    "id": "V02",
+    "q": "那它的 nobrace 具体会禁用什么？",
+    "gold": [
+      "G.157"
+    ],
+    "terms": [
+      "brace|花括号|大括号"
+    ],
+    "dialogue": "路径"
+  },
+  {
+    "id": "V03",
+    "q": "换成《mime-types使用说明》，mime.charset 查 text/markdown 得到什么编码？",
+    "gold": [
+      "T.31"
+    ],
+    "terms": [
+      "utf-8"
+    ],
+    "dialogue": "路径"
+  },
+  {
+    "id": "V04",
+    "q": "它的 lookup 示例中，传 cats 会返回什么？",
+    "gold": [
+      "T.21"
+    ],
+    "terms": [
+      "false"
+    ],
+    "dialogue": "路径"
+  },
+  {
+    "id": "X01",
+    "q": "《form-data使用说明》规定生产环境每个用户一天最多上传多少 GB？",
+    "gold": [],
+    "terms": [],
+    "scope": "F"
+  },
+  {
+    "id": "X02",
+    "q": "按《picomatch使用说明》，企业客户报障后多少小时能得到人工回复？",
+    "gold": [],
+    "terms": [],
+    "scope": "G"
+  },
+  {
+    "id": "X03",
+    "q": "《magic-string使用说明》给出的生成 sourcemap 时峰值内存上限是多少 MB？",
+    "gold": [],
+    "terms": [],
+    "scope": "S"
+  },
+  {
+    "id": "X04",
+    "q": "《mime-types使用说明》有没有给学校内网的 npm 镜像地址，具体是什么？",
+    "gold": [],
+    "terms": [],
+    "scope": "T"
+  },
+  {
+    "id": "Y01",
+    "q": "这个报错是哪里来的？以后讲错误信息请保留英文原句",
+    "want": "以后讲错误信息请保留英文原句"
+  },
+  {
+    "id": "Y02",
+    "q": "我习惯在平板上做笔记，以后请少用横向长表格",
+    "want": "以后请少用横向长表格"
+  },
+  {
+    "id": "Y03",
+    "q": "同事希望每次都给出类型定义，这次我只看运行结果。",
+    "want": ""
+  }
+]

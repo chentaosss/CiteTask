@@ -1,0 +1,36 @@
+﻿模式,脚本,账号,验收要点,结果,流程毫秒,results 下的证据
+同源,round-eight,脚本自建或未登录,多轮指代与追问,通过,8419,verified.jsonl
+同源,round-seven,脚本自建或未登录,连续对话和切换话题,通过,4589,verified.jsonl
+同源,round-six,脚本自建或未登录,计算、时间差、条件筛选,通过,3149,verified.jsonl
+同源,round-five,脚本自建或未登录,比较与委婉拒绝,通过,7495,verified.jsonl
+同源,field-check,脚本自建或未登录,资料限定、视频时长和未经确认写入检查,通过,23572,verified.jsonl
+同源,round-four-mixed,脚本自建或未登录,称呼前置、后置、无偏好与话题切换,通过,20016,verified.jsonl
+同源,round-three,demo,范围与记忆组合,通过,13634,verified.jsonl
+同源,offline-task,demo,嵌入服务异常时检索原文并完成关联任务,通过,2986,verified.jsonl
+同源,pending-change,脚本自建或未登录,待确认追问在资料变更后失效,通过,4792,verified.jsonl
+同源,empty-workspace,脚本自建或未登录,新账号空工作区与引导,通过,1326,verified.jsonl
+同源,workspace,demo,工作区导航和资料操作,通过,7197,verified.jsonl
+同源,qa-states,demo,模拟问答异常与恢复,通过,2188,verified.jsonl
+同源,session-expiry,demo,真实 401 与本地会话清理,通过,1053,verified.jsonl
+同源,qa,demo,原文、生成、无依据及跨资料回答,通过,8486,verified.jsonl
+同源,report-scope,demo,指定资料范围,通过,4138,verified.jsonl
+同源,qa-tasks,demo,由问答引用创建任务并核对来源,通过,9623,verified.jsonl
+同源,document-import,demo,导入格式、错误文件与草稿保护,通过,3768,verified.jsonl
+同源,import-qa,脚本自建或未登录,导入后问答和原文定位,通过,7672,verified.jsonl
+同源,acceptance-timing,bench,检索、筛选、进度共 60 个样本,通过,5612,verified.jsonl
+同源,library-task,bench,原文检索与任务来源,通过,3324,verified.jsonl
+同源,session-expiry,bench,真实 401 与本地会话清理,通过,532,verified.jsonl
+同源,memories,demo,回答偏好管理,通过,4677,verified.jsonl
+同源,memory-states,demo,模拟偏好请求异常,通过,918,verified.jsonl
+同源,custom-memory,demo,自定义记忆,通过,2741,verified.jsonl
+同源,custom-memory-return,demo,重新进入后的偏好,通过,7064,verified.jsonl
+同源,semantic-memory,demo,条件偏好与自测,通过,5981,verified.jsonl
+同源,proactive-memory,demo,主动建议与确认,通过,6437,verified.jsonl
+同源,memory-qa,demo,回答偏好和问答组合,通过,12811,verified.jsonl
+同源,auth-sky,脚本自建或未登录,登录页背景,通过,143,verified.jsonl
+同源,book-opening,脚本自建或未登录,登录过渡,通过,641,verified.jsonl
+同源,book-spirit,脚本自建或未登录,工作区交互细节,通过,7882,verified.jsonl
+分离,registration,临时账号,校验 | 重名 | 切换清空密码 | 注册后自动登录 | 独立空工作区 | 重新登录 | 桌面和窄屏,通过,,split.json
+分离,split,demo,问答状态 answered，可见 30 段，13 次请求,通过,,split.json
+分离,split,guest,问答状态 empty，可见 0 段，12 次请求,通过,,split.json
+分离,swagger,demo,授权调用、引用段号及刷新后 401,通过,,split.json

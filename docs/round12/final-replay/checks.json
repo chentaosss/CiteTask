@@ -1,0 +1,52 @@
+{
+  "six": {
+    "ok": 48,
+    "n": 48,
+    "changed": []
+  },
+  "extra": {
+    "ok": 32,
+    "n": 32,
+    "changed": []
+  },
+  "scenarios": {
+    "ok": 81,
+    "n": 83,
+    "changed": [
+      "R8-D03-2",
+      "R8-D03-3"
+    ]
+  },
+  "holdout8": {
+    "ok": 48,
+    "n": 48,
+    "changed": []
+  },
+  "transfer8": {
+    "ok": 23,
+    "n": 24,
+    "changed": [
+      "T8-D03-2"
+    ]
+  },
+  "blind20": {
+    "ok": 20,
+    "n": 20,
+    "changed": []
+  },
+  "dialogues": {
+    "ok": 67,
+    "n": 67,
+    "changed": []
+  },
+  "independent": {
+    "ok": 48,
+    "n": 48,
+    "changed": []
+  },
+  "transfer7": {
+    "ok": 36,
+    "n": 36,
+    "changed": []
+  }
+}

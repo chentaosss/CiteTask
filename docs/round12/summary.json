@@ -1,0 +1,57 @@
+{
+  "baseline": {
+    "pass": 21,
+    "total": 38,
+    "ms": 37806,
+    "median_ms": 790.5,
+    "status": {
+      "answered": 29,
+      "needs_review": 5,
+      "insufficient": 4
+    }
+  },
+  "new": {
+    "pass": 38,
+    "total": 38,
+    "ms": 5895,
+    "median_ms": 84.5,
+    "status": {
+      "answered": 31,
+      "needs_review": 5,
+      "insufficient": 2
+    }
+  },
+  "first_transfer": {
+    "pass": 16,
+    "total": 16,
+    "ms": 2557,
+    "median_ms": 101.5,
+    "status": {
+      "answered": 13,
+      "needs_review": 3
+    }
+  },
+  "retest": {
+    "pass": 16,
+    "total": 16,
+    "ms": 2216,
+    "median_ms": 85.0,
+    "status": {
+      "answered": 13,
+      "needs_review": 3
+    }
+  },
+  "legacy": {
+    "total": 406,
+    "previous": 404,
+    "original": 403,
+    "changed": [
+      "R8-D03-2",
+      "R8-D03-3",
+      "T8-D03-2"
+    ],
+    "itemized": 406,
+    "failed": [],
+    "ms": 175845
+  }
+}

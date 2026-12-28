@@ -1,0 +1,295 @@
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+.......INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+.....INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade af173bc2d1ef -> 9f4b2c73a8de, Allow multiple user-written memories while preserving existing shortcuts.
+INFO  [alembic.runtime.migration] Running downgrade 9f4b2c73a8de -> 5cd7b4f271aa, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running downgrade 5cd7b4f271aa -> 316d1e9766b5, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+.................INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+.....INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+............INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+
+qwen3-embedding:0.6b ac6da0dfba84，读回 1024 维，与写入向量的余弦相似度 1.0000000
+基础预览未生成向量。可以使用关键词检索和任务管理。
+.INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+.INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+.INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+..INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+.INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.schemas
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.tables
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.types
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.constraints
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.defaults
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.comments
+INFO  [alembic.ddl.postgresql] Detected sequence named 'users_id_seq' as owned by integer column 'users(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'tasks_id_seq' as owned by integer column 'tasks(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'memories_id_seq' as owned by integer column 'memories(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'chunks_id_seq' as owned by integer column 'chunks(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'task_sources_id_seq' as owned by integer column 'task_sources(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'documents_id_seq' as owned by integer column 'documents(id)', assuming SERIAL and omitting
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+.E..FINFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+.....INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+....................................INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+....INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade af173bc2d1ef -> 9f4b2c73a8de, Allow multiple user-written memories while preserving existing shortcuts.
+INFO  [alembic.runtime.migration] Running downgrade 9f4b2c73a8de -> 5cd7b4f271aa, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.schemas
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.tables
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.types
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.constraints
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.defaults
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.comments
+INFO  [alembic.ddl.postgresql] Detected sequence named 'users_id_seq' as owned by integer column 'users(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'tasks_id_seq' as owned by integer column 'tasks(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'memories_id_seq' as owned by integer column 'memories(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'chunks_id_seq' as owned by integer column 'chunks(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'task_sources_id_seq' as owned by integer column 'task_sources(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'documents_id_seq' as owned by integer column 'documents(id)', assuming SERIAL and omitting
+...INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+..............INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+.........INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+.........INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+...............................ERROR [app] 请求处理失败 auth.register (RuntimeError)
+..................INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+..........INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+.......INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+.ERROR [app] 更新资料失败 (SQLAlchemyError)
+UC4 Top5 [('报告要求', 3), ('报告要求', 2), ('中期检查通知', 5), ('期末答辩通知', 2), ('中期检查通知', 2)] QA ms {'generate': 1480.39, 'prepare': 168.15, 'retrieve': 4.31}
+...INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+......
+======================================================================
+ERROR: test_conflicts_and_qualifiers (tests.test_document_scope.ScopeTests.test_conflicts_and_qualifiers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Web系统设计与实践\Web-System-Design\backend\tests\test_document_scope.py", line 52, in test_conflicts_and_qualifiers
+    document_scope.guard("参考文献需要几篇？", rows)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Web系统设计与实践\Web-System-Design\backend\app\document_scope.py", line 325, in guard
+    title = compact(row["document_title"])
+                    ~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'document_title'
+
+======================================================================
+FAIL: test_titles_and_attributes (tests.test_document_scope.ScopeTests.test_titles_and_attributes) (query='根据任务书，研究计划怎么交？')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Web系统设计与实践\Web-System-Design\backend\tests\test_document_scope.py", line 41, in test_titles_and_attributes
+    self.assertEqual(document_scope.resolve(query, titles).ids, ids)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (10, 11) != (10,)
+
+First tuple contains 1 additional elements.
+First extra element 1:
+11
+
+- (10, 11)
+?     ---
+
++ (10,)
+
+----------------------------------------------------------------------
+Ran 213 tests in 130.495s
+
+FAILED (failures=1, errors=1)

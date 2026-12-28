@@ -1,0 +1,140 @@
+﻿批次,题组,编号,对话,提问,预标段号,限定或拒答资料,事实正则或精确摘录,上轮结果,上轮答复,上轮引用,上轮毫秒,本轮理解,检索前列,模型上下文,引用,候选,状态,答复或建议,提示,耗时毫秒,严格判分,首个缺口,变化,复核意见
+早期670,scenarios,R8-D03-2,R8-D03,开课较晚的那家费用是多少？,A1,A,460,漏答,,,90,根据《云杉学堂课程通知》，费用是多少,,,,,needs_review,,,118,漏答,未回答,持平,已定位云杉学堂。资料涉及多种费用，系统要求澄清，没有给出预期的 460 元。
+早期670,scenarios,R8-D03-3,R8-D03,之前先开课的那家呢？,B1,B,580,漏答,,,92,根据《海棠学堂课程通知》，费用是多少？,,,,,needs_review,,,98,漏答,未回答,持平,已定位海棠学堂。追问仍使用宽泛的费用，系统要求澄清，未给出预期的 580 元。
+第九轮200,A,A30,,《哈佛搜索项目要求》的演示录屏时长上限是多少分钟？,W2.54,,5|五,漏答,,,404,,W2.54 W2.55 W2.57 W2.59 W2.40 W2.22 W2.1 W2.60 W2.20 W2.52,W2.54 W2.55 W2.57 W2.59 W2.40 W2.22 W2.1 W2.60 W2.20 W2.52,,W2.54 W2.55 W2.57 W2.59 W2.40 W2.22 W2.1 W2.60 W2.20 W2.52,insufficient,,当前候选资料未能说明所问内容，请补充资料或换个问法,8058,漏答,未回答,持平,规定在 W2.54 首位，原文为不超过 5 分钟。模型仍未给出可用结论。
+第九轮200,B,B01,,SimpleDB中的BufferPool把什么内容留在内存里？,D1.145,,缓存|cach；页|page,事实待核,SimpleDB中的BufferPool把从磁盘最近读取的页面内容留在内存里。,D1.145,743,,D1.145 D1.151 D1.147 D2.103 D2.74 D1.138 D1.97 D1.160 D1.144 D1.112,D1.145 D1.151 D1.147 D2.103 D2.74 D1.138 D1.97 D1.160 D1.144 D1.112,D1.145 D1.160 D1.112,,answered,SimpleDB中的BufferPool把页面（pages）的内容留在内存里，具体是最近从磁盘读取的页面，每个页面包含固定数量的字节用于存储元组（tuples），以及一个页头（header）。,请结合引用原文核对回答,3495,事实待核,事实待核,持平,用“留在内存”表达缓存，语义接近，原正则未接受。
+第九轮200,B,B04,,《MIT数据库实验一存储》提到哪两类基本数据类型被支持？,D1.117,,int|整数；定长|固定长度|fixedlength,漏答,,,693,,D1.117 D1.83 D1.85 D1.91 D1.120 D1.123 D1.159 D1.162 D1.164 D1.166,D1.117 D1.83 D1.85,,D1.117 D1.83 D1.85 D1.91 D1.120 D1.123 D1.159 D1.162 D1.164 D1.166,insufficient,,当前候选资料未能说明所问内容，请补充资料或换个问法,10871,漏答,未回答,持平,原文以排除式说明支持的基本类型，首位已命中，模型未作答。
+第九轮200,B,B20,,记忆表已有主键为什么还要加联合唯一约束？,N3.18,,联合|唯一；并发|两个|重复|同时,跨源引用,"《可控记忆设计与验收》**为什么有主键还要联合唯一约束？** 假设 A 在两个窗口同时新增回答顺序。两边都可能先查到“还没设置”，随后各自得到不同的记录编号。主键允许这两个编号同时存在。`uq_memories_user_key` 检查的是 `(user_id, preference_key)`，只允许其中一次插入成功。B 的用户编号不同，仍可保存自己的回答顺序。
+《可控记忆设计与验收》PostgreSQL 为主键和联合唯一约束分别建立 B-tree 索引。联合索引第一列是 `user_id`，可用于按账号查找。每人最多从两条记录中过滤启用项，无需重复建立单列用户索引、状态索引或向量索引。只对启用项做唯一限制会允许同一键出现多条停用记录，重新启用时容易冲突。
+《课设选题设计文档》PK 主键 FK 外键 UQ 唯一 ? 可空；其余字段必填。U1＝(document_id, position)，U2＝(user_id, preference_key)，均为组合唯一约束。
+《可控记忆设计与验收》[存取代码](../backend/app/memories.py)采用与项目现有模块相同的应用层归属检查。外键保证用户存在，联合唯一保证同一键只存一条。访问权限依赖每次查询中的归属条件，未配置 PostgreSQL 行级安全策略。",N3.18 N3.19 R1.89 N3.21,1508,,N3.18 N3.19 R1.89 N3.21 W1.75 N3.15 N3.14 N3.41 D3.74 N3.12,N3.18 N3.19 R1.89 N3.21 W1.75 N3.15 N3.12,N3.18 N3.19 R1.89 N3.21,,answered,"《可控记忆设计与验收》**为什么有主键还要联合唯一约束？** 假设 A 在两个窗口同时新增回答顺序。两边都可能先查到“还没设置”，随后各自得到不同的记录编号。主键允许这两个编号同时存在。`uq_memories_user_key` 检查的是 `(user_id, preference_key)`，只允许其中一次插入成功。B 的用户编号不同，仍可保存自己的回答顺序。
+《可控记忆设计与验收》PostgreSQL 为主键和联合唯一约束分别建立 B-tree 索引。联合索引第一列是 `user_id`，可用于按账号查找。每人最多从两条记录中过滤启用项，无需重复建立单列用户索引、状态索引或向量索引。只对启用项做唯一限制会允许同一键出现多条停用记录，重新启用时容易冲突。
+《课设选题设计文档》PK 主键 FK 外键 UQ 唯一 ? 可空；其余字段必填。U1＝(document_id, position)，U2＝(user_id, preference_key)，均为组合唯一约束。
+《可控记忆设计与验收》[存取代码](../backend/app/memories.py)采用与项目现有模块相同的应用层归属检查。外键保证用户存在，联合唯一保证同一键只存一条。访问权限依赖每次查询中的归属条件，未配置 PostgreSQL 行级安全策略。",请结合引用原文核对回答,4428,跨源引用,跨源引用,持平,引用含 R1 的另一份设计资料，说明涉及同一约束，仍按预标文档范围扣分。
+第九轮200,B,B23,,《哈佛拍卖项目要求》除用户外还需哪三类模型？,W3.20,,listing|商品|拍卖；bid|出价|竞价；comment|评论,事实待核,除用户外还需三类模型：拍卖列表模型、投标模型和评论模型。,W3.20,706,,W3.20 W3.17 W3.1 W3.9 W3.18 W3.32 W3.4 W3.44 W3.38 W3.53,W3.20 W3.17 W3.1 W3.9 W3.18 W3.32 W3.4 W3.44 W3.38 W3.53,W3.20 W3.17,,answered,除用户外，还需三个模型：一个用于拍卖列表，一个用于投标，一个用于对拍卖列表的评论。,请结合引用原文核对回答,4793,事实待核,事实待核,持平,将 bids 译成投标，原判分只覆盖了其他译法。
+第九轮200,B,B24,,《哈佛拍卖项目要求》有效出价同时要满足哪两个价格条件？,W3.25,,起拍|starting；高于|大于|greater,漏答,,,580,,W3.9 W3.18 W3.32 W3.1 W3.4 W3.25 W3.38 W3.44 W3.53 W3.47,W3.9 W3.18 W3.32 W3.1 W3.4 W3.25 W3.38 W3.44 W3.53 W3.47,W3.25,,answered,有效出价必须满足两个价格条件：一是出价必须至少等于起始出价，二是出价必须大于任何已提交的其他出价。,请结合引用原文核对回答,2283,事实待核,事实待核,持平,系统使用“起始出价”，判分要求“起拍”或 starting。必要段已引用。
+第九轮200,C,C10,,对照《MIT数据库实验一存储》和《MIT数据库实验二操作符》，缓冲池缓存什么，淘汰测试里容量是多少页？,D1.145 D2.107,,缓存|cach；16,通过,"《MIT数据库实验一存储》<p>The buffer pool (class `BufferPool` in SimpleDB) is responsible for caching pages in memory that have been recently read from disk. All operators read and write pages from various files on disk through the buffer pool. It consists of a fixed number of pages, defined by the `numPages` parameter to the `BufferPool` constructor. In later labs, you will implement an eviction policy. For this lab, you only need to implement the constructor and the `BufferPool.getPage()` method
+《MIT数据库实验二操作符》Since we will not be checking for any particular eviction policy, this test works by creating a BufferPool with 16
+pages (NOTE: while DEFAULT_PAGES is 50, we are initializing the BufferPool with less!), scanning a file with many more
+than 16 pages, and seeing if the memory usage of the JVM increases by more than 5 MB. If you do not implement an
+eviction policy correctly, you will not evict enough pages, and will go over the size limitation, thus failing the test.",D1.145 D2.107,854,,D1.146 D2.95 D1.112 D2.6 D1.147 D2.98 D1.145 D2.107 D1.151 D2.94,D1.146 D2.95 D1.112 D2.6 D1.147 D2.98 D1.145 D1.151,D1.146 D2.95 D1.145,,answered,缓冲池缓存的是最近从磁盘读取的页面；淘汰测试里的容量是numPages页。,请结合引用原文核对回答,4869,证据缺失、事实待核,上下文未覆盖,回退,两份文档的必要段都在检索结果内，标有测试容量的段落没有进入上下文。回答中的 numPages 不能替代实际页数。
+第九轮200,C,C14,,《Web系统设计与开发实践任务书》规定报告怎么交，《系统需求分析》列出的资料导入格式又有哪些？,W1.118 R2.5,,word；pdf；markdown|md；txt,证据缺失、事实待核,"《Web系统设计与开发实践任务书》（3）课程设计报告（Word或PDF）。
+《Web系统设计与开发实践任务书》（2）报告封面应包含题目、学号、姓名、班级、指导教师；正文前须有100～200字摘要与3～5个关键词。
+《系统需求分析》编写依据：《Web系统设计与开发实践》任务书第三部分，以及《课程设计选题设计文档》第一、三、四、五、六节。
+《系统需求分析》学生准备课设报告时，常常需要先翻任务书确认“摘要要写多少字”，再把“撰写摘要”记入待办。系统应让学生在同一工作区找到这条要求、核对原文并据此创建任务。之后，学生打开任务仍能看到要求的出处，完成任务后能看到整门课设的进度。",W1.118 W1.98 R2.34 R2.4,1603,,W1.118 R2.9 W1.97 R2.16 W1.18 R2.7 W1.98 R2.10 W1.99 R2.30,W1.118 R2.9 W1.97 R2.16 W1.18 W1.99,W1.118 W1.97 W1.18 W1.99 R2.9 R2.16,,answered,"《Web系统设计与开发实践任务书》（3）课程设计报告（Word或PDF）。
+《Web系统设计与开发实践任务书》（1）报告须独立撰写，结构完整、图表规范、问题分析与解决过程详实；正文约3000字（不含代码、图表与附录）。
+《Web系统设计与开发实践任务书》4. 报告撰写：按规范格式完成课程设计报告，含图表、代码、问题分析；报告中须体现AI协作过程与Git版本控制记录的说明。
+《Web系统设计与开发实践任务书》（3）报告章节结构如下：
+《系统需求分析》一份资料含多个有序片段。一项任务可关联零个或多个片段，多个任务可引用同一片段。同一任务不能重复关联同一个有效片段。任务详情显示有效来源的当前标题、段号和原文预览，支持查看全文。仅修改资料标题时关联继续有效。修改正文或删除资料后，受影响的每条来源单独显示绑定时的标题、段号和“来源已更新或删除”。任务及其他来源保持不变。解除最后一条关联后显示“无来源”。
+《系统需求分析》| 质量属性 | 要求与检查方法 |
+| --- | --- |
+| 易用性与界面 | 资料、引用和任务详情使用一致的标题、段落号与状态标签。以 1366×768 桌面和 375 像素宽窄屏检查主流程，长段落可换行，保存按钮可操作。首次进入显示空状态，加载时显示进度提示。必填项为空时，标明错误字段并保留输入。删除时二次确认，取消后原记录仍可见。 |
+| 查询性能 | 建议用一个账号准备 100 份资料、共 1,000 个片段及 200 项任务。服务预热后，分别执行关键词搜索、任务筛选和进度查询各 20 次，从提交到页面显示结果计时，每类至少 19 次在 2 秒内完成。RAG 问答单独记录向量检索和模型生成耗时，检查正确段落是否进入前 5 条，并用 `EXPLAIN ANALYZE` 查看 HNSW 索引的使用情况。 |
+| 安全与隐私 | 后端核验令牌和资源归属。未登录或令牌过期返回 401，他人的资源与不存在的资源均返回 404。密码加盐哈希存储，资料及回答按文本安全展示。",请结合引用原文核对回答,7906,证据缺失、事实待核,检索未覆盖,持平,命中了报告提交要求，漏引支持全部导入格式的 R2.5。若只列出报告文件类型就不能证明导入范围。
+第九轮200,C,C16,,《课设选题设计文档》选了哪种向量距离，《中文语义检索接口与验收》怎么把距离转成相似度？,R1.31 N2.15,,余弦；1减|一减|1-,漏答,,,87,,R1.93 N2.15 R1.31 N2.16 R1.29 N2.2 R1.51 N2.17 R1.94 N2.10,R1.93 N2.15 R1.31 N2.16 R1.29 N2.2 R1.51 R1.94,R1.93 N2.15 N2.16,,answered,"《课设选题设计文档》系统使用 PostgreSQL 16+ 和 pgvector。片段的 embedding 字段建立 HNSW 向量索引，按余弦距离检索。图中连线两端的数字表示可关联的记录数量。
+《中文语义检索接口与验收》pgvector 的 `<=>` 计算余弦距离。距离越小，向量方向越接近。相似度等于 1 减去距离。例如距离为 0.4 时，相似度为 0.6。核心查询可简写为以下 SQL。
+《中文语义检索接口与验收》```sql
+SELECT d.id, d.title, c.id, c.position, c.content,
+       1 - (e.embedding <=> :query_vector) AS similarity
+FROM chunk_embeddings e
+JOIN chunks c ON c.id = e.chunk_id
+JOIN documents d ON d.id = c.document_id
+WHERE d.user_id = :login_user_id
+  AND e.model_digest = :digest
+  AND e.input_version = :input_version
+ORDER BY e.embedding <=> :query_vector
+FETCH FIRST :top_k ROWS WITH TIES;
+```",请结合引用原文核对回答,5912,证据缺失,未完整引用,持平,R1 另一段也写出余弦距离，但未引用标定的 R1.31。
+第九轮200,C,C17,,如果模型失效，选题文档和需求分析都提到了还能用哪些功能？,R1.14 R2.20,,关键词；任务,证据缺失,当模型失效时，学生仍可通过关键词找到依据并手动创建任务；能查看命中片段、手动建任务、更新状态，并能从统计页看到更新；模型离线时可继续工作；嵌入服务不可用时仍可通过关键词查原文。,R1.144 R1.14 R1.46 R1.129,1396,《课设选题设计文档》和《系统需求分析》，如果模型失效，选题文档和需求分析都提到了还能用哪些功能？,R1.14 R2.8 R1.144 R2.28 R1.55 R2.11 R1.46 R2.32 R1.52 R2.34,R1.14 R2.8 R1.144 R2.28 R1.55 R1.46,R1.14 R1.144 R1.55 R2.28,,answered,当模型失效时，《课设选题设计文档》提到学生仍可按关键词查找原文、手动创建任务、更新任务状态，并能从统计页看到更新；《系统需求分析》提到学生可通过关键词‘摘要’检索原文，从命中段落进入下一步，也可通过‘添加到已有任务’按标题搜索并绑定，或在任务详情点击‘添加来源’并保持已有有效来源勾选，且取消临时选择不影响资料库。因此，两者均支持通过关键词查找原文和手动创建任务等功能。,请结合引用原文核对回答,7174,证据缺失,检索未覆盖,持平,第一版引用 R2.18。最终版引用 R2.28 的检索示例，不能据此确认模型关闭时的行为，仍缺预标的 R2.20。
+第九轮200,D,D05,,3.14.5补丁里generation=1又改为做什么？,V3.15,,中间代,通过,《Python3.14垃圾回收接口》在 3.14.5 版本发生变更: generation=1 执行中间代的回收。,V3.15,816,,V3.15 V3.14 V3.24 V3.26 V3.84 V3.10 V3.11 V3.20 V3.27 V3.21,V3.15 V3.14 V3.24 V3.26 V3.84 V3.10 V3.11 V3.20 V3.27 V3.21,V3.26,,answered,《Python3.14垃圾回收接口》在 3.14.5 版本发生变更: 世代 1 被重新引入以保持 3.13 的 GC 行为。,请结合引用原文核对回答,2506,证据缺失、事实待核,未完整引用,回退,正确的补丁行已排第一，最终误选同版本的世代变更说明。版本正确仍可能选错对象。
+第九轮200,D,D09,,依据Python 3.14.5的变更行，threshold2现在对齐哪个版本，发生了什么变化？,V3.40,,恢复|restored；3.13,通过,《Python3.14垃圾回收接口》在 3.14.5 版本发生变更: threshold2 is restored to match Python 3.13 behavior.,V3.40,870,,V3.40 V3.39 V3.34 V3.44 V3.26 V3.25 V3.15 V3.43 V3.14 V3.98,V3.40 V3.39 V3.34 V3.44 V3.26 V3.25 V3.15 V3.43 V3.14 V3.98,,V3.40 V3.39 V3.34 V3.44 V3.26 V3.25 V3.15 V3.43 V3.14 V3.98,insufficient,,当前候选资料未能说明所问内容，请补充资料或换个问法,3469,漏答,未回答,回退,中英文混排的变更说明在第一位，未得到回答。
+第九轮200,E,E06,,仓库权限怎么设才符合Web任务书，擅自跳过选题审核会有什么评分后果？,W1.92 W1.94,,公开|教师开放；不予计分|0分,证据缺失、事实待核,"《Web系统设计与开发实践任务书》（5）未提交设计文档、未通过审核擅自开发的，选题与需求设计部分不予计分；审核通过后原则上不得随意更换题目，确需调整的须重新提交审核。
+《Web系统设计与开发实践任务书》（5）未提交选题设计文档、未通过教师审核擅自开发：选题与需求设计项计0分。
+《Web系统设计与开发实践任务书》（2）《课程设计选题设计文档》及审核确认记录（可在仓库提交记录中体现）。",W1.94 W1.223 W1.117,1251,,W1.92 W1.94 W1.224 W1.215 W1.117 W1.223 W1.93 W1.66 W1.15 W1.1,W1.92 W1.94 W1.224 W1.215 W1.117 W1.223 W1.93 W1.66 W1.15 W1.1,W1.92 W1.223 W1.93 W1.15,,answered,"《Web系统设计与开发实践任务书》（3）学生须在Gitee创建个人项目仓库（建议命名：web-kc-design-学号-姓名），将选题设计文档（Markdown或PDF）与初始工程提交至仓库，仓库须设置为公开或对指导教师开放访问权限。
+《Web系统设计与开发实践任务书》（5）未提交选题设计文档、未通过教师审核擅自开发：选题与需求设计项计0分。
+《Web系统设计与开发实践任务书》（4）学生将仓库链接提交给指导教师，教师从选题可行性、工作量、技术方案、创新性等方面进行审核；审核通过后方可开展课程设计。
+《Web系统设计与开发实践任务书》1. 选题与设计文档撰写：在教师指导下自主选择轻量化Web应用选题，完成需求分析、功能设计、数据库初步设计与技术选型，撰写《课程设计选题设计文档》并提交至Gitee仓库，经教师审核确认后方可进入编码阶段。",请结合引用原文核对回答,2247,证据缺失,未完整引用,持平,另一扣分条款 W1.223 也说明了擅自开发的后果，预标的审核条款是 W1.94。
+第九轮200,F,F03,1,换个话题，肇庆医学院休学批准后几周内离校？,S2.100,,1周|一周,通过,《肇庆医学院学籍管理规定》第三十九条 休学时间从学院批准之日起计算，学院应及时通知学生本人在休学申请获批 1 周内办理手续离校。学生休学办理成功后，其当学期修读课程作退课处理，已参加考试的课程除外。学生在休学未获批准前应参加学校规定的所有教学活动（含各类考试），否则以旷课或旷考处理。,S2.100,1168,,S2.100 S2.102 S2.4 S2.93 S2.113 S2.99 S2.119 S2.78 S2.108 S2.1,S2.100 S2.102 S2.4,,S2.100 S2.102 S2.4 S2.93 S2.113 S2.99 S2.119 S2.78 S2.108 S2.1,insufficient,,当前候选资料未能说明所问内容，请补充资料或换个问法,3299,漏答,未回答,回退,问题已指定正确学校，获批后 1 周的条款排第一，但仍未获回答。
+第九轮200,F,F10,2,最开始那家对中文题名限定多少个汉字？,T1.51,,25,漏答,,,188,根据《西北农林科技大学论文撰写规范》，对中文题名限定多少个汉字,T1.51 T1.11 T1.61 T1.5 T1.21 T1.43 T1.22 T1.66 T1.10 T1.99,T1.51 T1.11 T1.61 T1.5 T1.21 T1.43 T1.22 T1.66 T1.10,,T1.51 T1.11 T1.61 T1.5 T1.21 T1.43 T1.22 T1.66 T1.10 T1.99,insufficient,,当前候选资料未能说明所问内容，请补充资料或换个问法,2951,漏答,未回答,持平,最开始的学校已找对，中文题名上限的段落排第一，模型漏答。
+第九轮200,F,F20,4,回到搜索项目，普通搜索页叫什么文件名？,W2.24,,index.html,漏答,,,689,根据《哈佛搜索项目要求》，普通搜索页叫什么文件名,W2.16 W2.1 W2.26 W2.31 W2.17 W2.32 W2.33 W2.36 W2.30 W2.13,W2.16 W2.1 W2.26,W2.1,,answered,《哈佛搜索项目要求》Search,请结合引用原文核对回答,6052,证据缺失、事实待核,检索未覆盖,持平,没有找回规定 index.html 的 W2.24，误把项目标题 Search 当成页面文件名。
+第九轮200,G,G01,,Web那个任务书，pg数据库得用到啥版本起步啊？,W1.53,,16,通过,《Web系统设计与开发实践任务书》（1）数据库选用MySQL 8.0+、PostgreSQL 16+或SQLite 3（轻量项目推荐），必须设计数据库表结构并完成数据持久化。,W1.53,739,,R1.29 N1.5 N1.42 W1.53 R1.93 W1.52 N1.10 R2.34 R2.17 W1.1,R1.29 N1.5 N1.42 W1.53 R1.93 W1.52 W1.1,R1.29 W1.53 R1.93,,answered,"《课设选题设计文档》PostgreSQL 16+、Flask-SQLAlchemy、Flask-Migrate。外键关联任务和依据，聚合查询统计进度。pgvector 存储段落向量，建立 HNSW 向量索引供 RAG问答使用。同一数据库保留关键词搜索。
+《Web系统设计与开发实践任务书》（1）数据库选用MySQL 8.0+、PostgreSQL 16+或SQLite 3（轻量项目推荐），必须设计数据库表结构并完成数据持久化。
+《课设选题设计文档》系统使用 PostgreSQL 16+ 和 pgvector。片段的 embedding 字段建立 HNSW 向量索引，按余弦距离检索。图中连线两端的数字表示可关联的记录数量。",请结合引用原文核对回答,1417,跨源引用,跨源引用,回退,口语中的“Web那个任务书”没有形成唯一文件绑定。命中了任务书，也额外引入选题资料。
+第九轮200,G,G04,,web课设密码入库有啥讲究，能存明文嘛,W1.64,,哈希|hash；盐,漏答,,,844,,W1.92 R2.5 W1.45 N3.4 R1.37 R1.8 W1.5 W1.1 W1.15 R1.61,W1.92 R2.5 W1.45 N3.4 R1.37 R1.8 W1.5 W1.1 W1.15 R1.61,W1.45,,answered,《Web系统设计与开发实践任务书》（3）使用Flask-JWT-Extended（或同等的Token方案）实现登录认证与接口鉴权，密码必须使用Werkzeug / bcrypt加盐哈希存储，禁止明文存储；,请结合引用原文核对回答,1397,证据缺失,检索未覆盖,持平,未取回预标 W1.64，但 W1.45 也明确禁止明文存储，并要求使用加盐哈希。
+第九轮200,G,G06,,武汉理工毕业答辨，最少要回几个问题呀,T2.79,,3个|三个,漏答,,,696,,T2.246 T2.333 T2.369 T2.372 T2.374 T2.251 T2.3 T2.338 T2.247 T2.334,T2.246 T2.333 T2.369 T2.372 T2.374 T2.251 T2.3 T2.338 T2.247 T2.334,T2.247 T2.334,,answered,"《武汉理工大学毕业设计管理办法》的问题不少于 3 个）
+《武汉理工大学毕业设计管理办法》的问题不少于 3 个）",请结合引用原文核对回答,1121,证据缺失,检索未覆盖,持平,给出了 3 个问题，引用的是同一文件中的两条重复说明，未命中预标的答辩总则。
+第九轮200,G,G15,,可控记忆第一版一人能设几条啊，停掉的算不算在里头,N3.14,,两条|2条,通过,可控记忆第一版一人能设最多两条，停掉的也算在内。,N3.14,776,,R1.42 N3.4 N3.10 N3.1 R2.12 N3.39 R1.143 N3.14 R1.11 N3.9,R1.42 N3.4 N3.10,,R1.42 N3.4 N3.10 N3.1 R2.12 N3.39 R1.143 N3.14 R1.11 N3.9,insufficient,,当前候选资料未能说明所问内容，请补充资料或换个问法,2686,漏答,上下文未覆盖,回退,预标段 N3.14 在检索第八位，未进入最终上下文。
+独立70,J,J03,,《Python任务管理入门练习》要求先改 add_task，它里面的 TODO 包括哪些事？,P.17,,字典；列表；提示,漏答,,,1115,,P.17 P.16 P.18 P.1 P.29 P.8 P.35 P.9 P.5 P.23,P.17 P.16 P.18,,P.17 P.16 P.18 P.1 P.29 P.8 P.35 P.9 P.5 P.23,insufficient,,当前候选资料未能说明所问内容，请补充资料或换个问法,1994,漏答,未回答,持平,P.17 已在首位，包含创建字典、加入列表和成功提示。模型漏答。
+独立70,J,J04,,我照着任务入门练习做完了，下阶段是先写 HTTP 接口，还是先接数据库？,P.38,,数据库；http,漏答,,,750,,P.38 J.2 J.27 P.1 P.2 L.8 J.6 L.2 J.22 J.14,P.38 J.2 J.27 P.1 P.2 L.8 J.6 L.2 J.22,,P.38 J.2 J.27 P.1 P.2 L.8 J.6 L.2 J.22 J.14,needs_review,,缺少可比较的双方依据，请核对两项名称及原文,1317,漏答,未回答,持平,P.38 给出阶段先后，进入了要求两项可比数据的核验，未作答。
+独立70,J,J07,,《前后端独立启动与联调》中的配置如果同时出现在进程环境变量和 .env，谁优先？,J.20,,进程环境变量|环境变量优先,漏答,,,7693,,J.20 J.12 J.18 J.13 J.14 J.3 J.17 J.1 J.28 J.5,J.20 J.12 J.18 J.13 J.14 J.3 J.17 J.1 J.5,,J.20 J.12 J.18 J.13 J.14 J.3 J.17 J.1 J.28 J.5,needs_review,,缺少可比较的双方依据，请核对两项名称及原文,9262,漏答,未回答,持平,环境变量优先级写在 J.20，问“谁优先”被当成比较两项数值，未作答。
+独立70,J,J11,,按《任务来源设计与验收》，我只改资料标题，之前绑的那条会失效吗？同段号能自动重绑吗？,L.4,,仍有效|不会失效；不会自动|不能自动,漏答,,,2525,,L.4 L.7 L.11 L.2 L.10 L.12 L.1 L.6 L.13 L.14,L.4 L.7 L.11 L.1,,L.4 L.7 L.11 L.2 L.10 L.12 L.1 L.6 L.13 L.14,insufficient,,当前候选资料未能说明所问内容，请补充资料或换个问法,3879,漏答,未回答,持平,L.4 的长表同时有改名与同段号重绑的说明，未被模型采用。
+独立70,J,J12,,只看《任务来源设计与验收》，解除来源的 DELETE 路径最后一个参数传片段 ID 还是关联记录 ID，成功码几？,L.11,,关联记录；200,漏答,,,7070,,L.11 L.7 L.14 L.15 L.12 L.9 L.10 L.4 L.2 L.1,L.11 L.7 L.14 L.15 L.12 L.9 L.2,,L.11 L.7 L.14 L.15 L.12 L.9 L.10 L.4 L.2 L.1,needs_review,,缺少可比较的双方依据，请核对两项名称及原文,7983,漏答,未回答,持平,L.11 的表格提供了关联 ID 和成功码 200，却触发双方比较核验。
+独立70,K,K04,,在 Node 里用 Axios 上传流，为什么文档警告要把 maxRedirects 设为 0？,A.552,,0；ram|内存|缓冲；背压|backpressure,跨源引用,"《Axios使用手册》> Warning:
+> Set `maxRedirects: 0` when uploading streams in node.js.
+> The follow-redirects package buffers the entire stream in RAM and does not follow the ""backpressure"" algorithm.
+《Axios使用手册》maxRedirects: 0, // avoid buffering the entire stream
+});
+```
+《Axios使用手册》// `sensitiveHeaders` (Node only option) lists custom secret-bearing headers
+  // (such as `X-API-Key`) to remove from cross-origin redirects. Matching is
+  // case-insensitive. Same-origin redirects keep these headers. If
+  // `maxRedirects` is 0, this option is not used.
+  sensitiveHeaders: ['X-API-Key'],
+《Axios使用手册》// `transport` determines the transport method for the request.
+  // If defined, Axios uses it. Otherwise, if `maxRedirects` is 0,
+《follow-redirects使用手册》- `maxRedirects` (default: `21`) – sets the maximum number of allowed redirects; if exceeded, an error will be emitted.",A.552 A.550 A.255 A.264 R.17,2013,,A.254 A.552 A.550 A.255 A.264 A.292 R.15 A.389 A.257 R.17,A.254 A.552 A.550 A.255 A.264 A.292 R.15 A.389 A.257 R.17,A.552 A.550 A.255 A.264 R.17,,answered,"《Axios使用手册》> Warning:
+> Set `maxRedirects: 0` when uploading streams in node.js.
+> The follow-redirects package buffers the entire stream in RAM and does not follow the ""backpressure"" algorithm.
+《Axios使用手册》maxRedirects: 0, // avoid buffering the entire stream
+});
+```
+《Axios使用手册》// `sensitiveHeaders` (Node only option) lists custom secret-bearing headers
+  // (such as `X-API-Key`) to remove from cross-origin redirects. Matching is
+  // case-insensitive. Same-origin redirects keep these headers. If
+  // `maxRedirects` is 0, this option is not used.
+  sensitiveHeaders: ['X-API-Key'],
+《Axios使用手册》// `transport` determines the transport method for the request.
+  // If defined, Axios uses it. Otherwise, if `maxRedirects` is 0,
+《follow-redirects使用手册》- `maxRedirects` (default: `21`) – sets the maximum number of allowed redirects; if exceeded, an error will be emitted.",请结合引用原文核对回答,2902,跨源引用,跨源引用,持平,A.552 支持流缓冲说明，附加引用了 follow-redirects 的默认跳转次数。用户没有明确指定唯一文件，仍按预标范围计错。
+独立70,K,K06,,《follow-redirects使用手册》说 trackRedirects 默认开着吗，记录会进哪个数组？,R.31,,false|默认关闭；redirects,事实待核,trackRedirects 默认是关闭的，记录会进 redirects 数组。,R.31,1139,,R.31 R.26 R.41 R.36 R.51 R.44 R.1 R.16 R.13 R.47,R.31 R.26 R.41 R.36 R.51 R.44 R.1 R.16 R.13 R.47,R.31,,answered,trackRedirects 默认是关闭的，记录会进 redirects 数组。,请结合引用原文核对回答,1964,事实待核,事实待核,持平,“默认是关闭的”表达了默认关闭的含义，未命中锁定的“默认关闭”或 false。引用正确。
+独立70,M,M04,,《Vue包说明》里的 vue.global.js 和 vue.runtime.global.js 在模板编译方面有啥区别？,U.8 U.9,,预编译|pre-compiled；运行时|动态|on.the.fly|compiler,事实待核,vue.global.js 包含编译器和运行时，支持在运行时动态编译模板；而 vue.runtime.global.js 仅包含运行时，要求模板在构建阶段预先编译，不支持运行时模板编译。,U.8 U.9,1892,,U.8 U.9 U.24 U.4 U.12 U.25 U.27 U.16 U.5 U.14,U.8 U.9 U.24 U.4 U.12 U.25 U.27 U.16 U.5 U.14,U.8 U.9,,answered,vue.global.js 包含编译器和运行时，支持在运行时动态编译模板；vue.runtime.global.js 仅包含运行时，要求模板在构建阶段预先编译，不支持运行时模板编译。,请结合引用原文核对回答,1888,事实待核,事实待核,持平,两段均引用，回答用了“预先编译”，没有命中“预编译”或 pre-compiled。
+独立70,M,M05,,《fflate压缩库说明》中把字符串接到流、再从流做 UTF-8 解码，两个类分别叫什么？,Z.55 Z.62,,encodeutf8；decodeutf8,证据缺失,"《fflate压缩库说明》const utfEncode = new fflate.EncodeUTF8((data, final) => {
+  // Chaining streams together is done by pushing to the
+  // next stream in the handler for the previous stream
+  deflateStream.push(data, final);
+});
+《fflate压缩库说明》// Streaming UTF-8 decode is available too
+const utfDecode = new fflate.DecodeUTF8((data, final) => {
+  stringData += data;
+});",Z.56 Z.62,1731,,Z.56 Z.63 Z.47 Z.55 Z.62 Z.66 Z.43 Z.37 Z.57 Z.38,Z.56 Z.63 Z.47 Z.55 Z.62 Z.66 Z.43 Z.37 Z.57 Z.38,Z.56 Z.62,,answered,"《fflate压缩库说明》const utfEncode = new fflate.EncodeUTF8((data, final) => {
+  // Chaining streams together is done by pushing to the
+  // next stream in the handler for the previous stream
+  deflateStream.push(data, final);
+});
+《fflate压缩库说明》// Streaming UTF-8 decode is available too
+const utfDecode = new fflate.DecodeUTF8((data, final) => {
+  stringData += data;
+});",请结合引用原文核对回答,1673,证据缺失,未完整引用,持平,引用了实际 EncodeUTF8 调用 Z.56，预标为其说明 Z.55。解码段正确。
+独立70,M,M07,,《Axios使用手册》讲创建实例时 timeout 初始是多少，改 instance.defaults.timeout 的例子设为多少毫秒？,A.328 A.329,,(?<![0-9])0(?![0-9])；2500,证据缺失,"《Axios使用手册》// `timeout` specifies the number of milliseconds before the request times out.
+  // If the request takes longer than `timeout`, Axios aborts it.
+  timeout: 1000, // default is `0` (no timeout)
+《Axios使用手册》// Override timeout default for the library
+// Now all requests using this instance will wait 2.5 seconds before timing out
+instance.defaults.timeout = 2500;",A.230 A.329,1567,,A.230 A.733 A.329 A.328 A.62 A.409 A.330 A.322 A.67 A.151,A.230 A.733 A.329 A.328 A.62 A.409 A.330 A.322 A.67 A.151,A.230 A.329,,answered,"《Axios使用手册》// `timeout` specifies the number of milliseconds before the request times out.
+  // If the request takes longer than `timeout`, Axios aborts it.
+  timeout: 1000, // default is `0` (no timeout)
+《Axios使用手册》// Override timeout default for the library
+// Now all requests using this instance will wait 2.5 seconds before timing out
+instance.defaults.timeout = 2500;",请结合引用原文核对回答,1541,证据缺失,未完整引用,持平,A.230 的配置示例也记录了默认值，但不含预标的创建实例说明 A.328。
+独立70,N,N03,,《Python任务管理入门练习》用什么结构存多个任务，《任务来源设计与验收》用哪张关联表把任务和片段连起来？,P.8 L.7,,列表；task_sources,证据缺失,《Python任务管理入门练习》用列表结构存多个任务，每个任务是字典；《任务来源设计与验收》用 `TASK_SOURCES` 这张关联表把任务和片段连起来。,P.13 P.8 P.29 L.6,2393,,P.13 L.7 P.8 L.11 P.29 L.15 P.24 L.6 P.11 L.4,P.13 L.7 P.8 L.11 P.29 L.15 P.24 L.6,P.13 P.8 P.29 L.6,,answered,《Python任务管理入门练习》用列表结构存多个任务，每个任务是字典；《任务来源设计与验收》用 `TASK_SOURCES` 这张关联表把任务和片段连起来。,请结合引用原文核对回答,2400,证据缺失,未完整引用,持平,L.6 图示中出现了 TASK_SOURCES，缺少预标的多对多关系解释 L.7。
+独立70,Q,Q02,回访练习,那第一次新增的两个任务示例分别叫什么？,P.23,,复习python；整理课设资料,漏答,,,1204,根据《Python任务管理入门练习》，第一次新增的两个任务示例分别叫什么,P.24 P.1 P.9 P.25 P.15 P.8 P.27 P.18 P.13 P.11,P.24 P.1 P.9,,P.24 P.1 P.9 P.25 P.15 P.8 P.27 P.18 P.13 P.11,insufficient,,当前候选资料未能说明所问内容，请补充资料或换个问法,1193,漏答,检索未覆盖,持平,已指向正确练习文件，未检索到手动检查中的任务示例 P.23。后两轮正常回答。
+追加30,T,T08,,用 magic-string 时，怎么给 s.overwrite 传 contentOnly 才能和 s.update 效果一样？,S.112,,contentonly；true,,,,,,S.112 S.71 S.74 S.109 S.17 S.73 S.18 S.34 S.111 S.88,S.112 S.71 S.74 S.109 S.17 S.73 S.18 S.34 S.111 S.88,,S.112 S.71 S.74 S.109 S.17 S.73 S.18 S.34 S.111 S.88,needs_review,,无法核实回答中的阶段或数字，请核对候选原文,3845,漏答,未回答,首次,S.112 已排第一，文中明确写出 contentOnly 为 true。回答被阶段或数字核验拦下。
+追加30,T,T09,,在 magic-string 里想保留原始数组形式的 mappings，要调用哪个方法？,S.41 S.42,,generatedecodedmap,,,,,,S.51 S.88 S.32 S.87 S.1 S.96 S.119 S.16 S.47 S.3,S.51 S.88 S.32,,S.51 S.88 S.32 S.87 S.1 S.96 S.119 S.16 S.47 S.3,insufficient,,当前候选资料未能说明所问内容，请补充资料或换个问法,8930,漏答,检索未覆盖,首次,需要在 S.41 找方法名，再在 S.42 确认原始数组。两段都没进入最终检索结果。
+追加30,T,T10,,《picomatch使用说明》里 maxLength 的默认值是多少，输入超过它会怎么样？,G.156,,65536；error|异常|报错|错误,,,,,,G.173 G.156 G.183 G.160 G.46 G.286 G.290 G.295 G.38 G.4,G.173 G.156 G.183 G.160 G.46 G.286 G.290 G.295 G.38 G.4,G.173 G.183,,answered,maxLength的默认值是undefined。如果输入字符串长度超过maxLength的值，会抛出错误。,请结合引用原文核对回答,6289,证据缺失、事实待核,未完整引用,首次,G.156 明确写 65536。它在上下文第二位，但回答拿了 G.173 和 G.183 里没有参数名的 undefined，默认值错误。
+追加30,T,T11,,picomatch 的 nocase 会被哪个选项覆盖？,G.157,,flags,,,,,,G.157 G.153 G.1 G.149 G.2 G.158 G.3 G.31 G.154 G.147,G.157 G.153 G.1 G.149 G.2 G.158 G.31,G.153,,answered,picomatch 的 nocase 会被 `flags` 选项覆盖。,请结合引用原文核对回答,2489,证据缺失,未完整引用,首次,G.153 从 flags 一侧说明会覆盖 nocase，答案有依据。原题标的是 nocase 一侧的 G.157，严格按缺段记分。
+追加30,U,U02,,《source-map-js使用说明》在解释 generated source 时，line 和 column 分别从几开始？,M.109 M.110,,1|一；0|零,,,,,,M.110 M.125 M.135 M.173 M.129 M.126 M.76 M.66 M.120 M.65,M.110 M.125 M.135 M.173 M.129 M.126 M.76 M.66 M.120 M.65,M.125 M.126,,answered,"《source-map-js使用说明》- `line`: The line number in the generated source, or null. The line
+  number is 1-based.
+《source-map-js使用说明》- `column`: The column number in the generated source, or null. The
+  column number is 0-based.",请结合引用原文核对回答,6101,证据缺失,检索未覆盖,首次,M.125 和 M.126 同样说明行从 1 起、列从 0 起。预标的是同一文件中的 M.109 和 M.110，未改判。
+追加30,U,U03,,对照《magic-string使用说明》和《source-map-js使用说明》，前者哪个选项能带上原文，后者哪个数组保存这些原文？,S.47 M.91,,includecontent；sourcescontent,,,,,,S.76 M.88 S.47 M.175 S.62 M.180 S.74 M.121 S.87 M.131,S.76 M.88 S.47 M.175 S.62 M.180 S.74 M.121 S.87 M.131,S.47 M.88,,answered,《magic-string使用说明》中，'includeContent' 选项能带上原文；《source-map-js使用说明》中，'sources' 数组保存这些原文。,请结合引用原文核对回答,7784,证据缺失、事实待核,检索未覆盖,首次,M.88 的 sources 存 URL。应为 M.91 的 sourcesContent，检索遗漏了该段。另一份文件的 includeContent 正确。
+追加30,V,V03,路径,换成《mime-types使用说明》，mime.charset 查 text/markdown 得到什么编码？,T.31,,utf-8,,,,,,T.31 T.24 T.22 T.29 T.30 T.1 T.25 T.23 T.20 T.14,T.31 T.24 T.22 T.29 T.30 T.1 T.25 T.23 T.20 T.14,,T.31 T.24 T.22 T.29 T.30 T.1 T.25 T.23 T.20 T.14,needs_review,,计算依据不唯一，请明确对象,6617,漏答,未回答,首次,T.31 已排在首位。对话里“换成”表示改查另一份文档，系统按计算处理，漏答 UTF-8。下一问成功指回新文件。

@@ -1,0 +1,364 @@
+[
+  {
+    "q": "松木馆和青瓦馆的门票分别多少钱？",
+    "refs": "A1 B1",
+    "terms": "29 36",
+    "scope": "AB",
+    "reset": false,
+    "id": "B8-D01-1",
+    "group": "逆序指代",
+    "status": "answered",
+    "answer": "《松木馆参观指南》松木馆的门票为29元。\n《青瓦馆参观指南》青瓦馆的门票为36元。",
+    "actual": [
+      "B1",
+      "A1"
+    ],
+    "candidates": [],
+    "resolved": "《松木馆参观指南》和《青瓦馆参观指南》，松木馆和青瓦馆的门票分别多少钱？",
+    "errors": [],
+    "ms": 1509
+  },
+  {
+    "q": "前者的入口在哪？",
+    "refs": "B3",
+    "terms": "南门",
+    "scope": "B",
+    "reset": false,
+    "id": "B8-D01-2",
+    "group": "逆序指代",
+    "status": "answered",
+    "answer": "松木馆的入口在南门。",
+    "actual": [
+      "B3"
+    ],
+    "candidates": [],
+    "resolved": "根据《松木馆参观指南》，入口在哪",
+    "errors": [],
+    "ms": 649
+  },
+  {
+    "q": "后者呢？",
+    "refs": "A3",
+    "terms": "北门",
+    "scope": "A",
+    "reset": false,
+    "id": "B8-D01-3",
+    "group": "逆序指代",
+    "status": "answered",
+    "answer": "青瓦馆的入口在北门。",
+    "actual": [
+      "A3"
+    ],
+    "candidates": [],
+    "resolved": "根据《青瓦馆参观指南》，入口",
+    "errors": [],
+    "ms": 699
+  },
+  {
+    "q": "它的负责人是谁？",
+    "refs": "A4",
+    "terms": "林老师",
+    "scope": "A",
+    "reset": false,
+    "id": "B8-D01-4",
+    "group": "逆序指代",
+    "status": "answered",
+    "answer": "青瓦馆的负责人是林老师。",
+    "actual": [
+      "A4"
+    ],
+    "candidates": [],
+    "resolved": "根据《青瓦馆参观指南》，负责人是谁",
+    "errors": [],
+    "ms": 645
+  },
+  {
+    "q": "灰鲸队和紫燕队的集合地点分别在哪？",
+    "refs": "C2 D2",
+    "terms": "艺术楼 明德楼",
+    "scope": "CD",
+    "reset": false,
+    "id": "B8-D02-1",
+    "group": "切换后返回并更换属性",
+    "status": "answered",
+    "answer": "灰鲸队的集合地点是艺术楼，紫燕队的集合地点是明德楼。",
+    "actual": [
+      "C2",
+      "D2"
+    ],
+    "candidates": [],
+    "resolved": "《灰鲸队比赛通知》和《紫燕队比赛通知》，灰鲸队和紫燕队的集合地点分别在哪？",
+    "errors": [],
+    "ms": 1261
+  },
+  {
+    "q": "换个话题，流光社的签到时间是几点？",
+    "refs": "E2",
+    "terms": "08:10",
+    "scope": "E",
+    "reset": false,
+    "id": "B8-D02-2",
+    "group": "切换后返回并更换属性",
+    "status": "answered",
+    "answer": "流光社的签到时间为08:10。",
+    "actual": [
+      "E2"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 768
+  },
+  {
+    "q": "回到刚才那两队，签到时间分别是多少？",
+    "refs": "C1 D1",
+    "terms": "07:55 07:15",
+    "scope": "CD",
+    "reset": false,
+    "id": "B8-D02-3",
+    "group": "切换后返回并更换属性",
+    "status": "answered",
+    "answer": "《灰鲸队比赛通知》灰鲸队的签到时间为07:55。\n《紫燕队比赛通知》紫燕队的签到时间为07:15。",
+    "actual": [
+      "C1",
+      "D1"
+    ],
+    "candidates": [],
+    "resolved": "根据《灰鲸队比赛通知》和《紫燕队比赛通知》，签到时间分别是多少",
+    "errors": [],
+    "ms": 1256
+  },
+  {
+    "q": "签到更早的那队的领队是谁？",
+    "refs": "D3",
+    "terms": "张老师",
+    "scope": "D",
+    "reset": false,
+    "id": "B8-D02-4",
+    "group": "切换后返回并更换属性",
+    "status": "answered",
+    "answer": "紫燕队的领队是张老师。",
+    "actual": [
+      "D3"
+    ],
+    "candidates": [],
+    "resolved": "根据《紫燕队比赛通知》，领队是谁",
+    "errors": [],
+    "ms": 727
+  },
+  {
+    "q": "青瓦馆和松木馆的闭馆时间分别是几点？",
+    "refs": "A2 B2",
+    "terms": "16:40 17:25",
+    "scope": "AB",
+    "reset": false,
+    "id": "B8-D03-1",
+    "group": "价格与时间交替",
+    "status": "answered",
+    "answer": "《青瓦馆参观指南》青瓦馆的闭馆时间为16:40。\n《松木馆参观指南》松木馆的闭馆时间为17:25。",
+    "actual": [
+      "A2",
+      "B2"
+    ],
+    "candidates": [],
+    "resolved": "《青瓦馆参观指南》和《松木馆参观指南》，青瓦馆和松木馆的闭馆时间分别是几点？",
+    "errors": [],
+    "ms": 1310
+  },
+  {
+    "q": "闭馆较晚的那家门票多少钱？",
+    "refs": "B1",
+    "terms": "29",
+    "scope": "B",
+    "reset": false,
+    "id": "B8-D03-2",
+    "group": "价格与时间交替",
+    "status": "answered",
+    "answer": "门票为29元。",
+    "actual": [
+      "B1"
+    ],
+    "candidates": [],
+    "resolved": "根据《松木馆参观指南》，门票多少钱",
+    "errors": [],
+    "ms": 651
+  },
+  {
+    "q": "另一家的门票呢？",
+    "refs": "A1",
+    "terms": "36",
+    "scope": "A",
+    "reset": false,
+    "id": "B8-D03-3",
+    "group": "价格与时间交替",
+    "status": "answered",
+    "answer": "青瓦馆的门票为36元。",
+    "actual": [
+      "A1"
+    ],
+    "candidates": [],
+    "resolved": "根据《青瓦馆参观指南》，门票呢",
+    "errors": [],
+    "ms": 750
+  },
+  {
+    "q": "回到刚才那两家，闭馆时间相差多少分钟？",
+    "refs": "A2 B2",
+    "terms": "45",
+    "scope": "AB",
+    "reset": false,
+    "id": "B8-D03-4",
+    "group": "价格与时间交替",
+    "status": "answered",
+    "answer": "青瓦馆闭馆时间比松木馆早45分钟。青瓦馆为16:40，松木馆为17:25。",
+    "actual": [
+      "A2",
+      "B2"
+    ],
+    "candidates": [],
+    "resolved": "根据《青瓦馆参观指南》和《松木馆参观指南》，闭馆时间相差多少分钟",
+    "errors": [],
+    "ms": 94
+  },
+  {
+    "q": "灰鲸队和紫燕队分别在哪集合？",
+    "refs": "C2 D2",
+    "terms": "艺术楼 明德楼",
+    "scope": "CD",
+    "reset": false,
+    "id": "B8-D04-1",
+    "group": "切换隔离与重置",
+    "status": "answered",
+    "answer": "灰鲸队在艺术楼集合，紫燕队在明德楼集合。",
+    "actual": [
+      "C2",
+      "D2"
+    ],
+    "candidates": [],
+    "resolved": "《灰鲸队比赛通知》和《紫燕队比赛通知》，灰鲸队和紫燕队分别在哪集合？",
+    "errors": [],
+    "ms": 1161
+  },
+  {
+    "q": "另一个问题，流光社的负责人是谁？",
+    "refs": "E3",
+    "terms": "孟老师",
+    "scope": "E",
+    "reset": false,
+    "id": "B8-D04-2",
+    "group": "切换隔离与重置",
+    "status": "answered",
+    "answer": "流光社的负责人是孟老师。",
+    "actual": [
+      "E3"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 744
+  },
+  {
+    "q": "那它的集合地点呢？",
+    "refs": "E1",
+    "terms": "图书馆",
+    "scope": "E",
+    "reset": false,
+    "id": "B8-D04-3",
+    "group": "切换隔离与重置",
+    "status": "answered",
+    "answer": "流光社的集合地点是图书馆。",
+    "actual": [
+      "E1"
+    ],
+    "candidates": [],
+    "resolved": "根据《流光社活动说明》，集合地点呢",
+    "errors": [],
+    "ms": 700
+  },
+  {
+    "q": "前者的集合地点呢？",
+    "refs": "",
+    "terms": "",
+    "scope": "",
+    "reset": true,
+    "id": "B8-D04-4",
+    "group": "切换隔离与重置",
+    "status": "needs_review",
+    "answer": "",
+    "actual": [],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 38
+  },
+  {
+    "q": "只看《松木馆参观指南》，负责人是谁？",
+    "refs": "B4",
+    "terms": "沈老师",
+    "scope": "B",
+    "reset": false,
+    "id": "B8-D05-1",
+    "group": "限定范围与换源",
+    "status": "answered",
+    "answer": "松木馆的负责人是沈老师。",
+    "actual": [
+      "B4"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 1345
+  },
+  {
+    "q": "那里面有没有写流光社的签到时间？",
+    "refs": "",
+    "terms": "",
+    "scope": "B",
+    "reset": false,
+    "id": "B8-D05-2",
+    "group": "限定范围与换源",
+    "status": "needs_review",
+    "answer": "",
+    "actual": [],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 37
+  },
+  {
+    "q": "改查《流光社活动说明》的签到时间。",
+    "refs": "E2",
+    "terms": "08:10",
+    "scope": "E",
+    "reset": false,
+    "id": "B8-D05-3",
+    "group": "限定范围与换源",
+    "status": "answered",
+    "answer": "流光社的签到时间为08:10。",
+    "actual": [
+      "E2"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 778
+  },
+  {
+    "q": "它的负责人呢？",
+    "refs": "E3",
+    "terms": "孟老师",
+    "scope": "E",
+    "reset": false,
+    "id": "B8-D05-4",
+    "group": "限定范围与换源",
+    "status": "answered",
+    "answer": "流光社的负责人是孟老师。",
+    "actual": [
+      "E3"
+    ],
+    "candidates": [],
+    "resolved": "根据《流光社活动说明》，负责人呢",
+    "errors": [],
+    "ms": 647
+  }
+]

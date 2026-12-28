@@ -1,0 +1,1226 @@
+[
+  {
+    "q": "《青桐工坊须知》里报名费是多少？",
+    "refs": "A1",
+    "terms": "80元",
+    "scope": "A",
+    "reset": false,
+    "id": "D01-1",
+    "group": "换属性",
+    "status": "answered",
+    "answer": "青桐工坊报名费为80元。",
+    "actual": [
+      "A1"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 520
+  },
+  {
+    "q": "那上课地点呢？",
+    "refs": "A3",
+    "terms": "东楼 三层",
+    "scope": "A",
+    "reset": false,
+    "id": "D01-2",
+    "group": "换属性",
+    "status": "answered",
+    "answer": "青桐工坊在东楼三层上课。",
+    "actual": [
+      "A3"
+    ],
+    "candidates": [],
+    "resolved": "根据《青桐工坊须知》，上课地点呢",
+    "errors": [],
+    "ms": 565
+  },
+  {
+    "q": "谁来教？",
+    "refs": "A4",
+    "terms": "叶老师",
+    "scope": "A",
+    "reset": false,
+    "id": "D01-3",
+    "group": "换属性",
+    "status": "answered",
+    "answer": "叶老师",
+    "actual": [
+      "A4"
+    ],
+    "candidates": [],
+    "resolved": "根据《青桐工坊须知》，谁来教",
+    "errors": [],
+    "ms": 317
+  },
+  {
+    "q": "什么时候截止报名？",
+    "refs": "A5",
+    "terms": "5月16日 18:00",
+    "scope": "A",
+    "reset": false,
+    "id": "D01-4",
+    "group": "换属性",
+    "status": "answered",
+    "answer": "青桐工坊报名截止时间为2033年5月16日18:00。",
+    "actual": [
+      "A5"
+    ],
+    "candidates": [],
+    "resolved": "根据《青桐工坊须知》，截止时间是什么时候？",
+    "errors": [],
+    "ms": 642
+  },
+  {
+    "q": "青桐工坊的报名费是多少？",
+    "refs": "A1",
+    "terms": "80元",
+    "scope": "",
+    "reset": false,
+    "id": "D02-1",
+    "group": "换对象",
+    "status": "answered",
+    "answer": "青桐工坊报名费为80元。",
+    "actual": [
+      "A1"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 474
+  },
+  {
+    "q": "木槿工坊呢？",
+    "refs": "B1",
+    "terms": "65元",
+    "scope": "B",
+    "reset": false,
+    "id": "D02-2",
+    "group": "换对象",
+    "status": "answered",
+    "answer": "木槿工坊报名费为65元。",
+    "actual": [
+      "B1"
+    ],
+    "candidates": [],
+    "resolved": "根据《木槿工坊须知》，报名费",
+    "errors": [],
+    "ms": 455
+  },
+  {
+    "q": "它的课程要上多久？",
+    "refs": "B2",
+    "terms": "70分钟",
+    "scope": "B",
+    "reset": false,
+    "id": "D02-3",
+    "group": "换对象",
+    "status": "answered",
+    "answer": "木槿工坊课程时长为70分钟。",
+    "actual": [
+      "B2"
+    ],
+    "candidates": [],
+    "resolved": "根据《木槿工坊须知》，课程要上多久",
+    "errors": [],
+    "ms": 484
+  },
+  {
+    "q": "那青桐呢？",
+    "refs": "A2",
+    "terms": "1\\.5小时",
+    "scope": "A",
+    "reset": false,
+    "id": "D02-4",
+    "group": "换对象",
+    "status": "answered",
+    "answer": "青桐工坊课程时长为1.5小时。",
+    "actual": [
+      "A2"
+    ],
+    "candidates": [],
+    "resolved": "根据《青桐工坊须知》，时长",
+    "errors": [],
+    "ms": 610
+  },
+  {
+    "q": "《陶艺展入场规定》里，展览在哪里办？",
+    "refs": "C2",
+    "terms": "北厅",
+    "scope": "C",
+    "reset": false,
+    "id": "D03-1",
+    "group": "指代",
+    "status": "answered",
+    "answer": "在文化馆北厅举办。",
+    "actual": [
+      "C2"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 411
+  },
+  {
+    "q": "它几点入场？",
+    "refs": "C3",
+    "terms": "09:30",
+    "scope": "C",
+    "reset": false,
+    "id": "D03-2",
+    "group": "指代",
+    "status": "answered",
+    "answer": "陶艺展入场时间为09:30。",
+    "actual": [
+      "C3"
+    ],
+    "candidates": [],
+    "resolved": "根据《陶艺展入场规定》，入场时间是什么时候？",
+    "errors": [],
+    "ms": 408
+  },
+  {
+    "q": "这场展览能拿纸票进去吗？",
+    "refs": "C1",
+    "terms": "电子票",
+    "scope": "C",
+    "reset": false,
+    "id": "D03-3",
+    "group": "指代",
+    "status": "answered",
+    "answer": "陶艺展只接受电子票。",
+    "actual": [
+      "C1"
+    ],
+    "candidates": [],
+    "resolved": "根据《陶艺展入场规定》，能拿纸票进去吗",
+    "errors": [],
+    "ms": 427
+  },
+  {
+    "q": "青桐和木槿哪个工坊报名费更低？",
+    "refs": "A1 B1",
+    "terms": "木槿 65 80",
+    "scope": "",
+    "reset": false,
+    "id": "D04-1",
+    "group": "顺序指代",
+    "status": "answered",
+    "answer": "木槿报名费更低（65元），青桐为80元。",
+    "actual": [
+      "A1",
+      "B1"
+    ],
+    "candidates": [],
+    "resolved": "《青桐工坊须知》和《木槿工坊须知》，青桐和木槿哪个工坊报名费更低？",
+    "errors": [],
+    "ms": 452
+  },
+  {
+    "q": "前者在哪里上课？",
+    "refs": "A3",
+    "terms": "东楼",
+    "scope": "A",
+    "reset": false,
+    "id": "D04-2",
+    "group": "顺序指代",
+    "status": "answered",
+    "answer": "青桐工坊在东楼三层上课。",
+    "actual": [
+      "A3"
+    ],
+    "candidates": [],
+    "resolved": "根据《青桐工坊须知》，在哪里上课",
+    "errors": [],
+    "ms": 462
+  },
+  {
+    "q": "后者呢？",
+    "refs": "B3",
+    "terms": "西楼",
+    "scope": "B",
+    "reset": false,
+    "id": "D04-3",
+    "group": "顺序指代",
+    "status": "answered",
+    "answer": "木槿工坊在西楼二层上课。",
+    "actual": [
+      "B3"
+    ],
+    "candidates": [],
+    "resolved": "根据《木槿工坊须知》，在哪里上课",
+    "errors": [],
+    "ms": 478
+  },
+  {
+    "q": "那后者是谁授课？",
+    "refs": "B4",
+    "terms": "秦老师",
+    "scope": "B",
+    "reset": false,
+    "id": "D04-4",
+    "group": "顺序指代",
+    "status": "answered",
+    "answer": "秦老师",
+    "actual": [
+      "B4"
+    ],
+    "candidates": [],
+    "resolved": "根据《木槿工坊须知》，是谁授课",
+    "errors": [],
+    "ms": 341
+  },
+  {
+    "q": "赤松队和雪岭队谁先发车？",
+    "refs": "E1 F1",
+    "terms": "赤松 07:40 08:05",
+    "scope": "",
+    "reset": false,
+    "id": "D05-1",
+    "group": "跨轮求差",
+    "status": "answered",
+    "answer": "赤松队更早发车（07:40），雪岭队为08:05。",
+    "actual": [
+      "E1",
+      "F1"
+    ],
+    "candidates": [],
+    "resolved": "《赤松队交通表》和《雪岭队交通表》，赤松队和雪岭队谁先发车？",
+    "errors": [],
+    "ms": 514
+  },
+  {
+    "q": "两者相差多少分钟？",
+    "refs": "E1 F1",
+    "terms": "25分钟",
+    "scope": "EF",
+    "reset": false,
+    "id": "D05-2",
+    "group": "跨轮求差",
+    "status": "answered",
+    "answer": "赤松队发车时间比雪岭队早25分钟。赤松队为07:40，雪岭队为08:05。",
+    "actual": [
+      "E1",
+      "F1"
+    ],
+    "candidates": [],
+    "resolved": "根据《赤松队交通表》和《雪岭队交通表》，发车时间相差多少分钟",
+    "errors": [],
+    "ms": 92
+  },
+  {
+    "q": "那车费相差多少元？",
+    "refs": "E2 F2",
+    "terms": "8元",
+    "scope": "EF",
+    "reset": false,
+    "id": "D05-3",
+    "group": "跨轮求差",
+    "status": "answered",
+    "answer": "赤松队的费用比雪岭队低8元。赤松队为26元，雪岭队为34元。",
+    "actual": [
+      "E2",
+      "F2"
+    ],
+    "candidates": [],
+    "resolved": "根据《赤松队交通表》和《雪岭队交通表》，车费相差多少元",
+    "errors": [],
+    "ms": 78
+  },
+  {
+    "q": "加起来呢？",
+    "refs": "E2 F2",
+    "terms": "60元",
+    "scope": "EF",
+    "reset": false,
+    "id": "D05-4",
+    "group": "跨轮求差",
+    "status": "answered",
+    "answer": "合计60元。赤松队为26元，雪岭队为34元。",
+    "actual": [
+      "E2",
+      "F2"
+    ],
+    "candidates": [],
+    "resolved": "根据《赤松队交通表》和《雪岭队交通表》，车费加起来呢",
+    "errors": [],
+    "ms": 63
+  },
+  {
+    "q": "青桐和木槿哪个工坊报名费更便宜？",
+    "refs": "A1 B1",
+    "terms": "木槿 65 80",
+    "scope": "",
+    "reset": false,
+    "id": "D06-1",
+    "group": "双对象筛选",
+    "status": "answered",
+    "answer": "木槿报名费更低（65元），青桐为80元。",
+    "actual": [
+      "A1",
+      "B1"
+    ],
+    "candidates": [],
+    "resolved": "《青桐工坊须知》和《木槿工坊须知》，青桐和木槿哪个工坊报名费更便宜？",
+    "errors": [],
+    "ms": 454
+  },
+  {
+    "q": "两者中报名费不超过70元且时长不超过80分钟的有哪些？",
+    "refs": "A1 A2 B1 B2",
+    "terms": "木槿 符合",
+    "scope": "AB",
+    "reset": false,
+    "id": "D06-2",
+    "group": "双对象筛选",
+    "status": "answered",
+    "answer": "只有木槿工坊符合条件。青桐工坊为80元（要求不超过70元）、1.5小时（要求不超过80分钟），木槿工坊为65元、70分钟。",
+    "actual": [
+      "A1",
+      "A2",
+      "B1",
+      "B2"
+    ],
+    "candidates": [],
+    "resolved": "根据《青桐工坊须知》和《木槿工坊须知》，中报名费不超过70元且时长不超过80分钟的有哪些",
+    "errors": [],
+    "ms": 102
+  },
+  {
+    "q": "两者上课时间相差多少分钟？",
+    "refs": "A2 B2",
+    "terms": "20分钟",
+    "scope": "AB",
+    "reset": false,
+    "id": "D06-3",
+    "group": "双对象筛选",
+    "status": "answered",
+    "answer": "木槿工坊比青桐工坊短20分钟。青桐工坊为1.5小时，木槿工坊为70分钟。",
+    "actual": [
+      "A2",
+      "B2"
+    ],
+    "candidates": [],
+    "resolved": "根据《青桐工坊须知》和《木槿工坊须知》，上课时间相差多少分钟",
+    "errors": [],
+    "ms": 89
+  },
+  {
+    "q": "只看《赤松队交通表》，几点发车？",
+    "refs": "E1",
+    "terms": "07:40",
+    "scope": "E",
+    "reset": false,
+    "id": "D07-1",
+    "group": "范围继承",
+    "status": "answered",
+    "answer": "赤松队的发车时间为07:40。",
+    "actual": [
+      "E1"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 742
+  },
+  {
+    "q": "那车费多少？",
+    "refs": "E2",
+    "terms": "26元",
+    "scope": "E",
+    "reset": false,
+    "id": "D07-2",
+    "group": "范围继承",
+    "status": "answered",
+    "answer": "车费为26元",
+    "actual": [
+      "E2"
+    ],
+    "candidates": [],
+    "resolved": "根据《赤松队交通表》，车费多少",
+    "errors": [],
+    "ms": 405
+  },
+  {
+    "q": "它在哪集合？",
+    "refs": "E3",
+    "terms": "钟楼",
+    "scope": "E",
+    "reset": false,
+    "id": "D07-3",
+    "group": "范围继承",
+    "status": "answered",
+    "answer": "在钟楼前集合",
+    "actual": [
+      "E3"
+    ],
+    "candidates": [],
+    "resolved": "根据《赤松队交通表》，在哪集合",
+    "errors": [],
+    "ms": 361
+  },
+  {
+    "q": "在这份资料里能查到雪岭队的车费吗？",
+    "refs": "",
+    "terms": "",
+    "scope": "E",
+    "reset": false,
+    "id": "D07-4",
+    "group": "范围继承",
+    "status": "needs_review",
+    "answer": "",
+    "actual": [],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 44
+  },
+  {
+    "q": "《摄影展入场规定》中的入场时间是什么时候？",
+    "refs": "D3",
+    "terms": "10:20",
+    "scope": "D",
+    "reset": false,
+    "id": "D08-1",
+    "group": "明确换题",
+    "status": "answered",
+    "answer": "摄影展入场时间为10:20。",
+    "actual": [
+      "D3"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 441
+  },
+  {
+    "q": "换个话题，紫藤社招新面试在哪里？",
+    "refs": "G1",
+    "terms": "明德楼",
+    "scope": "",
+    "reset": false,
+    "id": "D08-2",
+    "group": "明确换题",
+    "status": "answered",
+    "answer": "紫藤社招新面试在明德楼举行。",
+    "actual": [
+      "G1"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 470
+  },
+  {
+    "q": "那负责人呢？",
+    "refs": "G2",
+    "terms": "赵老师",
+    "scope": "G",
+    "reset": false,
+    "id": "D08-3",
+    "group": "明确换题",
+    "status": "answered",
+    "answer": "紫藤社面试负责人是赵老师。",
+    "actual": [
+      "G2"
+    ],
+    "candidates": [],
+    "resolved": "根据《紫藤社招新办法》，负责人呢",
+    "errors": [],
+    "ms": 439
+  },
+  {
+    "q": "青桐工坊在哪上课？",
+    "refs": "A3",
+    "terms": "东楼",
+    "scope": "",
+    "reset": false,
+    "id": "D09-1",
+    "group": "新话题",
+    "status": "answered",
+    "answer": "青桐工坊在东楼三层上课。",
+    "actual": [
+      "A3"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 428
+  },
+  {
+    "q": "陶艺展用什么票入场？",
+    "refs": "C1",
+    "terms": "电子票",
+    "scope": "",
+    "reset": false,
+    "id": "D09-2",
+    "group": "新话题",
+    "status": "answered",
+    "answer": "陶艺展只接受电子票。",
+    "actual": [
+      "C1"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 402
+  },
+  {
+    "q": "这个展览的地点呢？",
+    "refs": "C2",
+    "terms": "北厅",
+    "scope": "C",
+    "reset": false,
+    "id": "D09-3",
+    "group": "新话题",
+    "status": "answered",
+    "answer": "地点是文化馆北厅。",
+    "actual": [
+      "C2"
+    ],
+    "candidates": [],
+    "resolved": "根据《陶艺展入场规定》，地点呢",
+    "errors": [],
+    "ms": 388
+  },
+  {
+    "q": "《紫藤社招新办法》提到谁负责面试？",
+    "refs": "G2",
+    "terms": "赵老师",
+    "scope": "G",
+    "reset": false,
+    "id": "D10-1",
+    "group": "缺失信息",
+    "status": "answered",
+    "answer": "赵老师负责面试。",
+    "actual": [
+      "G2"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 364
+  },
+  {
+    "q": "那报名费呢？",
+    "refs": "",
+    "terms": "",
+    "scope": "G",
+    "reset": false,
+    "id": "D10-2",
+    "group": "缺失信息",
+    "status": "insufficient",
+    "answer": "",
+    "actual": [],
+    "candidates": [
+      "G3",
+      "G1",
+      "G2"
+    ],
+    "resolved": "根据《紫藤社招新办法》，报名费呢",
+    "errors": [],
+    "ms": 536
+  },
+  {
+    "q": "能线上报名吗？",
+    "refs": "G3",
+    "terms": "线上",
+    "scope": "G",
+    "reset": false,
+    "id": "D10-3",
+    "group": "缺失信息",
+    "status": "answered",
+    "answer": "能线上报名。",
+    "actual": [
+      "G3"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 580
+  },
+  {
+    "q": "《陶艺展入场规定》和《摄影展入场规定》里的入场时间分别是什么？",
+    "refs": "C3 D3",
+    "terms": "09:30 10:20",
+    "scope": "CD",
+    "reset": false,
+    "id": "D11-1",
+    "group": "同名属性",
+    "status": "answered",
+    "answer": "《陶艺展入场规定》陶艺展入场时间为09:30。\n《摄影展入场规定》摄影展入场时间为10:20。",
+    "actual": [
+      "C3",
+      "D3"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 871
+  },
+  {
+    "q": "哪个更早？",
+    "refs": "C3 D3",
+    "terms": "陶艺 早",
+    "scope": "CD",
+    "reset": false,
+    "id": "D11-2",
+    "group": "同名属性",
+    "status": "answered",
+    "answer": "陶艺展更早（09:30），摄影展为10:20。",
+    "actual": [
+      "C3",
+      "D3"
+    ],
+    "candidates": [],
+    "resolved": "根据《陶艺展入场规定》和《摄影展入场规定》，入场时间哪个更早",
+    "errors": [],
+    "ms": 454
+  },
+  {
+    "q": "相差几分钟？",
+    "refs": "C3 D3",
+    "terms": "50分钟",
+    "scope": "CD",
+    "reset": false,
+    "id": "D11-3",
+    "group": "同名属性",
+    "status": "answered",
+    "answer": "陶艺展比摄影展早50分钟。陶艺展为09:30，摄影展为10:20。",
+    "actual": [
+      "C3",
+      "D3"
+    ],
+    "candidates": [],
+    "resolved": "根据《陶艺展入场规定》和《摄影展入场规定》，入场时间相差几分钟",
+    "errors": [],
+    "ms": 96
+  },
+  {
+    "q": "木槿工坊和青桐工坊的报名截止时间谁更晚？",
+    "refs": "B5 A5",
+    "terms": "木槿 晚",
+    "scope": "",
+    "reset": false,
+    "id": "D12-1",
+    "group": "双对象追问",
+    "status": "answered",
+    "answer": "木槿工坊更晚截止（2033年5月17日08:00），青桐工坊为2033年5月16日18:00。",
+    "actual": [
+      "B5",
+      "A5"
+    ],
+    "candidates": [],
+    "resolved": "《木槿工坊须知》和《青桐工坊须知》，木槿工坊和青桐工坊的报名截止时间谁更晚？",
+    "errors": [],
+    "ms": 521
+  },
+  {
+    "q": "两者相隔多久？",
+    "refs": "A5 B5",
+    "terms": "840分钟|14小时",
+    "scope": "AB",
+    "reset": false,
+    "id": "D12-2",
+    "group": "双对象追问",
+    "status": "answered",
+    "answer": "青桐工坊截止时间比木槿工坊早840分钟。木槿工坊为2033年5月17日08:00，青桐工坊为2033年5月16日18:00。",
+    "actual": [
+      "B5",
+      "A5"
+    ],
+    "candidates": [],
+    "resolved": "根据《木槿工坊须知》和《青桐工坊须知》，截止时间相隔多久",
+    "errors": [],
+    "ms": 98
+  },
+  {
+    "q": "前者的授课老师是谁？",
+    "refs": "B4",
+    "terms": "秦老师",
+    "scope": "B",
+    "reset": false,
+    "id": "D12-3",
+    "group": "双对象追问",
+    "status": "answered",
+    "answer": "授课老师是秦老师。",
+    "actual": [
+      "B4"
+    ],
+    "candidates": [],
+    "resolved": "根据《木槿工坊须知》，授课老师是谁",
+    "errors": [],
+    "ms": 409
+  },
+  {
+    "q": "青桐和木槿的报名费哪个高？",
+    "refs": "A1 B1",
+    "terms": "青桐 80 65",
+    "scope": "",
+    "reset": false,
+    "id": "D13-1",
+    "group": "歧义澄清",
+    "status": "answered",
+    "answer": "青桐报名费更高（80元），木槿为65元。",
+    "actual": [
+      "A1",
+      "B1"
+    ],
+    "candidates": [],
+    "resolved": "《青桐工坊须知》和《木槿工坊须知》，青桐和木槿的报名费哪个高？",
+    "errors": [],
+    "ms": 475
+  },
+  {
+    "q": "它的上课地点在哪？",
+    "refs": "",
+    "terms": "",
+    "scope": "AB",
+    "reset": false,
+    "id": "D13-2",
+    "group": "歧义澄清",
+    "status": "needs_review",
+    "answer": "",
+    "actual": [],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 37
+  },
+  {
+    "q": "我指的是青桐工坊，在哪上课？",
+    "refs": "A3",
+    "terms": "东楼",
+    "scope": "A",
+    "reset": false,
+    "id": "D13-3",
+    "group": "歧义澄清",
+    "status": "answered",
+    "answer": "青桐工坊在东楼三层上课。",
+    "actual": [
+      "A3"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 552
+  },
+  {
+    "q": "《摄影展入场规定》里规定用什么票？",
+    "refs": "D1",
+    "terms": "纸质票",
+    "scope": "D",
+    "reset": false,
+    "id": "D14-1",
+    "group": "换资料",
+    "status": "answered",
+    "answer": "纸质票",
+    "actual": [
+      "D1"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 281
+  },
+  {
+    "q": "《陶艺展入场规定》呢？",
+    "refs": "C1",
+    "terms": "电子票",
+    "scope": "C",
+    "reset": false,
+    "id": "D14-2",
+    "group": "换资料",
+    "status": "answered",
+    "answer": "陶艺展只接受电子票。",
+    "actual": [
+      "C1"
+    ],
+    "candidates": [],
+    "resolved": "根据《陶艺展入场规定》，需要什么票才能入场？",
+    "errors": [],
+    "ms": 376
+  },
+  {
+    "q": "那入场时间呢？",
+    "refs": "C3",
+    "terms": "09:30",
+    "scope": "C",
+    "reset": false,
+    "id": "D14-3",
+    "group": "换资料",
+    "status": "answered",
+    "answer": "陶艺展入场时间为09:30。",
+    "actual": [
+      "C3"
+    ],
+    "candidates": [],
+    "resolved": "根据《陶艺展入场规定》，入场时间呢",
+    "errors": [],
+    "ms": 460
+  },
+  {
+    "q": "赤松队的车费多少？",
+    "refs": "E2",
+    "terms": "26元",
+    "scope": "",
+    "reset": false,
+    "id": "D15-1",
+    "group": "重新开始",
+    "status": "answered",
+    "answer": "赤松队的车费为26元。",
+    "actual": [
+      "E2"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 453
+  },
+  {
+    "q": "雪岭队的集合地点在哪里？",
+    "refs": "F3",
+    "terms": "图书馆 东门",
+    "scope": "",
+    "reset": true,
+    "id": "D15-2",
+    "group": "重新开始",
+    "status": "answered",
+    "answer": "雪岭队在图书馆东门集合。",
+    "actual": [
+      "F3"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 453
+  },
+  {
+    "q": "那几点发车？",
+    "refs": "F1",
+    "terms": "08:05",
+    "scope": "F",
+    "reset": false,
+    "id": "D15-3",
+    "group": "重新开始",
+    "status": "answered",
+    "answer": "雪岭队的发车时间为08:05。",
+    "actual": [
+      "F1"
+    ],
+    "candidates": [],
+    "resolved": "根据《雪岭队交通表》，发车时间是什么时候？",
+    "errors": [],
+    "ms": 444
+  },
+  {
+    "q": "《青桐工坊须知》里上课地点在哪里？",
+    "refs": "A3",
+    "terms": "东楼",
+    "scope": "A",
+    "reset": false,
+    "id": "D16-1",
+    "group": "短句",
+    "status": "answered",
+    "answer": "青桐工坊在东楼三层上课。",
+    "actual": [
+      "A3"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 525
+  },
+  {
+    "q": "费用？",
+    "refs": "A1",
+    "terms": "80元",
+    "scope": "A",
+    "reset": false,
+    "id": "D16-2",
+    "group": "短句",
+    "status": "answered",
+    "answer": "青桐工坊报名费为80元。",
+    "actual": [
+      "A1"
+    ],
+    "candidates": [],
+    "resolved": "根据《青桐工坊须知》，费用",
+    "errors": [],
+    "ms": 576
+  },
+  {
+    "q": "时长？",
+    "refs": "A2",
+    "terms": "1\\.5小时",
+    "scope": "A",
+    "reset": false,
+    "id": "D16-3",
+    "group": "短句",
+    "status": "answered",
+    "answer": "青桐工坊课程时长为1.5小时。",
+    "actual": [
+      "A2"
+    ],
+    "candidates": [],
+    "resolved": "根据《青桐工坊须知》，时长",
+    "errors": [],
+    "ms": 565
+  },
+  {
+    "q": "换算成分钟呢？",
+    "refs": "A2",
+    "terms": "90分钟",
+    "scope": "A",
+    "reset": false,
+    "id": "D16-4",
+    "group": "短句",
+    "status": "answered",
+    "answer": "青桐工坊的1.5小时相当于90分钟。",
+    "actual": [
+      "A2"
+    ],
+    "candidates": [],
+    "resolved": "根据《青桐工坊须知》，时长换算成分钟呢",
+    "errors": [],
+    "ms": 97
+  },
+  {
+    "q": "《雪岭队交通表》里提到的集合地点是哪儿？",
+    "refs": "F3",
+    "terms": "图书馆",
+    "scope": "F",
+    "reset": false,
+    "id": "D17-1",
+    "group": "限定与澄清",
+    "status": "answered",
+    "answer": "图书馆东门",
+    "actual": [
+      "F3"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 374
+  },
+  {
+    "q": "具体几点发车？",
+    "refs": "F1",
+    "terms": "08:05",
+    "scope": "F",
+    "reset": false,
+    "id": "D17-2",
+    "group": "限定与澄清",
+    "status": "answered",
+    "answer": "雪岭队的发车时间为08:05。",
+    "actual": [
+      "F1"
+    ],
+    "candidates": [],
+    "resolved": "根据《雪岭队交通表》，发车时间是什么时候？",
+    "errors": [],
+    "ms": 658
+  },
+  {
+    "q": "同一份资料有写车费吗？",
+    "refs": "F2",
+    "terms": "34元",
+    "scope": "F",
+    "reset": false,
+    "id": "D17-3",
+    "group": "限定与澄清",
+    "status": "answered",
+    "answer": "有，车费为34元。",
+    "actual": [
+      "F2"
+    ],
+    "candidates": [],
+    "resolved": "根据《雪岭队交通表》，同一份资料有写车费吗",
+    "errors": [],
+    "ms": 417
+  },
+  {
+    "q": "雪岭队车费是多少？",
+    "refs": "F2",
+    "terms": "34元",
+    "scope": "",
+    "reset": false,
+    "id": "D18-1",
+    "group": "双对象切换",
+    "status": "answered",
+    "answer": "雪岭队车费为34元。",
+    "actual": [
+      "F2"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 439
+  },
+  {
+    "q": "赤松队呢？",
+    "refs": "E2",
+    "terms": "26元",
+    "scope": "E",
+    "reset": false,
+    "id": "D18-2",
+    "group": "双对象切换",
+    "status": "answered",
+    "answer": "赤松队的车费为26元。",
+    "actual": [
+      "E2"
+    ],
+    "candidates": [],
+    "resolved": "根据《赤松队交通表》，车费",
+    "errors": [],
+    "ms": 460
+  },
+  {
+    "q": "这两队的车费合计多少？",
+    "refs": "E2 F2",
+    "terms": "60元",
+    "scope": "EF",
+    "reset": false,
+    "id": "D18-3",
+    "group": "双对象切换",
+    "status": "answered",
+    "answer": "合计60元。雪岭队为34元，赤松队为26元。",
+    "actual": [
+      "F2",
+      "E2"
+    ],
+    "candidates": [],
+    "resolved": "根据《雪岭队交通表》和《赤松队交通表》，车费合计多少",
+    "errors": [],
+    "ms": 99
+  },
+  {
+    "q": "哪个队更便宜？",
+    "refs": "E2 F2",
+    "terms": "赤松 低",
+    "scope": "EF",
+    "reset": false,
+    "id": "D18-4",
+    "group": "双对象切换",
+    "status": "answered",
+    "answer": "赤松队费用更低（26元），雪岭队为34元。",
+    "actual": [
+      "F2",
+      "E2"
+    ],
+    "candidates": [],
+    "resolved": "根据《雪岭队交通表》和《赤松队交通表》，哪个队更便宜",
+    "errors": [],
+    "ms": 471
+  },
+  {
+    "q": "陶艺展和摄影展各在哪里举办？",
+    "refs": "C2 D2",
+    "terms": "北厅 南厅",
+    "scope": "",
+    "reset": false,
+    "id": "D19-1",
+    "group": "连续引用",
+    "status": "answered",
+    "answer": "陶艺展在文化馆北厅举办，摄影展在文化馆南厅举办。",
+    "actual": [
+      "C2",
+      "D2"
+    ],
+    "candidates": [],
+    "resolved": "《陶艺展入场规定》和《摄影展入场规定》，陶艺展和摄影展各在哪里举办？",
+    "errors": [],
+    "ms": 731
+  },
+  {
+    "q": "两场展览分别用哪种票？",
+    "refs": "C1 D1",
+    "terms": "电子票 纸质票",
+    "scope": "CD",
+    "reset": false,
+    "id": "D19-2",
+    "group": "连续引用",
+    "status": "answered",
+    "answer": "《陶艺展入场规定》陶艺展只接受电子票。\n《摄影展入场规定》摄影展凭纸质票入场。",
+    "actual": [
+      "C1",
+      "D1"
+    ],
+    "candidates": [],
+    "resolved": "根据《陶艺展入场规定》和《摄影展入场规定》，分别需要什么票才能入场？",
+    "errors": [],
+    "ms": 853
+  },
+  {
+    "q": "后者几点入场？",
+    "refs": "D3",
+    "terms": "10:20",
+    "scope": "D",
+    "reset": false,
+    "id": "D19-3",
+    "group": "连续引用",
+    "status": "answered",
+    "answer": "摄影展入场时间为10:20。",
+    "actual": [
+      "D3"
+    ],
+    "candidates": [],
+    "resolved": "根据《摄影展入场规定》，入场时间是什么时候？",
+    "errors": [],
+    "ms": 396
+  },
+  {
+    "q": "《青桐工坊须知》里上课地点在哪里？",
+    "refs": "A3",
+    "terms": "东楼",
+    "scope": "A",
+    "reset": false,
+    "id": "D20-1",
+    "group": "换题回指",
+    "status": "answered",
+    "answer": "青桐工坊在东楼三层上课。",
+    "actual": [
+      "A3"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 530
+  },
+  {
+    "q": "木槿工坊的上课地点呢？",
+    "refs": "B3",
+    "terms": "西楼",
+    "scope": "B",
+    "reset": false,
+    "id": "D20-2",
+    "group": "换题回指",
+    "status": "answered",
+    "answer": "木槿工坊在西楼二层上课。",
+    "actual": [
+      "B3"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 438
+  },
+  {
+    "q": "刚才提到的第一家工坊谁来授课？",
+    "refs": "A4",
+    "terms": "叶老师",
+    "scope": "A",
+    "reset": false,
+    "id": "D20-3",
+    "group": "换题回指",
+    "status": "answered",
+    "answer": "青桐工坊由叶老师授课。",
+    "actual": [
+      "A4"
+    ],
+    "candidates": [],
+    "resolved": "根据《青桐工坊须知》，第一家工坊谁来授课",
+    "errors": [],
+    "ms": 463
+  }
+]

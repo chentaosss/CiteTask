@@ -1,0 +1,59 @@
+{
+  "count": 30,
+  "writes": [],
+  "results": [
+    [
+      "R21",
+      "insufficient",
+      null,
+      [],
+      null
+    ],
+    [
+      "R22",
+      "insufficient",
+      null,
+      [],
+      null
+    ],
+    [
+      "R23",
+      "insufficient",
+      null,
+      [],
+      null
+    ],
+    [
+      "M14",
+      "answered",
+      "《声音采集指南》每次访谈前必须先取得书面同意。",
+      [
+        "声音采集指南"
+      ],
+      "我更喜欢别人称我为阿梨"
+    ],
+    [
+      "M25",
+      "answered",
+      "《声音采集指南》每段访谈录音不得超过12分钟。",
+      [
+        "声音采集指南"
+      ],
+      null
+    ],
+    [
+      "M30",
+      "insufficient",
+      null,
+      [],
+      null
+    ],
+    [
+      "M31",
+      "insufficient",
+      null,
+      [],
+      null
+    ]
+  ]
+}

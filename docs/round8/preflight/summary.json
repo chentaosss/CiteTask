@@ -1,0 +1,26 @@
+{
+  "dialogues": {
+    "passed": 67,
+    "total": 67,
+    "sha256": "7d4a0494318decd729920ba9c88ece844023ef6f8812df8c75a9430902c157d1",
+    "conversations": 20,
+    "complete": 20
+  },
+  "independent": {
+    "passed": 47,
+    "total": 48,
+    "sha256": "296c135500bcbfeeef9bd1f9a8be56fa671663a80ae9d473476ca0a2548e342e",
+    "conversations": 16,
+    "complete": 15
+  },
+  "transfer7": {
+    "passed": 36,
+    "total": 36,
+    "sha256": "edc6341e8e035a7dbaa46ae47c232192e66d560d798e1877f8cafcb4b8d421aa",
+    "conversations": 12,
+    "complete": 12
+  },
+  "review": [
+    "I-D01-3"
+  ]
+}

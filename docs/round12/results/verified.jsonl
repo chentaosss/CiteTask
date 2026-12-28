@@ -1,0 +1,7 @@
+{"name":"round-eight","user":"","ok":false,"error":"locator.click: Timeout 10500ms exceeded. Call log: \u001b[2m  - waiting for locator('.history details').filter({ hasText: '学费更高的那家是谁授课' }).last().getByRole('button').first()\u001b[22m ","line":"at round-eight:72:109","ms":22167}
+{"name":"round-seven","user":"","ok":true,"ms":8906}
+{"name":"round-six","user":"","ok":true,"ms":8673}
+{"name":"pending-change","user":"","ok":true,"ms":4452}
+{"name":"qa","user":"demo","ok":true,"ms":10994}
+{"name":"qa-tasks","user":"demo","ok":true,"ms":13714}
+{"name":"round-eight","user":"","ok":true,"ms":15278}

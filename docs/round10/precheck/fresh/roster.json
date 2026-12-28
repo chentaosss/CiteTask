@@ -1,0 +1,58 @@
+[
+  {
+    "id": "P",
+    "file": "Python任务管理入门练习.md",
+    "source": "../practice/01_task_manager/README.md",
+    "sha256": "54ca3ab67a09e303241b1a1bf4880ee2030fda4b38fadd4d0d9c3d660f9956e6"
+  },
+  {
+    "id": "J",
+    "file": "前后端独立启动与联调.md",
+    "source": "docs/前后端独立启动与联调.md",
+    "sha256": "a3ccf5bdc5067a0eecf4a19fdc6aef9a5762758719b42967e3adb3e4e64a521e"
+  },
+  {
+    "id": "L",
+    "file": "任务来源设计与验收.md",
+    "source": "docs/任务来源设计与验收.md",
+    "sha256": "35dd3096b737d92dd64715f0475929dca6ae1e96c8f2dfe40b6c95aa2995f198"
+  },
+  {
+    "id": "A",
+    "file": "Axios使用手册.md",
+    "source": "frontend/node_modules/axios/README.md",
+    "sha256": "c8d5b4d10d136eec255bdebcd06f6e9b6bba3e84d04a5b27614450a6ec90b01e"
+  },
+  {
+    "id": "R",
+    "file": "follow-redirects使用手册.md",
+    "source": "frontend/node_modules/follow-redirects/README.md",
+    "sha256": "9f238e86e324671bfa7d2e76fa555b7a907327004f7dcce4d64587c439b5f831"
+  },
+  {
+    "id": "Z",
+    "file": "fflate压缩库说明.md",
+    "source": "frontend/node_modules/fflate/README.md",
+    "sha256": "e969f0662e16a04425eaed7ba5ac3572a54247d41fea9a0e5971166b7112c511"
+  },
+  {
+    "id": "U",
+    "file": "Vue包说明.md",
+    "source": "frontend/node_modules/vue/README.md",
+    "sha256": "8285ba17b0496f460c19b7135d9e60672155696e98b1b2c36679552ff4af189f"
+  },
+  {
+    "id": "D",
+    "file": "debug日志库说明.md",
+    "source": "frontend/node_modules/debug/README.md",
+    "sha256": "486cb669048bd5014adf9ea117e27a45c4e61b0e668f464c724273beb8170797"
+  },
+  {
+    "id": "O1",
+    "file": "长江大学操作系统实验指导.pdf",
+    "source": "https://sfzx.yangtzeu.edu.cn/__local/A/A2/08/0134F5F86EFF637E8183ED5CEB1_DDE1C55A_1642D1.pdf?e=.pdf",
+    "size": 1458897,
+    "sha256": "b5c4c4ff6dc36f9761fa64f391c2f2958a96daed007d8d64687babeeecd99a51",
+    "original": "b5c4c4ff6dc36f9761fa64f391c2f2958a96daed007d8d64687babeeecd99a51"
+  }
+]

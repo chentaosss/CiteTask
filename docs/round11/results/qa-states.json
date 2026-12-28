@@ -1,0 +1,17 @@
+[
+  "empty",
+  "cancel",
+  "not_ready",
+  "needs_review",
+  "generation_failed",
+  "stale",
+  "sources_changed",
+  "answered",
+  "partial + text",
+  "explicit unlinked task",
+  "invalid citations",
+  400,
+  503,
+  500,
+  401
+]

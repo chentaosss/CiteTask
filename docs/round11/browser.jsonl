@@ -1,0 +1,27 @@
+{"name":"registration","user":"","ok":false,"error":"仅限本机开发预览","line":"at registration:3:69","ms":836}
+{"name":"empty-workspace","user":"","ok":true,"ms":2032}
+{"name":"workspace","user":"demo","ok":true,"ms":6678}
+{"name":"qa-states","user":"demo","ok":true,"ms":2232}
+{"name":"session-expiry","user":"demo","ok":true,"ms":924}
+{"name":"qa","user":"demo","ok":false,"error":"locator.waitFor: Timeout 10500ms exceeded. Call log: \u001b[2m  - waiting for locator('.qa').getByRole('heading', { name: /回答/ }) to be visible\u001b[22m ","line":"at ask (qa:17:58)","ms":15953}
+{"name":"report-scope","user":"demo","ok":false,"error":"locator.click: Timeout 10500ms exceeded. Call log: \u001b[2m  - waiting for locator('.qa').getByRole('button', { name: '提问', exact: true })\u001b[22m ","line":"at ask (report-scope:9:63)","ms":11692}
+{"name":"acceptance-timing","user":"bench","ok":true,"ms":4389}
+{"name":"library-task","user":"bench","ok":true,"ms":2881}
+{"name":"session-expiry","user":"bench","ok":true,"ms":494}
+{"name":"memories","user":"demo","ok":true,"ms":4461}
+{"name":"memory-states","user":"demo","ok":true,"ms":920}
+{"name":"custom-memory","user":"demo","ok":true,"ms":2886}
+{"name":"custom-memory-return","user":"demo","ok":true,"ms":6111}
+{"name":"semantic-memory","user":"demo","ok":true,"ms":5202}
+{"name":"proactive-memory","user":"demo","ok":true,"ms":6021}
+{"name":"memory-qa","user":"demo","ok":false,"error":"丢失摘要字数","line":"at check (memory-qa:8:51)","ms":11511}
+{"name":"round-eight","user":"","ok":true,"ms":9861}
+{"name":"round-seven","user":"","ok":true,"ms":5112}
+{"name":"round-six","user":"","ok":false,"error":"sum 引用或模式错误 {\"answer\":null,\"answer_mode\":null,\"applied_preferences\":{},\"candidates\":[{\"chunk_id\":52,\"content\":\"紫荆号票价为39.5元。\",\"document_id\":13,\"document_title\":\"紫荆号列车时刻表\",\"position\":3,\"similarity\":0.8715926102620688},{\"chunk_id\":49,\"content\":\"枫叶号票价为28.6元。\",\"document_id\":12,\"document_title\":\"枫叶号列车时刻表\",\"position\":3,\"similarity\":0.8023501391977179},{\"chunk_id\":5","line":"at check (round-six:6:50)","ms":4465}
+{"name":"round-five","user":"","ok":false,"error":"Y5 比较结论错误","line":"at check (round-five:6:50)","ms":4535}
+{"name":"field-check","user":"","ok":true,"ms":11884}
+{"name":"round-four-mixed","user":"","ok":true,"ms":12714}
+{"name":"round-three","user":"demo","ok":true,"ms":8938}
+{"name":"auth-sky","user":"","ok":true,"ms":148}
+{"name":"book-opening","user":"","ok":true,"ms":673}
+{"name":"book-spirit","user":"","ok":true,"ms":7871}

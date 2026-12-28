@@ -1,0 +1,32 @@
+{
+  "six": {
+    "ok": 48,
+    "n": 48,
+    "changed": []
+  },
+  "extra": {
+    "ok": 32,
+    "n": 32,
+    "changed": []
+  },
+  "scenarios": {
+    "ok": 81,
+    "n": 83,
+    "changed": []
+  },
+  "holdout8": {
+    "ok": 48,
+    "n": 48,
+    "changed": []
+  },
+  "transfer8": {
+    "ok": 24,
+    "n": 24,
+    "changed": []
+  },
+  "blind20": {
+    "ok": 20,
+    "n": 20,
+    "changed": []
+  }
+}

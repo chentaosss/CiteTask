@@ -1,0 +1,30 @@
+{
+  "browser_pass": 35,
+  "browser_total": 35,
+  "regression_pass": 253,
+  "regression_total": 255,
+  "failed": [
+    "R8-D03-2",
+    "R8-D03-3"
+  ],
+  "timing_ms": {
+    "keyword": {
+      "median": 42.0,
+      "p95": 48,
+      "max": 61,
+      "under_2s": 20
+    },
+    "filter": {
+      "median": 43.0,
+      "p95": 49,
+      "max": 59,
+      "under_2s": 20
+    },
+    "progress": {
+      "median": 41.0,
+      "p95": 47,
+      "max": 52,
+      "under_2s": 20
+    }
+  }
+}

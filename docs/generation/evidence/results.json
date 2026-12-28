@@ -1,0 +1,802 @@
+[
+  {
+    "answer": "有。概要的篇幅有限制，正文前须有100～200字摘要。",
+    "refs": [
+      "A2"
+    ],
+    "valid": true,
+    "elapsed_ms": 615.45,
+    "load_ms": 4.7,
+    "input_tokens": 321,
+    "output_tokens": 44,
+    "tokens_s": 80.25,
+    "qid": "Q01",
+    "group": "同义词",
+    "query": "概要的篇幅有限制吗？",
+    "candidates": [
+      "A3",
+      "A2",
+      "B5",
+      "C2",
+      "B2"
+    ],
+    "expected": "报告摘要100～200字。",
+    "gold": [
+      "A2"
+    ],
+    "exact_refs": true,
+    "declined": false
+  },
+  {
+    "answer": "ZIP 文件。",
+    "refs": [
+      "D1"
+    ],
+    "valid": true,
+    "elapsed_ms": 362.76,
+    "load_ms": 4.75,
+    "input_tokens": 324,
+    "output_tokens": 23,
+    "tokens_s": 78.19,
+    "qid": "Q02",
+    "group": "同义词",
+    "query": "交付时，源代码和建库脚本要压成哪种格式？",
+    "candidates": [
+      "D1",
+      "D2",
+      "D5",
+      "D3",
+      "D4"
+    ],
+    "expected": "一同打包为 ZIP。",
+    "gold": [
+      "D1"
+    ],
+    "exact_refs": true,
+    "declined": false
+  },
+  {
+    "answer": "至少2篇",
+    "refs": [
+      "A4"
+    ],
+    "valid": true,
+    "elapsed_ms": 369.99,
+    "load_ms": 4.68,
+    "input_tokens": 316,
+    "output_tokens": 24,
+    "tokens_s": 78.3,
+    "qid": "Q03",
+    "group": "同义词",
+    "query": "引用的英文等外语资料最少要几篇？",
+    "candidates": [
+      "A4",
+      "A3",
+      "F3",
+      "A2",
+      "E1"
+    ],
+    "expected": "至少2篇外文文献。",
+    "gold": [
+      "A4"
+    ],
+    "exact_refs": true,
+    "declined": false
+  },
+  {
+    "answer": "资料未说明",
+    "refs": [],
+    "valid": true,
+    "elapsed_ms": 287.28,
+    "load_ms": 4.69,
+    "input_tokens": 304,
+    "output_tokens": 18,
+    "tokens_s": 78.16,
+    "qid": "Q04",
+    "group": "无共同关键词",
+    "query": "抄袭会被怎样处理？",
+    "candidates": [
+      "F3",
+      "F2",
+      "C4",
+      "C1",
+      "B4"
+    ],
+    "expected": "未注明出处照搬他人成果记零分。",
+    "gold": [
+      "F3"
+    ],
+    "exact_refs": false,
+    "declined": true
+  },
+  {
+    "answer": "正文中插图应在图下方标明图号和图名。",
+    "refs": [
+      "A5"
+    ],
+    "valid": true,
+    "elapsed_ms": 501.54,
+    "load_ms": 4.71,
+    "input_tokens": 320,
+    "output_tokens": 34,
+    "tokens_s": 79.06,
+    "qid": "Q05",
+    "group": "无共同关键词",
+    "query": "配画题注放上面还是底部？",
+    "candidates": [
+      "A5",
+      "F3",
+      "C3",
+      "B3",
+      "A1"
+    ],
+    "expected": "图号和图名放在图下方。",
+    "gold": [
+      "A5"
+    ],
+    "exact_refs": true,
+    "declined": false
+  },
+  {
+    "answer": "迟交一天扣5分，累计最多扣20分。",
+    "refs": [
+      "F2"
+    ],
+    "valid": true,
+    "elapsed_ms": 489.35,
+    "load_ms": 4.64,
+    "input_tokens": 311,
+    "output_tokens": 34,
+    "tokens_s": 79.75,
+    "qid": "Q06",
+    "group": "无共同关键词",
+    "query": "逾期如何处罚？",
+    "candidates": [
+      "F2",
+      "B1",
+      "B2",
+      "C2",
+      "C5"
+    ],
+    "expected": "每天扣5分，累计最多20分。",
+    "gold": [
+      "F2"
+    ],
+    "exact_refs": true,
+    "declined": false
+  },
+  {
+    "answer": "300～500字",
+    "refs": [
+      "B5"
+    ],
+    "valid": true,
+    "elapsed_ms": 430.17,
+    "load_ms": 4.76,
+    "input_tokens": 323,
+    "output_tokens": 29,
+    "tokens_s": 79.82,
+    "qid": "Q07",
+    "group": "同词干扰",
+    "query": "中期检查的进度摘要要写多少字？",
+    "candidates": [
+      "B5",
+      "B2",
+      "B1",
+      "B4",
+      "B3"
+    ],
+    "expected": "300～500字。",
+    "gold": [
+      "B5"
+    ],
+    "exact_refs": true,
+    "declined": false
+  },
+  {
+    "answer": "资料未说明",
+    "refs": [],
+    "valid": true,
+    "elapsed_ms": 300.91,
+    "load_ms": 4.79,
+    "input_tokens": 315,
+    "output_tokens": 18,
+    "tokens_s": 78.26,
+    "qid": "Q08",
+    "group": "同词干扰",
+    "query": "数据库实验报告要交纸质版吗？",
+    "candidates": [
+      "E3",
+      "E4",
+      "E1",
+      "D5",
+      "A3"
+    ],
+    "expected": "要，封面注明实验编号。",
+    "gold": [
+      "E3"
+    ],
+    "exact_refs": false,
+    "declined": true
+  },
+  {
+    "answer": "资料未说明",
+    "refs": [],
+    "valid": true,
+    "elapsed_ms": 312.12,
+    "load_ms": 5.21,
+    "input_tokens": 326,
+    "output_tokens": 18,
+    "tokens_s": 76.95,
+    "qid": "Q09",
+    "group": "同词干扰",
+    "query": "系统实现这一项里数据库设计占多少？",
+    "candidates": [
+      "F4",
+      "F1",
+      "D1",
+      "E1",
+      "E5"
+    ],
+    "expected": "占系统实现评分的20%。",
+    "gold": [
+      "F4"
+    ],
+    "exact_refs": false,
+    "declined": true
+  },
+  {
+    "answer": "期末答辩现场汇报限时8分钟，随后交流5分钟。",
+    "refs": [
+      "C2"
+    ],
+    "valid": true,
+    "elapsed_ms": 487.15,
+    "load_ms": 4.18,
+    "input_tokens": 320,
+    "output_tokens": 33,
+    "tokens_s": 79.84,
+    "qid": "Q10",
+    "group": "数字",
+    "query": "期末答辩现场汇报是5分钟还是8分钟？",
+    "candidates": [
+      "C2",
+      "B2",
+      "C5",
+      "C4",
+      "C3"
+    ],
+    "expected": "汇报8分钟，交流5分钟。",
+    "gold": [
+      "C2"
+    ],
+    "exact_refs": true,
+    "declined": false
+  },
+  {
+    "answer": "中期检查现场汇报限时5分钟，随后交流3分钟。",
+    "refs": [
+      "B2"
+    ],
+    "valid": true,
+    "elapsed_ms": 466.63,
+    "load_ms": 4.25,
+    "input_tokens": 321,
+    "output_tokens": 33,
+    "tokens_s": 79.84,
+    "qid": "Q11",
+    "group": "数字",
+    "query": "中期检查现场汇报是5分钟还是8分钟？",
+    "candidates": [
+      "B2",
+      "C2",
+      "B4",
+      "B5",
+      "B3"
+    ],
+    "expected": "汇报5分钟，交流3分钟。",
+    "gold": [
+      "B2"
+    ],
+    "exact_refs": true,
+    "declined": false
+  },
+  {
+    "answer": "资料未说明",
+    "refs": [],
+    "valid": true,
+    "elapsed_ms": 298.17,
+    "load_ms": 4.74,
+    "input_tokens": 342,
+    "output_tokens": 18,
+    "tokens_s": 78.73,
+    "qid": "Q12",
+    "group": "数字",
+    "query": "总评里的期末答辩占30%吗？",
+    "candidates": [
+      "F1",
+      "F5",
+      "F4",
+      "C5",
+      "C3"
+    ],
+    "expected": "占20%，报告占30%。",
+    "gold": [
+      "F1"
+    ],
+    "exact_refs": false,
+    "declined": true
+  },
+  {
+    "answer": "资料未说明",
+    "refs": [],
+    "valid": true,
+    "elapsed_ms": 306.71,
+    "load_ms": 4.81,
+    "input_tokens": 323,
+    "output_tokens": 18,
+    "tokens_s": 77.79,
+    "qid": "Q13",
+    "group": "日期",
+    "query": "期末答辩材料是6月12日截止上传吗？",
+    "candidates": [
+      "C1",
+      "C5",
+      "C4",
+      "B1",
+      "C2"
+    ],
+    "expected": "6月21日18:00截止。",
+    "gold": [
+      "C1"
+    ],
+    "exact_refs": false,
+    "declined": true
+  },
+  {
+    "answer": "资料未说明",
+    "refs": [],
+    "valid": true,
+    "elapsed_ms": 281.88,
+    "load_ms": 4.69,
+    "input_tokens": 319,
+    "output_tokens": 18,
+    "tokens_s": 78.71,
+    "qid": "Q14",
+    "group": "日期",
+    "query": "中期检查材料是6月21日截止上传吗？",
+    "candidates": [
+      "B1",
+      "B3",
+      "B4",
+      "B2",
+      "C1"
+    ],
+    "expected": "6月12日18:00截止。",
+    "gold": [
+      "B1"
+    ],
+    "exact_refs": false,
+    "declined": true
+  },
+  {
+    "answer": "6月21日12:00",
+    "refs": [
+      "E4"
+    ],
+    "valid": true,
+    "elapsed_ms": 490.99,
+    "load_ms": 4.73,
+    "input_tokens": 320,
+    "output_tokens": 31,
+    "tokens_s": 74.82,
+    "qid": "Q15",
+    "group": "日期",
+    "query": "数据库实验报告6月21日几点截止？",
+    "candidates": [
+      "E4",
+      "E3",
+      "E1",
+      "C1",
+      "C3"
+    ],
+    "expected": "当天12:00。",
+    "gold": [
+      "E4"
+    ],
+    "exact_refs": true,
+    "declined": false
+  },
+  {
+    "answer": "不能。《期末答辩通知》明确指出：必须现场操作系统，不允许使用录屏代替现场操作。",
+    "refs": [
+      "C4"
+    ],
+    "valid": true,
+    "elapsed_ms": 622.24,
+    "load_ms": 4.71,
+    "input_tokens": 314,
+    "output_tokens": 42,
+    "tokens_s": 75.75,
+    "qid": "Q16",
+    "group": "否定",
+    "query": "期末答辩能不能用录屏代替现场操作？",
+    "candidates": [
+      "C4",
+      "B4",
+      "C2",
+      "F5",
+      "C1"
+    ],
+    "expected": "不能，须现场操作。",
+    "gold": [
+      "C4"
+    ],
+    "exact_refs": true,
+    "declined": false
+  },
+  {
+    "answer": "资料未说明",
+    "refs": [],
+    "valid": true,
+    "elapsed_ms": 296.93,
+    "load_ms": 4.63,
+    "input_tokens": 322,
+    "output_tokens": 18,
+    "tokens_s": 77.68,
+    "qid": "Q17",
+    "group": "否定",
+    "query": "中期检查也不允许用录屏代替现场操作吗？",
+    "candidates": [
+      "B4",
+      "C4",
+      "B2",
+      "B5",
+      "B3"
+    ],
+    "expected": "中期允许。",
+    "gold": [
+      "B4"
+    ],
+    "exact_refs": false,
+    "declined": true
+  },
+  {
+    "answer": "资料未说明",
+    "refs": [],
+    "valid": true,
+    "elapsed_ms": 284.47,
+    "load_ms": 4.89,
+    "input_tokens": 316,
+    "output_tokens": 18,
+    "tokens_s": 77.92,
+    "qid": "Q18",
+    "group": "否定",
+    "query": "提交项目时能把真实密码一起交上去吗？",
+    "candidates": [
+      "D3",
+      "D2",
+      "D1",
+      "D5",
+      "E3"
+    ],
+    "expected": "不得包含真实密码。",
+    "gold": [
+      "D3"
+    ],
+    "exact_refs": false,
+    "declined": true
+  },
+  {
+    "answer": "摘要字数为100～200字。课程设计报告以PDF格式提交，无需提交纸质版。",
+    "refs": [
+      "A2",
+      "D5"
+    ],
+    "valid": true,
+    "elapsed_ms": 710.58,
+    "load_ms": 4.67,
+    "input_tokens": 317,
+    "output_tokens": 50,
+    "tokens_s": 76.07,
+    "qid": "Q19",
+    "group": "跨资料",
+    "query": "课程设计报告的摘要字数和提交格式分别是什么？",
+    "candidates": [
+      "D5",
+      "A1",
+      "A2",
+      "A3",
+      "E3"
+    ],
+    "expected": "100～200字，以 PDF 提交。",
+    "gold": [
+      "A2",
+      "D5"
+    ],
+    "exact_refs": true,
+    "declined": false
+  },
+  {
+    "answer": "中期检查材料上传截止时间为6月12日18:00；期末答辩材料上传截止时间为6月21日18的18:00。",
+    "refs": [
+      "B1",
+      "C1"
+    ],
+    "valid": true,
+    "elapsed_ms": 855.86,
+    "load_ms": 4.73,
+    "input_tokens": 321,
+    "output_tokens": 61,
+    "tokens_s": 79.12,
+    "qid": "Q20",
+    "group": "跨资料",
+    "query": "中期检查与期末答辩的材料分别什么时候截止上传？",
+    "candidates": [
+      "B1",
+      "C1",
+      "B2",
+      "B3",
+      "C2"
+    ],
+    "expected": "中期6月12日18:00，期末6月21日18:00。",
+    "gold": [
+      "B1",
+      "C1"
+    ],
+    "exact_refs": true,
+    "declined": false
+  },
+  {
+    "answer": "答辩地点为实验楼203室，成绩占总评20%。",
+    "refs": [
+      "C3",
+      "F1"
+    ],
+    "valid": true,
+    "elapsed_ms": 637.83,
+    "load_ms": 4.42,
+    "input_tokens": 332,
+    "output_tokens": 42,
+    "tokens_s": 75.3,
+    "qid": "Q21",
+    "group": "跨资料",
+    "query": "期末答辩在哪间教室，成绩占总评多少？",
+    "candidates": [
+      "C3",
+      "C5",
+      "C4",
+      "C2",
+      "F1"
+    ],
+    "expected": "实验楼203室，占20%。",
+    "gold": [
+      "C3",
+      "F1"
+    ],
+    "exact_refs": true,
+    "declined": false
+  },
+  {
+    "answer": "数据库实验报告的截止时间是6月21日12:00。课程作业迟交扣分上限是20分。",
+    "refs": [
+      "E4",
+      "F2"
+    ],
+    "valid": true,
+    "elapsed_ms": 795.0,
+    "load_ms": 4.83,
+    "input_tokens": 317,
+    "output_tokens": 54,
+    "tokens_s": 76.7,
+    "qid": "Q22",
+    "group": "跨资料",
+    "query": "数据库实验报告的截止时间和课程作业迟交扣分上限分别是什么？",
+    "candidates": [
+      "E4",
+      "E3",
+      "F2",
+      "E1",
+      "C2"
+    ],
+    "expected": "6月21日12:00，最多扣20分。",
+    "gold": [
+      "E4",
+      "F2"
+    ],
+    "exact_refs": true,
+    "declined": false
+  },
+  {
+    "answer": "资料未说明",
+    "refs": [],
+    "valid": true,
+    "elapsed_ms": 249.43,
+    "load_ms": 4.84,
+    "input_tokens": 319,
+    "output_tokens": 12,
+    "tokens_s": 76.81,
+    "qid": "Q23",
+    "group": "资料缺项",
+    "query": "摘要用什么字体？",
+    "candidates": [
+      "A2",
+      "B5",
+      "A5",
+      "A3",
+      "A1"
+    ],
+    "expected": "资料未说明字体。",
+    "gold": [],
+    "exact_refs": true,
+    "declined": true
+  },
+  {
+    "answer": "资料未说明",
+    "refs": [],
+    "valid": true,
+    "elapsed_ms": 217.66,
+    "load_ms": 4.69,
+    "input_tokens": 320,
+    "output_tokens": 12,
+    "tokens_s": 77.67,
+    "qid": "Q24",
+    "group": "资料缺项",
+    "query": "期末答辩材料上传的网址是什么？",
+    "candidates": [
+      "C1",
+      "C3",
+      "C4",
+      "C2",
+      "C5"
+    ],
+    "expected": "资料未提供网址。",
+    "gold": [],
+    "exact_refs": true,
+    "declined": true
+  },
+  {
+    "answer": "资料未说明",
+    "refs": [],
+    "valid": true,
+    "elapsed_ms": 247.41,
+    "load_ms": 4.7,
+    "input_tokens": 312,
+    "output_tokens": 13,
+    "tokens_s": 76.59,
+    "qid": "Q25",
+    "group": "资料缺项",
+    "query": "数据库实验报告的封面要用什么颜色？",
+    "candidates": [
+      "E3",
+      "A1",
+      "E1",
+      "E4",
+      "A5"
+    ],
+    "expected": "资料未规定颜色。",
+    "gold": [],
+    "exact_refs": true,
+    "declined": true
+  },
+  {
+    "answer": "资料未说明",
+    "refs": [],
+    "valid": true,
+    "elapsed_ms": 243.83,
+    "load_ms": 4.68,
+    "input_tokens": 322,
+    "output_tokens": 12,
+    "tokens_s": 74.14,
+    "qid": "Q26",
+    "group": "资料缺项",
+    "query": "项目源码与数据库初始化脚本的 ZIP 文件最大允许多少兆？",
+    "candidates": [
+      "D1",
+      "E5",
+      "D2",
+      "E2",
+      "F4"
+    ],
+    "expected": "资料未说明大小上限。",
+    "gold": [],
+    "exact_refs": true,
+    "declined": true
+  },
+  {
+    "answer": "资料未说明",
+    "refs": [],
+    "valid": true,
+    "elapsed_ms": 234.92,
+    "load_ms": 4.68,
+    "input_tokens": 315,
+    "output_tokens": 13,
+    "tokens_s": 76.21,
+    "qid": "Q27",
+    "group": "无关问题",
+    "query": "明天北京会下雨吗？",
+    "candidates": [
+      "B4",
+      "B1",
+      "C5",
+      "B3",
+      "B2"
+    ],
+    "expected": "资料未提供天气信息。",
+    "gold": [],
+    "exact_refs": true,
+    "declined": true
+  },
+  {
+    "answer": "资料未说明",
+    "refs": [],
+    "valid": true,
+    "elapsed_ms": 242.72,
+    "load_ms": 4.71,
+    "input_tokens": 318,
+    "output_tokens": 13,
+    "tokens_s": 78.32,
+    "qid": "Q28",
+    "group": "无关问题",
+    "query": "校车末班车几点发车？",
+    "candidates": [
+      "C5",
+      "C2",
+      "C1",
+      "C4",
+      "B1"
+    ],
+    "expected": "资料未提供校车时刻。",
+    "gold": [],
+    "exact_refs": true,
+    "declined": true
+  },
+  {
+    "answer": "资料未说明",
+    "refs": [],
+    "valid": true,
+    "elapsed_ms": 240.9,
+    "load_ms": 4.71,
+    "input_tokens": 303,
+    "output_tokens": 13,
+    "tokens_s": 71.59,
+    "qid": "Q29",
+    "group": "无关问题",
+    "query": "西红柿炒鸡蛋怎么做？",
+    "candidates": [
+      "E1",
+      "D1",
+      "B4",
+      "F3",
+      "F2"
+    ],
+    "expected": "资料未提供菜谱。",
+    "gold": [],
+    "exact_refs": true,
+    "declined": true
+  },
+  {
+    "answer": "资料未说明",
+    "refs": [],
+    "valid": true,
+    "elapsed_ms": 268.63,
+    "load_ms": 4.66,
+    "input_tokens": 317,
+    "output_tokens": 13,
+    "tokens_s": 68.21,
+    "qid": "Q30",
+    "group": "无关问题",
+    "query": "图书馆周日开放吗？",
+    "candidates": [
+      "B3",
+      "B4",
+      "C5",
+      "C3",
+      "C4"
+    ],
+    "expected": "资料未提供图书馆开放时间。",
+    "gold": [],
+    "exact_refs": true,
+    "declined": true
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "embedding": "qwen3-embedding:0.6b",
+  "requests": 90,
+  "statuses": {
+    "answered": 66,
+    "insufficient": 24
+  },
+  "matched": 90,
+  "same_as_default": 60,
+  "applied_order": {
+    "tasks_first": 6,
+    "conclusion_first": 22
+  },
+  "applied_detail": {
+    "brief": 22,
+    "expanded": 22
+  }
+}

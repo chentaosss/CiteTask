@@ -1,0 +1,40 @@
+{
+  "count": 16,
+  "writes": 0,
+  "results": [
+    {
+      "id": "Y3",
+      "status": "answered",
+      "refs": [
+        "A3",
+        "B3"
+      ],
+      "answer": "晚霞学费更低（520元），晨曦为680元。",
+      "suggestion": null
+    },
+    {
+      "id": "Y5",
+      "status": "answered",
+      "refs": [
+        "E1",
+        "F1"
+      ],
+      "answer": "读书会会议纪要更早结束（18:25），合唱团演出为19:40。",
+      "suggestion": null
+    },
+    {
+      "id": "Z3",
+      "status": "needs_review",
+      "refs": [],
+      "answer": null,
+      "suggestion": "我通常喜欢听一个相反的例子"
+    },
+    {
+      "id": "Z9",
+      "status": "insufficient",
+      "refs": [],
+      "answer": null,
+      "suggestion": null
+    }
+  ]
+}

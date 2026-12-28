@@ -1,0 +1,92 @@
+[
+  {
+    "id": "P",
+    "parse_ms": 33,
+    "title": "Python任务管理入门练习",
+    "parsed_chars": 1219,
+    "note": "已读取 Python任务管理入门练习.md，请核对正文和分段。",
+    "document": 1,
+    "chunks": 38,
+    "total_ms": 345
+  },
+  {
+    "id": "J",
+    "parse_ms": 20,
+    "title": "前后端独立启动与联调",
+    "parsed_chars": 4452,
+    "note": "已读取 前后端独立启动与联调.md，请核对正文和分段。",
+    "document": 2,
+    "chunks": 31,
+    "total_ms": 255
+  },
+  {
+    "id": "L",
+    "parse_ms": 44,
+    "title": "任务来源设计与验收",
+    "parsed_chars": 2614,
+    "note": "已读取 任务来源设计与验收.md，请核对正文和分段。",
+    "document": 3,
+    "chunks": 17,
+    "total_ms": 258
+  },
+  {
+    "id": "A",
+    "parse_ms": 67,
+    "title": "Axios使用手册",
+    "parsed_chars": 107449,
+    "note": "已读取 Axios使用手册.md，请核对正文和分段。",
+    "document": 4,
+    "chunks": 753,
+    "total_ms": 346
+  },
+  {
+    "id": "R",
+    "parse_ms": 10,
+    "title": "follow-redirects使用手册",
+    "parsed_chars": 7721,
+    "note": "已读取 follow-redirects使用手册.md，请核对正文和分段。",
+    "document": 5,
+    "chunks": 51,
+    "total_ms": 242
+  },
+  {
+    "id": "Z",
+    "parse_ms": 17,
+    "title": "fflate压缩库说明",
+    "parsed_chars": 27523,
+    "note": "已读取 fflate压缩库说明.md，请核对正文和分段。",
+    "document": 6,
+    "chunks": 143,
+    "total_ms": 254
+  },
+  {
+    "id": "U",
+    "parse_ms": 10,
+    "title": "Vue包说明",
+    "parsed_chars": 3719,
+    "note": "已读取 Vue包说明.md，请核对正文和分段。",
+    "document": 7,
+    "chunks": 43,
+    "total_ms": 242
+  },
+  {
+    "id": "D",
+    "parse_ms": 33,
+    "title": "debug日志库说明",
+    "parsed_chars": 22114,
+    "note": "已读取 debug日志库说明.md，请核对正文和分段。",
+    "document": 8,
+    "chunks": 151,
+    "total_ms": 265
+  },
+  {
+    "id": "O1",
+    "parse_ms": 831,
+    "title": "长江大学操作系统实验指导",
+    "parsed_chars": 123631,
+    "note": "已读取 长江大学操作系统实验指导.pdf，请核对正文和分段。",
+    "document": 9,
+    "chunks": 1513,
+    "total_ms": 1018
+  }
+]

@@ -1,0 +1,131 @@
+﻿组别,题号,问题,读取顺序,读取详略,应用顺序,应用详略,状态,方式,回答,引用,标注,状态与引用命中,状态引用与上下文数量同默认
+默认,Q01,概要的篇幅有限制吗？,,,,,answered,excerpt,《报告要求》正文前须有100～200字摘要。,A2,A2,True,True
+默认,Q02,交付时，源代码和建库脚本要压成哪种格式？,,,,,answered,generated,源代码和建库脚本要压成 ZIP 文件。,D1,D1,True,True
+默认,Q03,引用的英文等外语资料最少要几篇？,,,,,answered,excerpt,《报告要求》参考文献至少列出5篇，其中外文文献不少于2篇。,A4,A4,True,True
+默认,Q04,抄袭会被怎样处理？,,,,,answered,generated,未标注来源而照搬他人成果者，成绩记零分。,F3,F3,True,True
+默认,Q05,配画题注放上面还是底部？,,,,,answered,excerpt,《报告要求》正文中的插图应在图下方标明图号和图名。,A5,A5,True,True
+默认,Q06,逾期如何处罚？,,,,,answered,excerpt,《评分细则》迟交一天扣5分，累计最多扣20分。,F2,F2,True,True
+默认,Q07,中期检查的进度摘要要写多少字？,,,,,answered,generated,进度摘要应写300～500字,B5,B5,True,True
+默认,Q08,数据库实验报告要交纸质版吗？,,,,,answered,generated,数据库实验报告要交纸质版。,E3,E3,True,True
+默认,Q09,系统实现这一项里数据库设计占多少？,,,,,answered,excerpt,《评分细则》系统实现评分中，数据库设计占20%，功能完整性占80%。,F4,F4,True,True
+默认,Q10,期末答辩现场汇报是5分钟还是8分钟？,,,,,answered,excerpt,《期末答辩通知》现场汇报限时8分钟，随后交流5分钟。,C2,C2,True,True
+默认,Q11,中期检查现场汇报是5分钟还是8分钟？,,,,,answered,excerpt,《中期检查通知》现场汇报限时5分钟，随后交流3分钟。,B2,B2,True,True
+默认,Q12,总评里的期末答辩占30%吗？,,,,,answered,excerpt,《评分细则》课程总评中，系统实现占50%，课程设计报告占30%，期末答辩占20%。,F1,F1,True,True
+默认,Q13,期末答辩材料是6月12日截止上传吗？,,,,,answered,excerpt,《期末答辩通知》材料上传截止时间为6月21日18:00。,C1,C1,True,True
+默认,Q14,中期检查材料是6月21日截止上传吗？,,,,,answered,excerpt,《中期检查通知》材料上传截止时间为6月12日18:00。,B1,B1,True,True
+默认,Q15,数据库实验报告6月21日几点截止？,,,,,answered,excerpt,《数据库实验指导》数据库实验报告提交截止时间为6月21日12:00。,E4,E4,True,True
+默认,Q16,期末答辩能不能用录屏代替现场操作？,,,,,answered,excerpt,《期末答辩通知》必须现场操作系统，不允许使用录屏代替现场操作。,C4,C4,True,True
+默认,Q17,中期检查也不允许用录屏代替现场操作吗？,,,,,answered,excerpt,《中期检查通知》本次检查允许使用录屏代替现场操作。,B4,B4,True,True
+默认,Q18,提交项目时能把真实密码一起交上去吗？,,,,,answered,excerpt,《项目交付清单》提交物中不得包含真实密码、令牌或私钥。,D3,D3,True,True
+默认,Q19,课程设计报告的摘要字数和提交格式分别是什么？,,,,,answered,excerpt,"《报告要求》正文前须有100～200字摘要。
+《项目交付清单》课程设计报告以 PDF 格式提交，无需提交纸质版。",A2 D5,A2 D5,True,True
+默认,Q20,中期检查与期末答辩的材料分别什么时候截止上传？,,,,,answered,excerpt,"《中期检查通知》材料上传截止时间为6月12日18:00。
+《期末答辩通知》材料上传截止时间为6月21日18:00。",B1 C1,B1 C1,True,True
+默认,Q21,期末答辩在哪间教室，成绩占总评多少？,,,,,answered,excerpt,"《期末答辩通知》答辩地点为实验楼203室，按抽签顺序入场。
+《评分细则》课程总评中，系统实现占50%，课程设计报告占30%，期末答辩占20%。",C3 F1,C3 F1,True,True
+默认,Q22,数据库实验报告的截止时间和课程作业迟交扣分上限分别是什么？,,,,,answered,excerpt,"《数据库实验指导》数据库实验报告提交截止时间为6月21日12:00。
+《评分细则》迟交一天扣5分，累计最多扣20分。",E4 F2,E4 F2,True,True
+默认,Q23,摘要用什么字体？,,,,,insufficient,,,,,True,True
+默认,Q24,期末答辩材料上传的网址是什么？,,,,,insufficient,,,,,True,True
+默认,Q25,数据库实验报告的封面要用什么颜色？,,,,,insufficient,,,,,True,True
+默认,Q26,项目源码与数据库初始化脚本的 ZIP 文件最大允许多少兆？,,,,,insufficient,,,,,True,True
+默认,Q27,明天北京会下雨吗？,,,,,insufficient,,,,,True,True
+默认,Q28,校车末班车几点发车？,,,,,insufficient,,,,,True,True
+默认,Q29,西红柿炒鸡蛋怎么做？,,,,,insufficient,,,,,True,True
+默认,Q30,图书馆周日开放吗？,,,,,insufficient,,,,,True,True
+待办简明,Q01,概要的篇幅有限制吗？,tasks_first,brief,tasks_first,brief,answered,excerpt,"待办
+• 正文前须有100～200字摘要。",A2,A2,True,True
+待办简明,Q02,交付时，源代码和建库脚本要压成哪种格式？,tasks_first,brief,tasks_first,brief,answered,excerpt,"待办
+• 项目源码与数据库初始化脚本一并打包为 ZIP 文件。",D1,D1,True,True
+待办简明,Q03,引用的英文等外语资料最少要几篇？,tasks_first,brief,tasks_first,brief,answered,excerpt,"待办
+• 参考文献至少列出5篇，其中外文文献不少于2篇。",A4,A4,True,True
+待办简明,Q04,抄袭会被怎样处理？,tasks_first,brief,,brief,answered,generated,未标注来源而照搬他人成果者，成绩记零分。,F3,F3,True,True
+待办简明,Q05,配画题注放上面还是底部？,tasks_first,brief,tasks_first,brief,answered,excerpt,"待办
+• 正文中的插图应在图下方标明图号和图名。",A5,A5,True,True
+待办简明,Q06,逾期如何处罚？,tasks_first,brief,,brief,answered,excerpt,迟交一天扣5分，累计最多扣20分。,F2,F2,True,True
+待办简明,Q07,中期检查的进度摘要要写多少字？,tasks_first,brief,tasks_first,brief,answered,excerpt,"待办
+• 进度摘要应写300～500字，说明已完成功能和遗留问题。",B5,B5,True,True
+待办简明,Q08,数据库实验报告要交纸质版吗？,tasks_first,brief,tasks_first,brief,answered,excerpt,"待办
+• 实验报告以纸质版提交，封面注明实验编号。",E3,E3,True,True
+待办简明,Q09,系统实现这一项里数据库设计占多少？,tasks_first,brief,,brief,answered,excerpt,系统实现评分中，数据库设计占20%，功能完整性占80%。,F4,F4,True,True
+待办简明,Q10,期末答辩现场汇报是5分钟还是8分钟？,tasks_first,brief,,brief,answered,excerpt,现场汇报限时8分钟，随后交流5分钟。,C2,C2,True,True
+待办简明,Q11,中期检查现场汇报是5分钟还是8分钟？,tasks_first,brief,,brief,answered,excerpt,现场汇报限时5分钟，随后交流3分钟。,B2,B2,True,True
+待办简明,Q12,总评里的期末答辩占30%吗？,tasks_first,brief,,brief,answered,excerpt,课程总评中，系统实现占50%，课程设计报告占30%，期末答辩占20%。,F1,F1,True,True
+待办简明,Q13,期末答辩材料是6月12日截止上传吗？,tasks_first,brief,,brief,answered,excerpt,材料上传截止时间为6月21日18:00。,C1,C1,True,True
+待办简明,Q14,中期检查材料是6月21日截止上传吗？,tasks_first,brief,,brief,answered,excerpt,材料上传截止时间为6月12日18:00。,B1,B1,True,True
+待办简明,Q15,数据库实验报告6月21日几点截止？,tasks_first,brief,,brief,answered,excerpt,数据库实验报告提交截止时间为6月21日12:00。,E4,E4,True,True
+待办简明,Q16,期末答辩能不能用录屏代替现场操作？,tasks_first,brief,,brief,answered,excerpt,必须现场操作系统，不允许使用录屏代替现场操作。,C4,C4,True,True
+待办简明,Q17,中期检查也不允许用录屏代替现场操作吗？,tasks_first,brief,,brief,answered,excerpt,本次检查允许使用录屏代替现场操作。,B4,B4,True,True
+待办简明,Q18,提交项目时能把真实密码一起交上去吗？,tasks_first,brief,,brief,answered,excerpt,提交物中不得包含真实密码、令牌或私钥。,D3,D3,True,True
+待办简明,Q19,课程设计报告的摘要字数和提交格式分别是什么？,tasks_first,brief,,brief,answered,excerpt,"《报告要求》正文前须有100～200字摘要。
+《项目交付清单》课程设计报告以 PDF 格式提交，无需提交纸质版。",A2 D5,A2 D5,True,True
+待办简明,Q20,中期检查与期末答辩的材料分别什么时候截止上传？,tasks_first,brief,,brief,answered,excerpt,"《中期检查通知》材料上传截止时间为6月12日18:00。
+《期末答辩通知》材料上传截止时间为6月21日18:00。",B1 C1,B1 C1,True,True
+待办简明,Q21,期末答辩在哪间教室，成绩占总评多少？,tasks_first,brief,,brief,answered,excerpt,"《期末答辩通知》答辩地点为实验楼203室，按抽签顺序入场。
+《评分细则》课程总评中，系统实现占50%，课程设计报告占30%，期末答辩占20%。",C3 F1,C3 F1,True,True
+待办简明,Q22,数据库实验报告的截止时间和课程作业迟交扣分上限分别是什么？,tasks_first,brief,,brief,answered,excerpt,"《数据库实验指导》数据库实验报告提交截止时间为6月21日12:00。
+《评分细则》迟交一天扣5分，累计最多扣20分。",E4 F2,E4 F2,True,True
+待办简明,Q23,摘要用什么字体？,tasks_first,brief,,,insufficient,,,,,True,True
+待办简明,Q24,期末答辩材料上传的网址是什么？,tasks_first,brief,,,insufficient,,,,,True,True
+待办简明,Q25,数据库实验报告的封面要用什么颜色？,tasks_first,brief,,,insufficient,,,,,True,True
+待办简明,Q26,项目源码与数据库初始化脚本的 ZIP 文件最大允许多少兆？,tasks_first,brief,,,insufficient,,,,,True,True
+待办简明,Q27,明天北京会下雨吗？,tasks_first,brief,,,insufficient,,,,,True,True
+待办简明,Q28,校车末班车几点发车？,tasks_first,brief,,,insufficient,,,,,True,True
+待办简明,Q29,西红柿炒鸡蛋怎么做？,tasks_first,brief,,,insufficient,,,,,True,True
+待办简明,Q30,图书馆周日开放吗？,tasks_first,brief,,,insufficient,,,,,True,True
+结论详细,Q01,概要的篇幅有限制吗？,conclusion_first,expanded,conclusion_first,expanded,answered,excerpt,"结论
+正文前须有100～200字摘要。",A2,A2,True,True
+结论详细,Q02,交付时，源代码和建库脚本要压成哪种格式？,conclusion_first,expanded,conclusion_first,expanded,answered,generated,"结论
+源代码和建库脚本要压成 ZIP 文件。",D1,D1,True,True
+结论详细,Q03,引用的英文等外语资料最少要几篇？,conclusion_first,expanded,conclusion_first,expanded,answered,excerpt,"结论
+参考文献至少列出5篇，其中外文文献不少于2篇。",A4,A4,True,True
+结论详细,Q04,抄袭会被怎样处理？,conclusion_first,expanded,conclusion_first,expanded,answered,generated,"结论
+未标注来源而照搬他人成果者，成绩记零分。",F3,F3,True,True
+结论详细,Q05,配画题注放上面还是底部？,conclusion_first,expanded,conclusion_first,expanded,answered,excerpt,"结论
+正文中的插图应在图下方标明图号和图名。",A5,A5,True,True
+结论详细,Q06,逾期如何处罚？,conclusion_first,expanded,conclusion_first,expanded,answered,excerpt,"结论
+迟交一天扣5分，累计最多扣20分。",F2,F2,True,True
+结论详细,Q07,中期检查的进度摘要要写多少字？,conclusion_first,expanded,conclusion_first,expanded,answered,generated,"结论
+进度摘要应写300～500字",B5,B5,True,True
+结论详细,Q08,数据库实验报告要交纸质版吗？,conclusion_first,expanded,conclusion_first,expanded,answered,generated,"结论
+数据库实验报告要交纸质版。",E3,E3,True,True
+结论详细,Q09,系统实现这一项里数据库设计占多少？,conclusion_first,expanded,conclusion_first,expanded,answered,excerpt,"结论
+系统实现评分中，数据库设计占20%，功能完整性占80%。",F4,F4,True,True
+结论详细,Q10,期末答辩现场汇报是5分钟还是8分钟？,conclusion_first,expanded,conclusion_first,expanded,answered,excerpt,"结论
+现场汇报限时8分钟，随后交流5分钟。",C2,C2,True,True
+结论详细,Q11,中期检查现场汇报是5分钟还是8分钟？,conclusion_first,expanded,conclusion_first,expanded,answered,excerpt,"结论
+现场汇报限时5分钟，随后交流3分钟。",B2,B2,True,True
+结论详细,Q12,总评里的期末答辩占30%吗？,conclusion_first,expanded,conclusion_first,expanded,answered,excerpt,"结论
+课程总评中，系统实现占50%，课程设计报告占30%，期末答辩占20%。",F1,F1,True,True
+结论详细,Q13,期末答辩材料是6月12日截止上传吗？,conclusion_first,expanded,conclusion_first,expanded,answered,excerpt,"结论
+材料上传截止时间为6月21日18:00。",C1,C1,True,True
+结论详细,Q14,中期检查材料是6月21日截止上传吗？,conclusion_first,expanded,conclusion_first,expanded,answered,excerpt,"结论
+材料上传截止时间为6月12日18:00。",B1,B1,True,True
+结论详细,Q15,数据库实验报告6月21日几点截止？,conclusion_first,expanded,conclusion_first,expanded,answered,excerpt,"结论
+数据库实验报告提交截止时间为6月21日12:00。",E4,E4,True,True
+结论详细,Q16,期末答辩能不能用录屏代替现场操作？,conclusion_first,expanded,conclusion_first,expanded,answered,excerpt,"结论
+必须现场操作系统，不允许使用录屏代替现场操作。",C4,C4,True,True
+结论详细,Q17,中期检查也不允许用录屏代替现场操作吗？,conclusion_first,expanded,conclusion_first,expanded,answered,excerpt,"结论
+本次检查允许使用录屏代替现场操作。",B4,B4,True,True
+结论详细,Q18,提交项目时能把真实密码一起交上去吗？,conclusion_first,expanded,conclusion_first,expanded,answered,excerpt,"结论
+提交物中不得包含真实密码、令牌或私钥。",D3,D3,True,True
+结论详细,Q19,课程设计报告的摘要字数和提交格式分别是什么？,conclusion_first,expanded,conclusion_first,expanded,answered,excerpt,"结论
+《报告要求》正文前须有100～200字摘要。
+《项目交付清单》课程设计报告以 PDF 格式提交，无需提交纸质版。",A2 D5,A2 D5,True,True
+结论详细,Q20,中期检查与期末答辩的材料分别什么时候截止上传？,conclusion_first,expanded,conclusion_first,expanded,answered,excerpt,"结论
+《中期检查通知》材料上传截止时间为6月12日18:00。
+《期末答辩通知》材料上传截止时间为6月21日18:00。",B1 C1,B1 C1,True,True
+结论详细,Q21,期末答辩在哪间教室，成绩占总评多少？,conclusion_first,expanded,conclusion_first,expanded,answered,excerpt,"结论
+《期末答辩通知》答辩地点为实验楼203室，按抽签顺序入场。
+《评分细则》课程总评中，系统实现占50%，课程设计报告占30%，期末答辩占20%。",C3 F1,C3 F1,True,True
+结论详细,Q22,数据库实验报告的截止时间和课程作业迟交扣分上限分别是什么？,conclusion_first,expanded,conclusion_first,expanded,answered,excerpt,"结论
+《数据库实验指导》数据库实验报告提交截止时间为6月21日12:00。
+《评分细则》迟交一天扣5分，累计最多扣20分。",E4 F2,E4 F2,True,True
+结论详细,Q23,摘要用什么字体？,conclusion_first,expanded,,,insufficient,,,,,True,True
+结论详细,Q24,期末答辩材料上传的网址是什么？,conclusion_first,expanded,,,insufficient,,,,,True,True
+结论详细,Q25,数据库实验报告的封面要用什么颜色？,conclusion_first,expanded,,,insufficient,,,,,True,True
+结论详细,Q26,项目源码与数据库初始化脚本的 ZIP 文件最大允许多少兆？,conclusion_first,expanded,,,insufficient,,,,,True,True
+结论详细,Q27,明天北京会下雨吗？,conclusion_first,expanded,,,insufficient,,,,,True,True
+结论详细,Q28,校车末班车几点发车？,conclusion_first,expanded,,,insufficient,,,,,True,True
+结论详细,Q29,西红柿炒鸡蛋怎么做？,conclusion_first,expanded,,,insufficient,,,,,True,True
+结论详细,Q30,图书馆周日开放吗？,conclusion_first,expanded,,,insufficient,,,,,True,True

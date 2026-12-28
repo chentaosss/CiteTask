@@ -1,0 +1,87 @@
+{
+  "Execution Time": 0.318,
+  "Plan": {
+    "Node Type": "Limit",
+    "Actual Rows": 5.0,
+    "Actual Loops": 1,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Actual Rows": 5.0,
+        "Actual Loops": 1,
+        "Plans": [
+          {
+            "Node Type": "Subquery Scan",
+            "Actual Rows": 5.0,
+            "Actual Loops": 1,
+            "Plans": [
+              {
+                "Node Type": "Limit",
+                "Actual Rows": 5.0,
+                "Actual Loops": 1,
+                "Plans": [
+                  {
+                    "Node Type": "Sort",
+                    "Actual Rows": 6.0,
+                    "Actual Loops": 1,
+                    "Plans": [
+                      {
+                        "Node Type": "Hash Join",
+                        "Actual Rows": 30.0,
+                        "Actual Loops": 1,
+                        "Plans": [
+                          {
+                            "Node Type": "Hash Join",
+                            "Actual Rows": 30.0,
+                            "Actual Loops": 1,
+                            "Plans": [
+                              {
+                                "Node Type": "Seq Scan",
+                                "Relation Name": "chunk_embeddings",
+                                "Actual Rows": 30.0,
+                                "Actual Loops": 1,
+                                "Plans": []
+                              },
+                              {
+                                "Node Type": "Hash",
+                                "Actual Rows": 30.0,
+                                "Actual Loops": 1,
+                                "Plans": [
+                                  {
+                                    "Node Type": "Seq Scan",
+                                    "Relation Name": "chunks",
+                                    "Actual Rows": 30.0,
+                                    "Actual Loops": 1,
+                                    "Plans": []
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "Node Type": "Hash",
+                            "Actual Rows": 6.0,
+                            "Actual Loops": 1,
+                            "Plans": [
+                              {
+                                "Node Type": "Seq Scan",
+                                "Relation Name": "documents",
+                                "Actual Rows": 6.0,
+                                "Actual Loops": 1,
+                                "Plans": []
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

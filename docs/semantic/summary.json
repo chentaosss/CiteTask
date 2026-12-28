@@ -1,0 +1,68 @@
+{
+  "model": "qwen3-embedding:0.6b",
+  "digest": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+  "small": {
+    "owner_chunks": 30,
+    "questions": 30,
+    "identical_top5": 30,
+    "overlap": 150,
+    "positions": 150,
+    "median_prepare_ms": 74.395,
+    "median_retrieve_ms": 2.465,
+    "q01_hnsw": false,
+    "hit_complete_total": {
+      "1": [
+        21,
+        17,
+        22
+      ],
+      "3": [
+        22,
+        21,
+        22
+      ],
+      "5": [
+        22,
+        22,
+        22
+      ]
+    }
+  },
+  "mixed": {
+    "owner_chunks": 30,
+    "questions": 30,
+    "identical_top5": 30,
+    "overlap": 150,
+    "positions": 150,
+    "median_prepare_ms": 75.075,
+    "median_retrieve_ms": 2.705,
+    "q01_hnsw": false,
+    "hit_complete_total": {
+      "1": [
+        21,
+        17,
+        22
+      ],
+      "3": [
+        22,
+        21,
+        22
+      ],
+      "5": [
+        22,
+        22,
+        22
+      ]
+    }
+  },
+  "large": {
+    "owner_chunks": 1000,
+    "questions": 30,
+    "identical_top5": 30,
+    "overlap": 150,
+    "positions": 150,
+    "median_prepare_ms": 99.595,
+    "median_retrieve_ms": 2.79,
+    "q01_hnsw": true
+  }
+}

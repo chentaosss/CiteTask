@@ -1,0 +1,48 @@
+{
+  "count": 6,
+  "writes": 0,
+  "results": [
+    {
+      "id": "cost",
+      "status": "answered",
+      "refs": [
+        "A3",
+        "B3"
+      ],
+      "answer": "枫叶号票价更低（28.6元），紫荆号为39.5元。",
+      "suggestion": null
+    },
+    {
+      "id": "time",
+      "status": "answered",
+      "refs": [
+        "A1",
+        "B1"
+      ],
+      "answer": "枫叶号发车时间比紫荆号早1460分钟。枫叶号为2032年2月28日23:52，紫荆号为2032年3月1日00:12。",
+      "suggestion": null
+    },
+    {
+      "id": "sum",
+      "status": "answered",
+      "refs": [
+        "A3",
+        "B3"
+      ],
+      "answer": "合计68.1元。紫荆号为39.5元，枫叶号为28.6元。",
+      "suggestion": null
+    },
+    {
+      "id": "filter",
+      "status": "answered",
+      "refs": [
+        "A2",
+        "A3",
+        "B2",
+        "B3"
+      ],
+      "answer": "只有枫叶号符合条件。枫叶号为28.6元、1小时，紫荆号为39.5元（要求小于39.5元）、90分钟。",
+      "suggestion": null
+    }
+  ]
+}

@@ -1,0 +1,658 @@
+[
+  {
+    "q": "《平湖社申请流程》说申请表交到哪里？",
+    "refs": "C1",
+    "terms": "综合楼 值班室",
+    "scope": "C",
+    "reset": false,
+    "id": "T-D01-1",
+    "group": "缺少指标",
+    "status": "answered",
+    "answer": "交到综合楼值班室。",
+    "actual": [
+      "C1"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 348
+  },
+  {
+    "q": "费用是多少？",
+    "refs": "",
+    "terms": "",
+    "scope": "C",
+    "reset": false,
+    "id": "T-D01-2",
+    "group": "缺少指标",
+    "status": "insufficient",
+    "answer": "",
+    "actual": [],
+    "candidates": [
+      "C3",
+      "C1",
+      "C2"
+    ],
+    "resolved": "根据《平湖社申请流程》，费用是多少",
+    "errors": [],
+    "ms": 585
+  },
+  {
+    "q": "负责人是谁？",
+    "refs": "C2",
+    "terms": "吴老师",
+    "scope": "C",
+    "reset": false,
+    "id": "T-D01-3",
+    "group": "缺少指标",
+    "status": "answered",
+    "answer": "平湖社的负责人是吴老师。",
+    "actual": [
+      "C2"
+    ],
+    "candidates": [],
+    "resolved": "根据《平湖社申请流程》，负责人是谁",
+    "errors": [],
+    "ms": 455
+  },
+  {
+    "q": "《松涛营报名通知》中报名费是多少？",
+    "refs": "A1",
+    "terms": "40元",
+    "scope": "A",
+    "reset": false,
+    "id": "T-D02-1",
+    "group": "资料限制",
+    "status": "answered",
+    "answer": "报名费是40元。",
+    "actual": [
+      "A1"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 415
+  },
+  {
+    "q": "上面那份文件有提到山茶营的负责人吗？",
+    "refs": "",
+    "terms": "",
+    "scope": "A",
+    "reset": false,
+    "id": "T-D02-2",
+    "group": "资料限制",
+    "status": "needs_review",
+    "answer": "",
+    "actual": [],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 45
+  },
+  {
+    "q": "那松涛营的负责人呢？",
+    "refs": "A2",
+    "terms": "沈老师",
+    "scope": "A",
+    "reset": false,
+    "id": "T-D02-3",
+    "group": "资料限制",
+    "status": "answered",
+    "answer": "松涛营的负责人是沈老师。",
+    "actual": [
+      "A2"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 430
+  },
+  {
+    "q": "《山茶营报名通知》集合地点是哪儿？",
+    "refs": "B3",
+    "terms": "实验楼",
+    "scope": "B",
+    "reset": false,
+    "id": "T-D03-1",
+    "group": "省略对象",
+    "status": "answered",
+    "answer": "实验楼门口",
+    "actual": [
+      "B3"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 311
+  },
+  {
+    "q": "报名费呢？",
+    "refs": "B1",
+    "terms": "70元",
+    "scope": "B",
+    "reset": false,
+    "id": "T-D03-2",
+    "group": "省略对象",
+    "status": "answered",
+    "answer": "山茶营报名费为70元。",
+    "actual": [
+      "B1"
+    ],
+    "candidates": [],
+    "resolved": "根据《山茶营报名通知》，报名费呢",
+    "errors": [],
+    "ms": 411
+  },
+  {
+    "q": "几点出发？",
+    "refs": "B4",
+    "terms": "09:15",
+    "scope": "B",
+    "reset": false,
+    "id": "T-D03-3",
+    "group": "省略对象",
+    "status": "answered",
+    "answer": "山茶营的出发时间为09:15。",
+    "actual": [
+      "B4"
+    ],
+    "candidates": [],
+    "resolved": "根据《山茶营报名通知》，出发时间是什么时候？",
+    "errors": [],
+    "ms": 411
+  },
+  {
+    "q": "山茶营与松涛营的出发时间哪个更晚？",
+    "refs": "B4 A4",
+    "terms": "山茶 晚",
+    "scope": "",
+    "reset": false,
+    "id": "T-D04-1",
+    "group": "后续指代",
+    "status": "answered",
+    "answer": "山茶营更晚出发（09:15），松涛营为08:30。",
+    "actual": [
+      "B4",
+      "A4"
+    ],
+    "candidates": [],
+    "resolved": "《山茶营报名通知》和《松涛营报名通知》，山茶营与松涛营的出发时间哪个更晚？",
+    "errors": [],
+    "ms": 520
+  },
+  {
+    "q": "更早的那个在哪里集合？",
+    "refs": "A3",
+    "terms": "体育馆",
+    "scope": "A",
+    "reset": false,
+    "id": "T-D04-2",
+    "group": "后续指代",
+    "status": "answered",
+    "answer": "在体育馆正门集合",
+    "actual": [
+      "A3"
+    ],
+    "candidates": [],
+    "resolved": "根据《松涛营报名通知》，在哪里集合",
+    "errors": [],
+    "ms": 385
+  },
+  {
+    "q": "它的负责人是谁？",
+    "refs": "A2",
+    "terms": "沈老师",
+    "scope": "A",
+    "reset": false,
+    "id": "T-D04-3",
+    "group": "后续指代",
+    "status": "answered",
+    "answer": "松涛营的负责人是沈老师。",
+    "actual": [
+      "A2"
+    ],
+    "candidates": [],
+    "resolved": "根据《松涛营报名通知》，负责人是谁",
+    "errors": [],
+    "ms": 450
+  },
+  {
+    "q": "春风号的票价多少？",
+    "refs": "E1",
+    "terms": "36元",
+    "scope": "",
+    "reset": false,
+    "id": "T-D05-1",
+    "group": "同属性换对象",
+    "status": "answered",
+    "answer": "春风号票价为36元。",
+    "actual": [
+      "E1"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 392
+  },
+  {
+    "q": "那星雨号呢？",
+    "refs": "F1",
+    "terms": "52元",
+    "scope": "F",
+    "reset": false,
+    "id": "T-D05-2",
+    "group": "同属性换对象",
+    "status": "answered",
+    "answer": "星雨号票价为52元。",
+    "actual": [
+      "F1"
+    ],
+    "candidates": [],
+    "resolved": "根据《星雨号游船简章》，票价",
+    "errors": [],
+    "ms": 436
+  },
+  {
+    "q": "两者的票价相差几元？",
+    "refs": "E1 F1",
+    "terms": "16元",
+    "scope": "EF",
+    "reset": false,
+    "id": "T-D05-3",
+    "group": "同属性换对象",
+    "status": "answered",
+    "answer": "春风号的费用比星雨号低16元。春风号为36元，星雨号为52元。",
+    "actual": [
+      "E1",
+      "F1"
+    ],
+    "candidates": [],
+    "resolved": "根据《春风号游船简章》和《星雨号游船简章》，票价相差几元",
+    "errors": [],
+    "ms": 95
+  },
+  {
+    "q": "松涛营和山茶营分别几点出发？",
+    "refs": "A4 B4",
+    "terms": "08:30 09:15",
+    "scope": "",
+    "reset": false,
+    "id": "T-D06-1",
+    "group": "时间差",
+    "status": "answered",
+    "answer": "《松涛营报名通知》松涛营的出发时间为08:30。\n《山茶营报名通知》山茶营的出发时间为09:15。",
+    "actual": [
+      "A4",
+      "B4"
+    ],
+    "candidates": [],
+    "resolved": "《松涛营报名通知》和《山茶营报名通知》，松涛营和山茶营分别几点出发？",
+    "errors": [],
+    "ms": 783
+  },
+  {
+    "q": "两者的出发时间相差多少分钟？",
+    "refs": "A4 B4",
+    "terms": "45分钟",
+    "scope": "AB",
+    "reset": false,
+    "id": "T-D06-2",
+    "group": "时间差",
+    "status": "answered",
+    "answer": "松涛营出发时间比山茶营早45分钟。松涛营为08:30，山茶营为09:15。",
+    "actual": [
+      "A4",
+      "B4"
+    ],
+    "candidates": [],
+    "resolved": "根据《松涛营报名通知》和《山茶营报名通知》，出发时间相差多少分钟",
+    "errors": [],
+    "ms": 84
+  },
+  {
+    "q": "后者的报名费呢？",
+    "refs": "B1",
+    "terms": "70元",
+    "scope": "B",
+    "reset": false,
+    "id": "T-D06-3",
+    "group": "时间差",
+    "status": "answered",
+    "answer": "山茶营报名费为70元。",
+    "actual": [
+      "B1"
+    ],
+    "candidates": [],
+    "resolved": "根据《山茶营报名通知》，报名费呢",
+    "errors": [],
+    "ms": 468
+  },
+  {
+    "q": "《秋叶社申请流程》里申请表交给谁？",
+    "refs": "D1",
+    "terms": "陈老师",
+    "scope": "D",
+    "reset": false,
+    "id": "T-D07-1",
+    "group": "同源与切换",
+    "status": "answered",
+    "answer": "《秋叶社申请流程》里申请表交给陈老师。",
+    "actual": [
+      "D1"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 447
+  },
+  {
+    "q": "那里面的申请截止时间呢？",
+    "refs": "D3",
+    "terms": "4月25日 16:00",
+    "scope": "D",
+    "reset": false,
+    "id": "T-D07-2",
+    "group": "同源与切换",
+    "status": "answered",
+    "answer": "秋叶社的申请截止时间为2034年4月25日16:00。",
+    "actual": [
+      "D3"
+    ],
+    "candidates": [],
+    "resolved": "根据《秋叶社申请流程》，里面的申请截止时间呢",
+    "errors": [],
+    "ms": 621
+  },
+  {
+    "q": "换个话题，春风号在哪里登船？",
+    "refs": "E3",
+    "terms": "滨江码头",
+    "scope": "",
+    "reset": false,
+    "id": "T-D07-3",
+    "group": "同源与切换",
+    "status": "answered",
+    "answer": "春风号在滨江码头登船。",
+    "actual": [
+      "E3"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 438
+  },
+  {
+    "q": "春风号和星雨号哪艘票价更低？",
+    "refs": "E1 F1",
+    "terms": "春风 低",
+    "scope": "",
+    "reset": false,
+    "id": "T-D08-1",
+    "group": "混合条件",
+    "status": "answered",
+    "answer": "春风号票价更低（36元），星雨号为52元。",
+    "actual": [
+      "E1",
+      "F1"
+    ],
+    "candidates": [],
+    "resolved": "《春风号游船简章》和《星雨号游船简章》，春风号和星雨号哪艘票价更低？",
+    "errors": [],
+    "ms": 491
+  },
+  {
+    "q": "这两艘船中，票价不超过50元且时长至少75分钟的有哪些？",
+    "refs": "E1 E2 F1 F2",
+    "terms": "春风 符合",
+    "scope": "EF",
+    "reset": false,
+    "id": "T-D08-2",
+    "group": "混合条件",
+    "status": "answered",
+    "answer": "只有春风号符合条件。春风号为36元、80分钟，星雨号为52元（要求不超过50元）、1.5小时。",
+    "actual": [
+      "E1",
+      "E2",
+      "F1",
+      "F2"
+    ],
+    "candidates": [],
+    "resolved": "根据《春风号游船简章》和《星雨号游船简章》，这两艘船中,票价不超过50元且时长至少75分钟的有哪些",
+    "errors": [],
+    "ms": 92
+  },
+  {
+    "q": "两者的时长相差多少分钟？",
+    "refs": "E2 F2",
+    "terms": "10分钟",
+    "scope": "EF",
+    "reset": false,
+    "id": "T-D08-3",
+    "group": "混合条件",
+    "status": "answered",
+    "answer": "春风号比星雨号短10分钟。春风号为80分钟，星雨号为1.5小时。",
+    "actual": [
+      "E2",
+      "F2"
+    ],
+    "candidates": [],
+    "resolved": "根据《春风号游船简章》和《星雨号游船简章》，时长相差多少分钟",
+    "errors": [],
+    "ms": 89
+  },
+  {
+    "q": "春风号和星雨号分别在哪登船？",
+    "refs": "E3 F3",
+    "terms": "滨江码头 新城码头",
+    "scope": "",
+    "reset": false,
+    "id": "T-D09-1",
+    "group": "指代歧义",
+    "status": "answered",
+    "answer": "春风号在滨江码头登船，星雨号在新城码头登船。",
+    "actual": [
+      "E3",
+      "F3"
+    ],
+    "candidates": [],
+    "resolved": "《春风号游船简章》和《星雨号游船简章》，春风号和星雨号分别在哪登船？",
+    "errors": [],
+    "ms": 756
+  },
+  {
+    "q": "它的票价是多少？",
+    "refs": "",
+    "terms": "",
+    "scope": "EF",
+    "reset": false,
+    "id": "T-D09-2",
+    "group": "指代歧义",
+    "status": "needs_review",
+    "answer": "",
+    "actual": [],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 40
+  },
+  {
+    "q": "我说的是星雨号的票价。",
+    "refs": "F1",
+    "terms": "52元",
+    "scope": "F",
+    "reset": false,
+    "id": "T-D09-3",
+    "group": "指代歧义",
+    "status": "answered",
+    "answer": "星雨号票价为52元。",
+    "actual": [
+      "F1"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 428
+  },
+  {
+    "q": "山茶营和松涛营的报名费哪个更高？",
+    "refs": "B1 A1",
+    "terms": "山茶 高",
+    "scope": "",
+    "reset": false,
+    "id": "T-D10-1",
+    "group": "多对象查找",
+    "status": "answered",
+    "answer": "山茶营报名费更高（70元），松涛营为40元。",
+    "actual": [
+      "B1",
+      "A1"
+    ],
+    "candidates": [],
+    "resolved": "《山茶营报名通知》和《松涛营报名通知》，山茶营和松涛营的报名费哪个更高？",
+    "errors": [],
+    "ms": 502
+  },
+  {
+    "q": "它们的负责人分别是谁？",
+    "refs": "A2 B2",
+    "terms": "沈老师 郑老师",
+    "scope": "AB",
+    "reset": false,
+    "id": "T-D10-2",
+    "group": "多对象查找",
+    "status": "answered",
+    "answer": "山茶营的负责人是郑老师，松涛营的负责人是沈老师。",
+    "actual": [
+      "B2",
+      "A2"
+    ],
+    "candidates": [],
+    "resolved": "根据《山茶营报名通知》和《松涛营报名通知》，负责人分别是谁",
+    "errors": [],
+    "ms": 615
+  },
+  {
+    "q": "前者的集合地点呢？",
+    "refs": "B3",
+    "terms": "实验楼",
+    "scope": "B",
+    "reset": false,
+    "id": "T-D10-3",
+    "group": "多对象查找",
+    "status": "answered",
+    "answer": "山茶营集合地点在实验楼门口。",
+    "actual": [
+      "B3"
+    ],
+    "candidates": [],
+    "resolved": "根据《山茶营报名通知》，集合地点呢",
+    "errors": [],
+    "ms": 420
+  },
+  {
+    "q": "《平湖社申请流程》有没有提到能不能线上申请？",
+    "refs": "C3",
+    "terms": "线上",
+    "scope": "C",
+    "reset": false,
+    "id": "T-D11-1",
+    "group": "规则切换",
+    "status": "answered",
+    "answer": "平湖社允许线上申请。",
+    "actual": [
+      "C3"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 432
+  },
+  {
+    "q": "《秋叶社申请流程》呢？",
+    "refs": "D2",
+    "terms": "现场",
+    "scope": "D",
+    "reset": false,
+    "id": "T-D11-2",
+    "group": "规则切换",
+    "status": "answered",
+    "answer": "秋叶社只接受现场申请。",
+    "actual": [
+      "D2"
+    ],
+    "candidates": [],
+    "resolved": "根据《秋叶社申请流程》，有没有提到能不能线上申请？",
+    "errors": [],
+    "ms": 513
+  },
+  {
+    "q": "那里申请表交给谁？",
+    "refs": "D1",
+    "terms": "陈老师",
+    "scope": "D",
+    "reset": false,
+    "id": "T-D11-3",
+    "group": "规则切换",
+    "status": "answered",
+    "answer": "里申请表交给陈老师。",
+    "actual": [
+      "D1"
+    ],
+    "candidates": [],
+    "resolved": "根据《秋叶社申请流程》，里申请表交给谁",
+    "errors": [],
+    "ms": 361
+  },
+  {
+    "q": "松涛营的报名费是多少？",
+    "refs": "A1",
+    "terms": "40元",
+    "scope": "",
+    "reset": false,
+    "id": "T-D12-1",
+    "group": "独立提问",
+    "status": "answered",
+    "answer": "松涛营报名费为40元。",
+    "actual": [
+      "A1"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 439
+  },
+  {
+    "q": "后者呢？",
+    "refs": "",
+    "terms": "",
+    "scope": "",
+    "reset": true,
+    "id": "T-D12-2",
+    "group": "独立提问",
+    "status": "needs_review",
+    "answer": "",
+    "actual": [],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 32
+  },
+  {
+    "q": "《春风号游船简章》中的航程时长是多少？",
+    "refs": "E2",
+    "terms": "80分钟",
+    "scope": "E",
+    "reset": false,
+    "id": "T-D12-3",
+    "group": "独立提问",
+    "status": "answered",
+    "answer": "《春风号游船简章》中的航程时长为80分钟。",
+    "actual": [
+      "E2"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 547
+  }
+]

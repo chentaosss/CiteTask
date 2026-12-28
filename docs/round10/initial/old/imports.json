@@ -1,0 +1,232 @@
+[
+  {
+    "id": "W1",
+    "parse_ms": 100,
+    "title": "Web系统设计与开发实践任务书",
+    "parsed_chars": 11742,
+    "note": "已读取 Web系统设计与开发实践任务书.docx，请核对正文和分段。",
+    "document": 1,
+    "chunks": 244,
+    "total_ms": 277
+  },
+  {
+    "id": "W2",
+    "parse_ms": 13,
+    "title": "哈佛搜索项目要求",
+    "parsed_chars": 10056,
+    "note": "已读取 哈佛搜索项目要求.txt，请核对正文和分段。",
+    "document": 2,
+    "chunks": 64,
+    "total_ms": 277
+  },
+  {
+    "id": "W3",
+    "parse_ms": 21,
+    "title": "哈佛拍卖项目要求",
+    "parsed_chars": 9755,
+    "note": "已读取 哈佛拍卖项目要求.txt，请核对正文和分段。",
+    "document": 3,
+    "chunks": 56,
+    "total_ms": 262
+  },
+  {
+    "id": "D1",
+    "parse_ms": 21,
+    "title": "MIT数据库实验一存储",
+    "parsed_chars": 35335,
+    "note": "已读取 MIT数据库实验一存储.md，请核对正文和分段。",
+    "document": 4,
+    "chunks": 268,
+    "total_ms": 299
+  },
+  {
+    "id": "D2",
+    "parse_ms": 21,
+    "title": "MIT数据库实验二操作符",
+    "parsed_chars": 24960,
+    "note": "已读取 MIT数据库实验二操作符.md，请核对正文和分段。",
+    "document": 5,
+    "chunks": 190,
+    "total_ms": 270
+  },
+  {
+    "id": "D3",
+    "parse_ms": 16,
+    "title": "MIT数据库实验三优化器",
+    "parsed_chars": 27793,
+    "note": "已读取 MIT数据库实验三优化器.md，请核对正文和分段。",
+    "document": 6,
+    "chunks": 150,
+    "total_ms": 265
+  },
+  {
+    "id": "R1",
+    "parse_ms": 211,
+    "title": "课设选题设计文档",
+    "parsed_chars": 6189,
+    "note": "已读取 课设选题设计文档.pdf，请核对正文和分段。",
+    "document": 7,
+    "chunks": 145,
+    "total_ms": 292
+  },
+  {
+    "id": "R2",
+    "parse_ms": 18,
+    "title": "系统需求分析",
+    "parsed_chars": 4257,
+    "note": "已读取 系统需求分析.md，请核对正文和分段。",
+    "document": 8,
+    "chunks": 34,
+    "total_ms": 249
+  },
+  {
+    "id": "O1a",
+    "parse_ms": 321,
+    "title": "长江大学操作系统实验指导第1卷",
+    "parsed_chars": 40039,
+    "note": "已读取 长江大学操作系统实验指导第1卷.pdf，请核对正文和分段。",
+    "document": 9,
+    "chunks": 423,
+    "total_ms": 428
+  },
+  {
+    "id": "O1b",
+    "parse_ms": 223,
+    "title": "长江大学操作系统实验指导第2卷",
+    "parsed_chars": 31929,
+    "note": "已读取 长江大学操作系统实验指导第2卷.pdf，请核对正文和分段。",
+    "document": 10,
+    "chunks": 374,
+    "total_ms": 327
+  },
+  {
+    "id": "O1c",
+    "parse_ms": 314,
+    "title": "长江大学操作系统实验指导第3卷",
+    "parsed_chars": 26561,
+    "note": "已读取 长江大学操作系统实验指导第3卷.pdf，请核对正文和分段。",
+    "document": 11,
+    "chunks": 354,
+    "total_ms": 420
+  },
+  {
+    "id": "O1d",
+    "parse_ms": 215,
+    "title": "长江大学操作系统实验指导第4卷",
+    "parsed_chars": 25096,
+    "note": "已读取 长江大学操作系统实验指导第4卷.pdf，请核对正文和分段。",
+    "document": 12,
+    "chunks": 362,
+    "total_ms": 313
+  },
+  {
+    "id": "O2",
+    "parse_ms": 214,
+    "title": "上海海洋大学现代操作系统实验",
+    "parsed_chars": 1979,
+    "note": "已读取 上海海洋大学现代操作系统实验.pdf，请核对正文和分段。",
+    "document": 13,
+    "chunks": 132,
+    "total_ms": 289
+  },
+  {
+    "id": "T1",
+    "parse_ms": 210,
+    "title": "西北农林科技大学论文撰写规范",
+    "parsed_chars": 6836,
+    "note": "已读取 西北农林科技大学论文撰写规范.pdf，请核对正文和分段。",
+    "document": 14,
+    "chunks": 118,
+    "total_ms": 288
+  },
+  {
+    "id": "T2",
+    "parse_ms": 233,
+    "title": "武汉理工大学毕业设计管理办法",
+    "parsed_chars": 24059,
+    "note": "已读取 武汉理工大学毕业设计管理办法.pdf，请核对正文和分段。有 1 页未提取到文字，请核对扫描页或空白页。",
+    "document": 15,
+    "chunks": 722,
+    "total_ms": 346
+  },
+  {
+    "id": "S1",
+    "parse_ms": 204,
+    "title": "武汉科技大学学籍管理规定",
+    "parsed_chars": 10202,
+    "note": "已读取 武汉科技大学学籍管理规定.pdf，请核对正文和分段。",
+    "document": 16,
+    "chunks": 406,
+    "total_ms": 295
+  },
+  {
+    "id": "S2",
+    "parse_ms": 213,
+    "title": "肇庆医学院学籍管理规定",
+    "parsed_chars": 9362,
+    "note": "已读取 肇庆医学院学籍管理规定.pdf，请核对正文和分段。",
+    "document": 17,
+    "chunks": 147,
+    "total_ms": 304
+  },
+  {
+    "id": "N1",
+    "parse_ms": 15,
+    "title": "数据库初始化与部署验收",
+    "parsed_chars": 7344,
+    "note": "已读取 数据库初始化与部署验收.md，请核对正文和分段。",
+    "document": 18,
+    "chunks": 52,
+    "total_ms": 256
+  },
+  {
+    "id": "N2",
+    "parse_ms": 12,
+    "title": "中文语义检索接口与验收",
+    "parsed_chars": 4669,
+    "note": "已读取 中文语义检索接口与验收.md，请核对正文和分段。",
+    "document": 19,
+    "chunks": 35,
+    "total_ms": 241
+  },
+  {
+    "id": "N3",
+    "parse_ms": 10,
+    "title": "可控记忆设计与验收",
+    "parsed_chars": 5114,
+    "note": "已读取 可控记忆设计与验收.md，请核对正文和分段。",
+    "document": 20,
+    "chunks": 43,
+    "total_ms": 240
+  },
+  {
+    "id": "V1",
+    "parse_ms": 16,
+    "title": "Python3.10垃圾回收接口",
+    "parsed_chars": 4557,
+    "note": "已读取 Python3.10垃圾回收接口.txt，请核对正文和分段。",
+    "document": 21,
+    "chunks": 90,
+    "total_ms": 254
+  },
+  {
+    "id": "V2",
+    "parse_ms": 10,
+    "title": "Python3.12垃圾回收接口",
+    "parsed_chars": 4676,
+    "note": "已读取 Python3.12垃圾回收接口.txt，请核对正文和分段。",
+    "document": 22,
+    "chunks": 92,
+    "total_ms": 352
+  },
+  {
+    "id": "V3",
+    "parse_ms": 43,
+    "title": "Python3.14垃圾回收接口",
+    "parsed_chars": 5056,
+    "note": "已读取 Python3.14垃圾回收接口.txt，请核对正文和分段。",
+    "document": 23,
+    "chunks": 102,
+    "total_ms": 286
+  }
+]

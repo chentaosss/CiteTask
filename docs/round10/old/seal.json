@@ -1,0 +1,13 @@
+{
+  "time": "2026-12-27T22:43:25.472061",
+  "files": {
+    "cases.json": "62fe55181712ca913bbe9c33544321b000aa796a64cae1b6c6d8852c90316b97",
+    "roster.json": "987e102fee508ec800cdd68e3d702104e7dc62c2b621d1893c668d2d8e4c0fd3",
+    "../session.py": "071087df233d11505645120abb48a66c9ae1c529a0578ca7bd8292fe47bcb86e",
+    "../evaluate.py": "8155338ad3ab4c3b47127f6a37e0d3c44959a9610fc98645172d1d008cd99b00",
+    "../upload.cjs": "804fbaabf282215999e2d98301fa5c4ef5e2a9d40771ddedb8d81986ade6cf31",
+    "../final-freeze.json": "875c92f560fd0a244ce2c9389be6a0b1764d8405f288dba747bc67f47ad41618"
+  },
+  "parts": "92631c39a67db9c6afbd190bfe77af693b5e33ad81e5ca5fead206ef3c16c264",
+  "count": 200
+}

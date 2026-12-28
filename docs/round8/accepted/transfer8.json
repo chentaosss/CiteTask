@@ -1,0 +1,445 @@
+[
+  {
+    "q": "金鱼队和白鹭队哪个车费更贵？",
+    "refs": "C3 D3",
+    "terms": "白鹭 高",
+    "scope": "",
+    "reset": false,
+    "id": "T8-D01-1",
+    "group": "明确指标优先",
+    "status": "answered",
+    "answer": "白鹭队费用更高（32元），金鱼队为24元。",
+    "actual": [
+      "C3",
+      "D3"
+    ],
+    "candidates": [],
+    "resolved": "《金鱼队远足安排》和《白鹭队远足安排》，金鱼队和白鹭队哪个车费更贵？",
+    "errors": [],
+    "ms": 497
+  },
+  {
+    "q": "那两队的发车时间相隔多少分钟？",
+    "refs": "C2 D2",
+    "terms": "35分钟",
+    "scope": "CD",
+    "reset": false,
+    "id": "T8-D01-2",
+    "group": "明确指标优先",
+    "status": "answered",
+    "answer": "金鱼队发车时间比白鹭队早35分钟。金鱼队为08:10，白鹭队为08:45。",
+    "actual": [
+      "C2",
+      "D2"
+    ],
+    "candidates": [],
+    "resolved": "根据《金鱼队远足安排》和《白鹭队远足安排》，两队的发车时间相隔多少分钟",
+    "errors": [],
+    "ms": 99
+  },
+  {
+    "q": "两者用时差多少分钟？",
+    "refs": "C4 D4",
+    "terms": "30分钟",
+    "scope": "CD",
+    "reset": false,
+    "id": "T8-D01-3",
+    "group": "明确指标优先",
+    "status": "answered",
+    "answer": "金鱼队比白鹭队短30分钟。金鱼队为90分钟，白鹭队为2小时。",
+    "actual": [
+      "C4",
+      "D4"
+    ],
+    "candidates": [],
+    "resolved": "根据《金鱼队远足安排》和《白鹭队远足安排》，用时差多少分钟",
+    "errors": [],
+    "ms": 94
+  },
+  {
+    "q": "车费较低的那队在哪集合？",
+    "refs": "C1",
+    "terms": "天桥",
+    "scope": "C",
+    "reset": false,
+    "id": "T8-D01-4",
+    "group": "明确指标优先",
+    "status": "answered",
+    "answer": "在天桥旁集合",
+    "actual": [
+      "C1"
+    ],
+    "candidates": [],
+    "resolved": "根据《金鱼队远足安排》，在哪集合",
+    "errors": [],
+    "ms": 395
+  },
+  {
+    "q": "晨雾工坊和落霞工坊哪家更早开课？",
+    "refs": "A3 B3",
+    "terms": "落霞 早",
+    "scope": "",
+    "reset": false,
+    "id": "T8-D02-1",
+    "group": "相似数值切换",
+    "status": "answered",
+    "answer": "落霞工坊更早开课（09:30），晨雾工坊为10:45。",
+    "actual": [
+      "A3",
+      "B3"
+    ],
+    "candidates": [],
+    "resolved": "《晨雾工坊课程表》和《落霞工坊课程表》，晨雾工坊和落霞工坊哪家更早开课？",
+    "errors": [],
+    "ms": 506
+  },
+  {
+    "q": "两者学费相差多少元？",
+    "refs": "A1 B1",
+    "terms": "60元",
+    "scope": "AB",
+    "reset": false,
+    "id": "T8-D02-2",
+    "group": "相似数值切换",
+    "status": "answered",
+    "answer": "晨雾工坊的费用比落霞工坊低60元。晨雾工坊为160元，落霞工坊为220元。",
+    "actual": [
+      "A1",
+      "B1"
+    ],
+    "candidates": [],
+    "resolved": "根据《晨雾工坊课程表》和《落霞工坊课程表》，学费相差多少元",
+    "errors": [],
+    "ms": 92
+  },
+  {
+    "q": "那两家的报名费相差几元？",
+    "refs": "A2 B2",
+    "terms": "6元",
+    "scope": "AB",
+    "reset": false,
+    "id": "T8-D02-3",
+    "group": "相似数值切换",
+    "status": "answered",
+    "answer": "晨雾工坊的费用比落霞工坊低6元。晨雾工坊为12元，落霞工坊为18元。",
+    "actual": [
+      "A2",
+      "B2"
+    ],
+    "candidates": [],
+    "resolved": "根据《晨雾工坊课程表》和《落霞工坊课程表》，两家的报名费相差几元",
+    "errors": [],
+    "ms": 92
+  },
+  {
+    "q": "学费更低的那家在哪上课？",
+    "refs": "A4",
+    "terms": "晨光楼",
+    "scope": "A",
+    "reset": false,
+    "id": "T8-D02-4",
+    "group": "相似数值切换",
+    "status": "answered",
+    "answer": "在晨光楼上课",
+    "actual": [
+      "A4"
+    ],
+    "candidates": [],
+    "resolved": "根据《晨雾工坊课程表》，在哪上课",
+    "errors": [],
+    "ms": 371
+  },
+  {
+    "q": "《晨雾工坊课程表》里的开课时间是什么时候？",
+    "refs": "A3",
+    "terms": "10:45",
+    "scope": "A",
+    "reset": false,
+    "id": "T8-D03-1",
+    "group": "澄清后追问",
+    "status": "answered",
+    "answer": "晨雾工坊的开课时间为10:45。",
+    "actual": [
+      "A3"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 553
+  },
+  {
+    "q": "费用是多少？",
+    "refs": "",
+    "terms": "",
+    "scope": "A",
+    "reset": false,
+    "id": "T8-D03-2",
+    "group": "澄清后追问",
+    "status": "needs_review",
+    "answer": "",
+    "actual": [],
+    "candidates": [],
+    "resolved": "根据《晨雾工坊课程表》，费用是多少",
+    "errors": [],
+    "ms": 91
+  },
+  {
+    "q": "报名费呢？",
+    "refs": "A2",
+    "terms": "12元",
+    "scope": "A",
+    "reset": false,
+    "id": "T8-D03-3",
+    "group": "澄清后追问",
+    "status": "answered",
+    "answer": "晨雾工坊的报名费为12元。",
+    "actual": [
+      "A2"
+    ],
+    "candidates": [],
+    "resolved": "根据《晨雾工坊课程表》，报名费呢",
+    "errors": [],
+    "ms": 479
+  },
+  {
+    "q": "落霞工坊呢？",
+    "refs": "B2",
+    "terms": "18元",
+    "scope": "B",
+    "reset": false,
+    "id": "T8-D03-4",
+    "group": "澄清后追问",
+    "status": "answered",
+    "answer": "落霞工坊的报名费为18元。",
+    "actual": [
+      "B2"
+    ],
+    "candidates": [],
+    "resolved": "根据《落霞工坊课程表》，报名费",
+    "errors": [],
+    "ms": 460
+  },
+  {
+    "q": "金鱼队和白鹭队的车费分别多少钱？",
+    "refs": "C3 D3",
+    "terms": "24 32",
+    "scope": "",
+    "reset": false,
+    "id": "T8-D04-1",
+    "group": "话题回指",
+    "status": "answered",
+    "answer": "《金鱼队远足安排》金鱼队的车费为24元。\n《白鹭队远足安排》白鹭队的车费为32元。",
+    "actual": [
+      "C3",
+      "D3"
+    ],
+    "candidates": [],
+    "resolved": "《金鱼队远足安排》和《白鹭队远足安排》，金鱼队和白鹭队的车费分别多少钱？",
+    "errors": [],
+    "ms": 734
+  },
+  {
+    "q": "另一个问题，蓝桥社面试地点在哪？",
+    "refs": "E1",
+    "terms": "体育馆",
+    "scope": "",
+    "reset": false,
+    "id": "T8-D04-2",
+    "group": "话题回指",
+    "status": "answered",
+    "answer": "蓝桥社的面试地点为体育馆。",
+    "actual": [
+      "E1"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 509
+  },
+  {
+    "q": "回到刚才那两队，发车时间分别是多少？",
+    "refs": "C2 D2",
+    "terms": "08:10 08:45",
+    "scope": "CD",
+    "reset": false,
+    "id": "T8-D04-3",
+    "group": "话题回指",
+    "status": "needs_review",
+    "answer": "",
+    "actual": [],
+    "candidates": [
+      "C2",
+      "D2",
+      "C4",
+      "D4",
+      "C3"
+    ],
+    "resolved": "根据《金鱼队远足安排》和《白鹭队远足安排》，发车时间分别是多少",
+    "errors": [
+      "漏答"
+    ],
+    "ms": 559
+  },
+  {
+    "q": "先发车的那队在哪集合？",
+    "refs": "C1",
+    "terms": "天桥",
+    "scope": "C",
+    "reset": false,
+    "id": "T8-D04-4",
+    "group": "话题回指",
+    "status": "needs_review",
+    "answer": "",
+    "actual": [],
+    "candidates": [],
+    "resolved": "",
+    "errors": [
+      "漏答"
+    ],
+    "ms": 36
+  },
+  {
+    "q": "《落霞工坊课程表》说在哪上课？",
+    "refs": "B4",
+    "terms": "花园楼",
+    "scope": "B",
+    "reset": false,
+    "id": "T8-D05-1",
+    "group": "上下文核对",
+    "status": "answered",
+    "answer": "在花园楼上课。",
+    "actual": [
+      "B4"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 346
+  },
+  {
+    "q": "那里面有没有写蓝桥社的面试地点？",
+    "refs": "",
+    "terms": "",
+    "scope": "B",
+    "reset": false,
+    "id": "T8-D05-2",
+    "group": "上下文核对",
+    "status": "needs_review",
+    "answer": "",
+    "actual": [],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 19
+  },
+  {
+    "q": "改查《蓝桥社招新简章》的负责人。",
+    "refs": "E2",
+    "terms": "鲁老师",
+    "scope": "E",
+    "reset": false,
+    "id": "T8-D05-3",
+    "group": "上下文核对",
+    "status": "answered",
+    "answer": "蓝桥社的负责人是鲁老师。",
+    "actual": [
+      "E2"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 410
+  },
+  {
+    "q": "它的面试地点在哪里？",
+    "refs": "E1",
+    "terms": "体育馆",
+    "scope": "E",
+    "reset": false,
+    "id": "T8-D05-4",
+    "group": "上下文核对",
+    "status": "answered",
+    "answer": "面试地点在体育馆。",
+    "actual": [
+      "E1"
+    ],
+    "candidates": [],
+    "resolved": "根据《蓝桥社招新简章》，面试地点在哪里",
+    "errors": [],
+    "ms": 356
+  },
+  {
+    "q": "金鱼队和白鹭队的发车时间分别是几点？",
+    "refs": "C2 D2",
+    "terms": "08:10 08:45",
+    "scope": "",
+    "reset": false,
+    "id": "T8-D06-1",
+    "group": "连续比较",
+    "status": "answered",
+    "answer": "《金鱼队远足安排》金鱼队的发车时间为08:10。\n《白鹭队远足安排》白鹭队的发车时间为08:45。",
+    "actual": [
+      "C2",
+      "D2"
+    ],
+    "candidates": [],
+    "resolved": "《金鱼队远足安排》和《白鹭队远足安排》，金鱼队和白鹭队的发车时间分别是几点？",
+    "errors": [],
+    "ms": 799
+  },
+  {
+    "q": "哪个队更早？",
+    "refs": "C2 D2",
+    "terms": "金鱼 早",
+    "scope": "CD",
+    "reset": false,
+    "id": "T8-D06-2",
+    "group": "连续比较",
+    "status": "answered",
+    "answer": "金鱼队更早（08:10），白鹭队为08:45。",
+    "actual": [
+      "C2",
+      "D2"
+    ],
+    "candidates": [],
+    "resolved": "根据《金鱼队远足安排》和《白鹭队远足安排》，哪个队更早",
+    "errors": [],
+    "ms": 511
+  },
+  {
+    "q": "较晚的那个队的车费是多少？",
+    "refs": "D3",
+    "terms": "32",
+    "scope": "D",
+    "reset": false,
+    "id": "T8-D06-3",
+    "group": "连续比较",
+    "status": "answered",
+    "answer": "白鹭队的车费为32元。",
+    "actual": [
+      "D3"
+    ],
+    "candidates": [],
+    "resolved": "根据《白鹭队远足安排》，队的车费是多少",
+    "errors": [],
+    "ms": 472
+  },
+  {
+    "q": "另一队的车费呢？",
+    "refs": "C3",
+    "terms": "24",
+    "scope": "C",
+    "reset": false,
+    "id": "T8-D06-4",
+    "group": "连续比较",
+    "status": "answered",
+    "answer": "金鱼队的车费为24元。",
+    "actual": [
+      "C3"
+    ],
+    "candidates": [],
+    "resolved": "根据《金鱼队远足安排》，车费呢",
+    "errors": [],
+    "ms": 435
+  }
+]

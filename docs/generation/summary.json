@@ -1,0 +1,58 @@
+{
+  "ollama": "0.40.25",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "quantization": "Q4_K_M",
+  "before": {},
+  "first_embedding_ms": 2547.53,
+  "after_embedding": {
+    "qwen3-embedding:0.6b": {
+      "digest": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+      "context": 4096,
+      "vram_mib": 1163.92
+    }
+  },
+  "warmup": {
+    "answer": "PDF格式",
+    "refs": [
+      "D5"
+    ],
+    "valid": true,
+    "elapsed_ms": 37373.1,
+    "load_ms": 8817.96,
+    "input_tokens": 324,
+    "output_tokens": 15,
+    "tokens_s": 2.22
+  },
+  "after_chat": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "context": 4096,
+      "vram_mib": 3027.92
+    },
+    "qwen3-embedding:0.6b": {
+      "digest": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+      "context": 4096,
+      "vram_mib": 1163.92
+    }
+  },
+  "repeat_embedding_ms": 39.15,
+  "end": {
+    "qwen3-embedding:0.6b": {
+      "digest": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+      "context": 4096,
+      "vram_mib": 1163.92
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "context": 4096,
+      "vram_mib": 3027.92
+    }
+  },
+  "valid": 30,
+  "withheld_refused": 3,
+  "exact_refs": 17,
+  "refused": 8,
+  "false_refusal": 5,
+  "median_ms": 279.4,
+  "median_tokens_s": 82.905
+}

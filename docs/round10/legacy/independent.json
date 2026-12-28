@@ -1,0 +1,876 @@
+[
+  {
+    "q": "银杏讲堂和橡树讲堂哪个报名费更低？",
+    "refs": "A1 B1",
+    "terms": "橡树 低 95 120",
+    "scope": "",
+    "reset": false,
+    "id": "I-D01-1",
+    "group": "比较后追问",
+    "status": "answered",
+    "answer": "橡树讲堂报名费更低（95元），银杏讲堂为120元。",
+    "actual": [
+      "A1",
+      "B1"
+    ],
+    "candidates": [],
+    "resolved": "《银杏讲堂公告》和《橡树讲堂公告》，银杏讲堂和橡树讲堂哪个报名费更低？",
+    "errors": [],
+    "ms": 1241
+  },
+  {
+    "q": "便宜的那家在哪里举办？",
+    "refs": "B3",
+    "terms": "图书馆 四层",
+    "scope": "B",
+    "reset": false,
+    "id": "I-D01-2",
+    "group": "比较后追问",
+    "status": "answered",
+    "answer": "在图书馆四层举办",
+    "actual": [
+      "B3"
+    ],
+    "candidates": [],
+    "resolved": "根据《橡树讲堂公告》，在哪里举办",
+    "errors": [],
+    "ms": 1575
+  },
+  {
+    "q": "主讲人呢？",
+    "refs": "B2",
+    "terms": "卓老师",
+    "scope": "B",
+    "reset": false,
+    "id": "I-D01-3",
+    "group": "比较后追问",
+    "status": "answered",
+    "answer": "橡树讲堂的主讲人是卓老师。",
+    "actual": [
+      "B2"
+    ],
+    "candidates": [],
+    "resolved": "根据《橡树讲堂公告》，主讲人呢",
+    "errors": [],
+    "ms": 1284
+  },
+  {
+    "q": "《石湾营行程安排》里，集合地点在哪里？",
+    "refs": "C1",
+    "terms": "南广场",
+    "scope": "C",
+    "reset": false,
+    "id": "I-D02-1",
+    "group": "继承属性",
+    "status": "answered",
+    "answer": "南广场",
+    "actual": [
+      "C1"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 1190
+  },
+  {
+    "q": "海沙营呢？",
+    "refs": "D1",
+    "terms": "北门",
+    "scope": "D",
+    "reset": false,
+    "id": "I-D02-2",
+    "group": "继承属性",
+    "status": "answered",
+    "answer": "北门",
+    "actual": [
+      "D1"
+    ],
+    "candidates": [],
+    "resolved": "根据《海沙营行程安排》，集合地点",
+    "errors": [],
+    "ms": 2246
+  },
+  {
+    "q": "它什么时候出发？",
+    "refs": "D2",
+    "terms": "7月2日 01:10",
+    "scope": "D",
+    "reset": false,
+    "id": "I-D02-3",
+    "group": "继承属性",
+    "status": "answered",
+    "answer": "海沙营的出发时间为2032年7月2日01:10。",
+    "actual": [
+      "D2"
+    ],
+    "candidates": [],
+    "resolved": "根据《海沙营行程安排》，出发时间是什么时候？",
+    "errors": [],
+    "ms": 2915
+  },
+  {
+    "q": "石湾营与海沙营哪个先出发？",
+    "refs": "C2 D2",
+    "terms": "石湾 早",
+    "scope": "",
+    "reset": false,
+    "id": "I-D03-1",
+    "group": "跨日计算",
+    "status": "answered",
+    "answer": "石湾营更早出发（2032年7月1日23:40），海沙营为2032年7月2日01:10。",
+    "actual": [
+      "C2",
+      "D2"
+    ],
+    "candidates": [],
+    "resolved": "《石湾营行程安排》和《海沙营行程安排》，石湾营与海沙营哪个先出发？",
+    "errors": [],
+    "ms": 2537
+  },
+  {
+    "q": "相隔几分钟？",
+    "refs": "C2 D2",
+    "terms": "90分钟",
+    "scope": "CD",
+    "reset": false,
+    "id": "I-D03-2",
+    "group": "跨日计算",
+    "status": "answered",
+    "answer": "石湾营出发时间比海沙营早90分钟。石湾营为2032年7月1日23:40，海沙营为2032年7月2日01:10。",
+    "actual": [
+      "C2",
+      "D2"
+    ],
+    "candidates": [],
+    "resolved": "根据《石湾营行程安排》和《海沙营行程安排》，出发时间相隔几分钟",
+    "errors": [],
+    "ms": 78
+  },
+  {
+    "q": "更晚的那个在哪集合？",
+    "refs": "D1",
+    "terms": "北门",
+    "scope": "D",
+    "reset": false,
+    "id": "I-D03-3",
+    "group": "跨日计算",
+    "status": "answered",
+    "answer": "在北门集合",
+    "actual": [
+      "D1"
+    ],
+    "candidates": [],
+    "resolved": "根据《海沙营行程安排》，在哪集合",
+    "errors": [],
+    "ms": 1385
+  },
+  {
+    "q": "石湾营全程距离多长？",
+    "refs": "C3",
+    "terms": "3\\.5公里",
+    "scope": "",
+    "reset": false,
+    "id": "I-D04-1",
+    "group": "追问换算",
+    "status": "answered",
+    "answer": "石湾营全程距离为3.5公里。",
+    "actual": [
+      "C3"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 1184
+  },
+  {
+    "q": "换成米是多少？",
+    "refs": "C3",
+    "terms": "3500米",
+    "scope": "C",
+    "reset": false,
+    "id": "I-D04-2",
+    "group": "追问换算",
+    "status": "answered",
+    "answer": "石湾营的3.5公里相当于3500米。",
+    "actual": [
+      "C3"
+    ],
+    "candidates": [],
+    "resolved": "根据《石湾营行程安排》，距离换成米是多少",
+    "errors": [],
+    "ms": 751
+  },
+  {
+    "q": "那海沙营的距离呢？",
+    "refs": "D3",
+    "terms": "4200米",
+    "scope": "D",
+    "reset": false,
+    "id": "I-D04-3",
+    "group": "追问换算",
+    "status": "answered",
+    "answer": "海沙营的行程距离为4200米。",
+    "actual": [
+      "D3"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 2205
+  },
+  {
+    "q": "石湾营与海沙营的用时一样吗？",
+    "refs": "C4 D4",
+    "terms": "相同|一样|相等",
+    "scope": "",
+    "reset": false,
+    "id": "I-D05-1",
+    "group": "同值判断",
+    "status": "answered",
+    "answer": "两者相同。石湾营为120分钟，海沙营为2小时。",
+    "actual": [
+      "C4",
+      "D4"
+    ],
+    "candidates": [],
+    "resolved": "《石湾营行程安排》和《海沙营行程安排》，石湾营与海沙营的用时一样吗？",
+    "errors": [],
+    "ms": 96
+  },
+  {
+    "q": "它们的距离相差多少米？",
+    "refs": "C3 D3",
+    "terms": "700米",
+    "scope": "CD",
+    "reset": false,
+    "id": "I-D05-2",
+    "group": "同值判断",
+    "status": "answered",
+    "answer": "石湾营比海沙营短700米。石湾营为3.5公里，海沙营为4200米。",
+    "actual": [
+      "C3",
+      "D3"
+    ],
+    "candidates": [],
+    "resolved": "根据《石湾营行程安排》和《海沙营行程安排》，距离相差多少米",
+    "errors": [],
+    "ms": 82
+  },
+  {
+    "q": "两者合计多少公里？",
+    "refs": "C3 D3",
+    "terms": "7\\.7公里",
+    "scope": "CD",
+    "reset": false,
+    "id": "I-D05-3",
+    "group": "同值判断",
+    "status": "answered",
+    "answer": "合计7.7公里。石湾营为3.5公里，海沙营为4200米。",
+    "actual": [
+      "C3",
+      "D3"
+    ],
+    "candidates": [],
+    "resolved": "根据《石湾营行程安排》和《海沙营行程安排》，距离合计多少公里",
+    "errors": [],
+    "ms": 99
+  },
+  {
+    "q": "《橡树讲堂公告》和《银杏讲堂公告》谁先开场？",
+    "refs": "A4 B4",
+    "terms": "银杏 早",
+    "scope": "AB",
+    "reset": false,
+    "id": "I-D06-1",
+    "group": "指代顺序",
+    "status": "answered",
+    "answer": "银杏讲堂更早开场（14:10），橡树讲堂为15:00。",
+    "actual": [
+      "B4",
+      "A4"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 1186
+  },
+  {
+    "q": "后者是谁主讲？",
+    "refs": "A2",
+    "terms": "高老师",
+    "scope": "A",
+    "reset": false,
+    "id": "I-D06-2",
+    "group": "指代顺序",
+    "status": "answered",
+    "answer": "高老师",
+    "actual": [
+      "A2"
+    ],
+    "candidates": [],
+    "resolved": "根据《银杏讲堂公告》，是谁主讲",
+    "errors": [],
+    "ms": 1451
+  },
+  {
+    "q": "前者呢？",
+    "refs": "B2",
+    "terms": "卓老师",
+    "scope": "B",
+    "reset": false,
+    "id": "I-D06-3",
+    "group": "指代顺序",
+    "status": "answered",
+    "answer": "卓老师",
+    "actual": [
+      "B2"
+    ],
+    "candidates": [],
+    "resolved": "根据《橡树讲堂公告》，是谁主讲",
+    "errors": [],
+    "ms": 1083
+  },
+  {
+    "q": "《蓝鲸馆参观要求》写的入口在哪里？",
+    "refs": "E3",
+    "terms": "东门",
+    "scope": "E",
+    "reset": false,
+    "id": "I-D07-1",
+    "group": "多属性",
+    "status": "answered",
+    "answer": "《蓝鲸馆参观要求》写的入口在东门。",
+    "actual": [
+      "E3"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 1410
+  },
+  {
+    "q": "那它几点闭馆？",
+    "refs": "E2",
+    "terms": "16:30",
+    "scope": "E",
+    "reset": false,
+    "id": "I-D07-2",
+    "group": "多属性",
+    "status": "answered",
+    "answer": "蓝鲸馆的闭馆时间为16:30。",
+    "actual": [
+      "E2"
+    ],
+    "candidates": [],
+    "resolved": "根据《蓝鲸馆参观要求》，闭馆时间是什么时候？",
+    "errors": [],
+    "ms": 1668
+  },
+  {
+    "q": "个人能预约吗？",
+    "refs": "E1",
+    "terms": "团队",
+    "scope": "E",
+    "reset": false,
+    "id": "I-D07-3",
+    "group": "多属性",
+    "status": "answered",
+    "answer": "蓝鲸馆只接受团队预约。",
+    "actual": [
+      "E1"
+    ],
+    "candidates": [],
+    "resolved": "根据《蓝鲸馆参观要求》，个人能预约吗",
+    "errors": [],
+    "ms": 2237
+  },
+  {
+    "q": "蓝鲸馆和白鹤馆谁更早闭馆？",
+    "refs": "E2 F2",
+    "terms": "蓝鲸 早",
+    "scope": "",
+    "reset": false,
+    "id": "I-D08-1",
+    "group": "澄清",
+    "status": "answered",
+    "answer": "蓝鲸馆更早（16:30），白鹤馆为17:05。",
+    "actual": [
+      "E2",
+      "F2"
+    ],
+    "candidates": [],
+    "resolved": "《蓝鲸馆参观要求》和《白鹤馆参观要求》，蓝鲸馆和白鹤馆谁更早闭馆？",
+    "errors": [],
+    "ms": 1316
+  },
+  {
+    "q": "它在哪里入场？",
+    "refs": "",
+    "terms": "",
+    "scope": "EF",
+    "reset": false,
+    "id": "I-D08-2",
+    "group": "澄清",
+    "status": "needs_review",
+    "answer": "",
+    "actual": [],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 35
+  },
+  {
+    "q": "我是说白鹤馆的入口在哪里？",
+    "refs": "F3",
+    "terms": "西门",
+    "scope": "F",
+    "reset": false,
+    "id": "I-D08-3",
+    "group": "澄清",
+    "status": "answered",
+    "answer": "白鹤馆的入口设在西门。",
+    "actual": [
+      "F3"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 1091
+  },
+  {
+    "q": "《白鹤馆参观要求》允许个人预约吗？",
+    "refs": "F1",
+    "terms": "个人",
+    "scope": "F",
+    "reset": false,
+    "id": "I-D09-1",
+    "group": "反问修正",
+    "status": "answered",
+    "answer": "白鹤馆允许个人预约。",
+    "actual": [
+      "F1"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 1255
+  },
+  {
+    "q": "它的入口也是东门吗？",
+    "refs": "F3",
+    "terms": "西门",
+    "scope": "F",
+    "reset": false,
+    "id": "I-D09-2",
+    "group": "反问修正",
+    "status": "answered",
+    "answer": "白鹤馆的入口设在西门。",
+    "actual": [
+      "F3"
+    ],
+    "candidates": [],
+    "resolved": "根据《白鹤馆参观要求》，入口也是东门吗",
+    "errors": [],
+    "ms": 4228
+  },
+  {
+    "q": "这个馆的闭馆时间呢？",
+    "refs": "F2",
+    "terms": "17:05",
+    "scope": "F",
+    "reset": false,
+    "id": "I-D09-3",
+    "group": "反问修正",
+    "status": "answered",
+    "answer": "白鹤馆的闭馆时间为17:05。",
+    "actual": [
+      "F2"
+    ],
+    "candidates": [],
+    "resolved": "根据《白鹤馆参观要求》，馆的闭馆时间呢",
+    "errors": [],
+    "ms": 1651
+  },
+  {
+    "q": "竹影社的申请表要交到哪里？",
+    "refs": "G2",
+    "terms": "学习平台",
+    "scope": "",
+    "reset": false,
+    "id": "I-D10-1",
+    "group": "未提供属性",
+    "status": "answered",
+    "answer": "竹影社的申请表需要发到学习平台。",
+    "actual": [
+      "G2"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 1523
+  },
+  {
+    "q": "报名费是多少？",
+    "refs": "",
+    "terms": "",
+    "scope": "G",
+    "reset": false,
+    "id": "I-D10-2",
+    "group": "未提供属性",
+    "status": "insufficient",
+    "answer": "",
+    "actual": [],
+    "candidates": [
+      "G1",
+      "G2",
+      "G3"
+    ],
+    "resolved": "根据《竹影社招募细则》，报名费是多少",
+    "errors": [],
+    "ms": 2912
+  },
+  {
+    "q": "那谁负责？",
+    "refs": "G3",
+    "terms": "徐老师",
+    "scope": "G",
+    "reset": false,
+    "id": "I-D10-3",
+    "group": "未提供属性",
+    "status": "answered",
+    "answer": "徐老师负责",
+    "actual": [
+      "G3"
+    ],
+    "candidates": [],
+    "resolved": "根据《竹影社招募细则》，谁负责",
+    "errors": [],
+    "ms": 1516
+  },
+  {
+    "q": "只看《银杏讲堂公告》，主讲人是谁？",
+    "refs": "A2",
+    "terms": "高老师",
+    "scope": "A",
+    "reset": false,
+    "id": "I-D11-1",
+    "group": "保留上轮范围",
+    "status": "answered",
+    "answer": "主讲人是高老师。",
+    "actual": [
+      "A2"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 2505
+  },
+  {
+    "q": "同一份资料里，报名费是多少？",
+    "refs": "A1",
+    "terms": "120元",
+    "scope": "A",
+    "reset": false,
+    "id": "I-D11-2",
+    "group": "保留上轮范围",
+    "status": "answered",
+    "answer": "报名费是120元",
+    "actual": [
+      "A1"
+    ],
+    "candidates": [],
+    "resolved": "根据《银杏讲堂公告》，报名费是多少",
+    "errors": [],
+    "ms": 1316
+  },
+  {
+    "q": "那里面有没有说橡树讲堂的报名费？",
+    "refs": "",
+    "terms": "",
+    "scope": "A",
+    "reset": false,
+    "id": "I-D11-3",
+    "group": "保留上轮范围",
+    "status": "needs_review",
+    "answer": "",
+    "actual": [],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 43
+  },
+  {
+    "q": "《银杏讲堂公告》说在哪里举办？",
+    "refs": "A3",
+    "terms": "报告厅",
+    "scope": "A",
+    "reset": false,
+    "id": "I-D12-1",
+    "group": "新话题",
+    "status": "answered",
+    "answer": "在报告厅一层举办。",
+    "actual": [
+      "A3"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 956
+  },
+  {
+    "q": "换个问题，竹影社的申请截止时间是什么时候？",
+    "refs": "G1",
+    "terms": "4月20日 21:00",
+    "scope": "",
+    "reset": false,
+    "id": "I-D12-2",
+    "group": "新话题",
+    "status": "answered",
+    "answer": "竹影社的申请截止时间为2031年4月20日21:00。",
+    "actual": [
+      "G1"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 1745
+  },
+  {
+    "q": "那申请表怎么交？",
+    "refs": "G2",
+    "terms": "学习平台",
+    "scope": "G",
+    "reset": false,
+    "id": "I-D12-3",
+    "group": "新话题",
+    "status": "answered",
+    "answer": "申请表需要发到学习平台。",
+    "actual": [
+      "G2"
+    ],
+    "candidates": [],
+    "resolved": "根据《竹影社招募细则》，申请表怎么交",
+    "errors": [],
+    "ms": 1202
+  },
+  {
+    "q": "石湾营和海沙营的距离分别是多少？",
+    "refs": "C3 D3",
+    "terms": "3\\.5公里 4200米",
+    "scope": "",
+    "reset": false,
+    "id": "I-D13-1",
+    "group": "追问条件",
+    "status": "answered",
+    "answer": "《石湾营行程安排》石湾营的行程距离为3.5公里。\n《海沙营行程安排》海沙营的行程距离为4200米。",
+    "actual": [
+      "C3",
+      "D3"
+    ],
+    "candidates": [],
+    "resolved": "《石湾营行程安排》和《海沙营行程安排》，石湾营和海沙营的距离分别是多少？",
+    "errors": [],
+    "ms": 2583
+  },
+  {
+    "q": "这两个营里，距离不超过4公里且用时不超过2小时的是哪一个？",
+    "refs": "C3 C4 D3 D4",
+    "terms": "石湾 符合",
+    "scope": "CD",
+    "reset": false,
+    "id": "I-D13-2",
+    "group": "追问条件",
+    "status": "answered",
+    "answer": "只有石湾营符合条件。石湾营为3.5公里、120分钟，海沙营为4200米（要求不超过4公里）、2小时。",
+    "actual": [
+      "C3",
+      "C4",
+      "D3",
+      "D4"
+    ],
+    "candidates": [],
+    "resolved": "根据《石湾营行程安排》和《海沙营行程安排》，营里,距离不超过4公里且用时不超过2小时的是哪一个",
+    "errors": [],
+    "ms": 96
+  },
+  {
+    "q": "那两者的用时相同吗？",
+    "refs": "C4 D4",
+    "terms": "相同|相等|一样",
+    "scope": "CD",
+    "reset": false,
+    "id": "I-D13-3",
+    "group": "追问条件",
+    "status": "answered",
+    "answer": "两者相同。石湾营为120分钟，海沙营为2小时。",
+    "actual": [
+      "C4",
+      "D4"
+    ],
+    "candidates": [],
+    "resolved": "根据《石湾营行程安排》和《海沙营行程安排》，用时相同吗",
+    "errors": [],
+    "ms": 101
+  },
+  {
+    "q": "《白鹤馆参观要求》里几点闭馆？",
+    "refs": "F2",
+    "terms": "17:05",
+    "scope": "F",
+    "reset": false,
+    "id": "I-D14-1",
+    "group": "来源切换",
+    "status": "answered",
+    "answer": "白鹤馆的闭馆时间为17:05。",
+    "actual": [
+      "F2"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 1414
+  },
+  {
+    "q": "《蓝鲸馆参观要求》呢？",
+    "refs": "E2",
+    "terms": "16:30",
+    "scope": "E",
+    "reset": false,
+    "id": "I-D14-2",
+    "group": "来源切换",
+    "status": "answered",
+    "answer": "蓝鲸馆的闭馆时间为16:30。",
+    "actual": [
+      "E2"
+    ],
+    "candidates": [],
+    "resolved": "根据《蓝鲸馆参观要求》，闭馆时间",
+    "errors": [],
+    "ms": 1042
+  },
+  {
+    "q": "它的入口在哪？",
+    "refs": "E3",
+    "terms": "东门",
+    "scope": "E",
+    "reset": false,
+    "id": "I-D14-3",
+    "group": "来源切换",
+    "status": "answered",
+    "answer": "蓝鲸馆的入口设在东门。",
+    "actual": [
+      "E3"
+    ],
+    "candidates": [],
+    "resolved": "根据《蓝鲸馆参观要求》，入口在哪",
+    "errors": [],
+    "ms": 1984
+  },
+  {
+    "q": "蓝鲸馆的入口在哪里？",
+    "refs": "E3",
+    "terms": "东门",
+    "scope": "",
+    "reset": false,
+    "id": "I-D15-1",
+    "group": "重置",
+    "status": "answered",
+    "answer": "蓝鲸馆的入口设在东门。",
+    "actual": [
+      "E3"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 1162
+  },
+  {
+    "q": "它几点闭馆？",
+    "refs": "",
+    "terms": "",
+    "scope": "",
+    "reset": true,
+    "id": "I-D15-2",
+    "group": "重置",
+    "status": "needs_review",
+    "answer": "",
+    "actual": [],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 21
+  },
+  {
+    "q": "《白鹤馆参观要求》里几点闭馆？",
+    "refs": "F2",
+    "terms": "17:05",
+    "scope": "F",
+    "reset": false,
+    "id": "I-D15-3",
+    "group": "重置",
+    "status": "answered",
+    "answer": "白鹤馆的闭馆时间为17:05。",
+    "actual": [
+      "F2"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 766
+  },
+  {
+    "q": "橡树讲堂的报名费多少？",
+    "refs": "B1",
+    "terms": "95元",
+    "scope": "",
+    "reset": false,
+    "id": "I-D16-1",
+    "group": "跨轮合计",
+    "status": "answered",
+    "answer": "橡树讲堂的报名费是95元。",
+    "actual": [
+      "B1"
+    ],
+    "candidates": [],
+    "resolved": "",
+    "errors": [],
+    "ms": 963
+  },
+  {
+    "q": "银杏讲堂呢？",
+    "refs": "A1",
+    "terms": "120元",
+    "scope": "A",
+    "reset": false,
+    "id": "I-D16-2",
+    "group": "跨轮合计",
+    "status": "answered",
+    "answer": "报名费是120元。",
+    "actual": [
+      "A1"
+    ],
+    "candidates": [],
+    "resolved": "根据《银杏讲堂公告》，报名费",
+    "errors": [],
+    "ms": 992
+  },
+  {
+    "q": "这两场的报名费加起来多少元？",
+    "refs": "B1 A1",
+    "terms": "215元",
+    "scope": "AB",
+    "reset": false,
+    "id": "I-D16-3",
+    "group": "跨轮合计",
+    "status": "answered",
+    "answer": "合计215元。橡树讲堂为95元，银杏讲堂为120元。",
+    "actual": [
+      "B1",
+      "A1"
+    ],
+    "candidates": [],
+    "resolved": "根据《橡树讲堂公告》和《银杏讲堂公告》，报名费加起来多少元",
+    "errors": [],
+    "ms": 102
+  }
+]

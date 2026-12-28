@@ -1,0 +1,28 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "embedding": "qwen3-embedding:0.6b",
+  "supported": {
+    "answered": 22
+  },
+  "unsupported": {
+    "insufficient": 8
+  },
+  "withheld": {
+    "needs_review": 2,
+    "insufficient": 2
+  },
+  "modes": {
+    "excerpt": 18,
+    "generated": 4
+  },
+  "additional": {
+    "answered": 4,
+    "insufficient": 2
+  },
+  "matched_refs": 22,
+  "median_ms": {
+    "prepare": 74.365,
+    "retrieve": 2.48,
+    "generate": 459.825
+  }
+}

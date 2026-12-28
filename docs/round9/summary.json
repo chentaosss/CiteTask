@@ -1,0 +1,279 @@
+{
+  "groups": {
+    "A": {
+      "n": 30,
+      "passed": 24,
+      "full_retrieval": 27,
+      "full_context": 27,
+      "full_cites": 24,
+      "answered": 25,
+      "wrong_doc": 0,
+      "avg_ms": 872,
+      "p95_ms": 1600
+    },
+    "B": {
+      "n": 25,
+      "passed": 19,
+      "full_retrieval": 24,
+      "full_context": 24,
+      "full_cites": 22,
+      "answered": 22,
+      "wrong_doc": 1,
+      "avg_ms": 832,
+      "p95_ms": 1184
+    },
+    "C": {
+      "n": 25,
+      "passed": 12,
+      "full_retrieval": 14,
+      "full_context": 13,
+      "full_cites": 12,
+      "answered": 19,
+      "wrong_doc": 0,
+      "avg_ms": 1080,
+      "p95_ms": 2097
+    },
+    "D": {
+      "n": 25,
+      "passed": 17,
+      "full_retrieval": 21,
+      "full_context": 21,
+      "full_cites": 17,
+      "answered": 19,
+      "wrong_doc": 1,
+      "avg_ms": 827,
+      "p95_ms": 1321
+    },
+    "E": {
+      "n": 20,
+      "passed": 10,
+      "full_retrieval": 15,
+      "full_context": 14,
+      "full_cites": 10,
+      "answered": 12,
+      "wrong_doc": 0,
+      "avg_ms": 889,
+      "p95_ms": 1314
+    },
+    "F": {
+      "n": 25,
+      "passed": 13,
+      "full_retrieval": 16,
+      "full_context": 15,
+      "full_cites": 14,
+      "answered": 14,
+      "wrong_doc": 1,
+      "avg_ms": 741,
+      "p95_ms": 1788
+    },
+    "G": {
+      "n": 15,
+      "passed": 9,
+      "full_retrieval": 13,
+      "full_context": 13,
+      "full_cites": 9,
+      "answered": 10,
+      "wrong_doc": 0,
+      "avg_ms": 810,
+      "p95_ms": 1267
+    },
+    "H": {
+      "n": 15,
+      "passed": 15,
+      "full_retrieval": 0,
+      "full_context": 0,
+      "full_cites": 0,
+      "answered": 0,
+      "wrong_doc": 0,
+      "avg_ms": 786,
+      "p95_ms": 1074
+    },
+    "I": {
+      "n": 20,
+      "passed": 16,
+      "full_retrieval": 0,
+      "full_context": 0,
+      "full_cites": 0,
+      "answered": 0,
+      "wrong_doc": 0,
+      "avg_ms": 288,
+      "p95_ms": 598
+    },
+    "total": {
+      "n": 200,
+      "passed": 135,
+      "full_retrieval": 130,
+      "full_context": 127,
+      "full_cites": 108,
+      "answered": 121,
+      "wrong_doc": 3,
+      "avg_ms": 803,
+      "p95_ms": 1518
+    },
+    "rag": {
+      "n": 180,
+      "passed": 119,
+      "full_retrieval": 130,
+      "full_context": 127,
+      "full_cites": 108,
+      "answered": 121,
+      "wrong_doc": 3,
+      "avg_ms": 861,
+      "p95_ms": 1566
+    },
+    "answerable": {
+      "n": 165,
+      "passed": 104,
+      "full_retrieval": 130,
+      "full_context": 127,
+      "full_cites": 108,
+      "answered": 121,
+      "wrong_doc": 3,
+      "avg_ms": 867,
+      "p95_ms": 1567
+    },
+    "single": {
+      "n": 116,
+      "passed": 80,
+      "full_retrieval": 99,
+      "full_context": 98,
+      "full_cites": 84,
+      "answered": 87,
+      "wrong_doc": 3,
+      "avg_ms": 813,
+      "p95_ms": 1508
+    },
+    "multiple": {
+      "n": 49,
+      "passed": 24,
+      "full_retrieval": 31,
+      "full_context": 29,
+      "full_cites": 24,
+      "answered": 34,
+      "wrong_doc": 0,
+      "avg_ms": 995,
+      "p95_ms": 1603
+    },
+    "chinese": {
+      "n": 139,
+      "passed": 91,
+      "full_retrieval": 113,
+      "full_context": 110,
+      "full_cites": 93,
+      "answered": 105,
+      "wrong_doc": 3,
+      "avg_ms": 898,
+      "p95_ms": 1600
+    },
+    "english": {
+      "n": 26,
+      "passed": 13,
+      "full_retrieval": 17,
+      "full_context": 17,
+      "full_cites": 15,
+      "answered": 16,
+      "wrong_doc": 0,
+      "avg_ms": 703,
+      "p95_ms": 1184
+    },
+    "named": {
+      "n": 74,
+      "passed": 48,
+      "full_retrieval": 60,
+      "full_context": 59,
+      "full_cites": 49,
+      "answered": 56,
+      "wrong_doc": 0,
+      "avg_ms": 876,
+      "p95_ms": 1584
+    },
+    "unnamed": {
+      "n": 91,
+      "passed": 56,
+      "full_retrieval": 70,
+      "full_context": 68,
+      "full_cites": 59,
+      "answered": 65,
+      "wrong_doc": 3,
+      "avg_ms": 860,
+      "p95_ms": 1566
+    },
+    "followups": {
+      "n": 20,
+      "passed": 9,
+      "full_retrieval": 12,
+      "full_context": 11,
+      "full_cites": 10,
+      "answered": 10,
+      "wrong_doc": 1,
+      "avg_ms": 701,
+      "p95_ms": 1788
+    },
+    "with_evidence": {
+      "n": 130,
+      "passed": 104,
+      "full_retrieval": 130,
+      "full_context": 127,
+      "full_cites": 108,
+      "answered": 109,
+      "wrong_doc": 2,
+      "avg_ms": 848,
+      "p95_ms": 1443
+    },
+    "with_context": {
+      "n": 127,
+      "passed": 104,
+      "full_retrieval": 127,
+      "full_context": 127,
+      "full_cites": 108,
+      "answered": 109,
+      "wrong_doc": 2,
+      "avg_ms": 858,
+      "p95_ms": 1443
+    }
+  },
+  "extra": {
+    "http": {
+      "200": 200
+    },
+    "statuses": {
+      "insufficient": 29,
+      "answered": 121,
+      "needs_review": 29,
+      "generation_failed": 1,
+      "memory": 20
+    },
+    "first_gap": {
+      "检索未覆盖": 35,
+      "通过": 104,
+      "有证据未回答": 18,
+      "跨源或事实待核": 4,
+      "未全部送入模型": 3,
+      "有证据未完整引用": 1
+    },
+    "errors": {
+      "漏答": 43,
+      "证据缺失": 13,
+      "事实待核": 9,
+      "跨源引用": 3,
+      "生成异常": 1,
+      "摘录不同": 3,
+      "漏提取": 1
+    },
+    "out_of_scope_candidates": 11,
+    "gold_segments": 216,
+    "retrieved_segments": 176,
+    "cited_segments": 138,
+    "cited_total": 190,
+    "dialogs": [
+      5,
+      2,
+      2,
+      0,
+      4
+    ],
+    "rag_median": 777.0,
+    "rag_max": 4984,
+    "sha256": "8fd3b9c281eccf5211cda29200911c3b0aaeaf776deac5f697d1efb114218f78"
+  }
+}

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="566" viewBox="0 0 1120 566" role="img" aria-labelledby="title desc">
+  <title id="title">CiteTask 本地架构与数据流</title>
+  <desc id="desc">浏览器以 Vue 提取文件正文并发送到 Flask。服务端验证用户，分段后异步调用本机 Ollama 计算向量。PostgreSQL 与 pgvector 存储和检索片段。服务端校验引用后返回原文，用户确认后再将任务与来源关联写入数据库。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#63738f" stroke-width="1.6"/>
+    </marker>
+    <style>
+      text{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;fill:#1e2541}
+      .cap{font-size:16px;font-weight:600;letter-spacing:1.6px;fill:#596786}
+      .title{font-size:25px;font-weight:700}
+      .h{font-size:21px;font-weight:650}
+      .p{font-size:18px;fill:#455470}
+      .port{font-size:16px;fill:#50617e;text-anchor:middle}
+      .seq{font-size:17px;fill:#fff;text-anchor:middle;font-weight:700}
+      .io{stroke:#63738f;stroke-width:2;fill:none;marker-end:url(#arrow)}
+      .box{stroke:#cfd8e8;stroke-width:1.5;fill:#fff}
+    </style>
+  </defs>
+  <rect width="1120" height="566" rx="22" fill="#f4f6fc"/>
+  <text x="34" y="42" class="cap">浏览器</text>
+  <text x="398" y="42" class="cap">应用服务</text>
+  <text x="814" y="42" class="cap">本机依赖</text>
+  <rect x="30" y="64" width="252" height="420" rx="16" class="box"/>
+  <g transform="translate(54 91)" fill="none" stroke="#5344b8" stroke-width="2.3">
+    <rect width="34" height="28" rx="5"/><path d="M0 9h34M6 5h3m3 0h3M8 18h18m-18 5h11"/>
+  </g>
+  <text x="54" y="163" class="title">Vue 3</text>
+  <text x="54" y="191" class="p">TypeScript · Axios</text>
+  <path d="M54 217H258" stroke="#dbe0ed"/>
+  <text x="54" y="255" class="h">导入资料</text>
+  <text x="54" y="284" class="p">解析文件，预览正文</text>
+  <text x="54" y="335" class="h">问答与追问</text>
+  <text x="54" y="364" class="p">打开引用，定位原段</text>
+  <text x="54" y="415" class="h">确认任务</text>
+  <text x="54" y="444" class="p">选择来源，跟踪进度</text>
+  <g class="port">
+    <text x="338" y="172" class="port">HTTP</text>
+    <text x="338" y="195" class="port">+ JWT</text>
+    <text x="338" y="336" class="port">回答</text>
+    <text x="338" y="359" class="port">与引用</text>
+  </g>
+  <path d="M285 211H387" class="io"/><path d="M391 375H289" class="io"/>
+  <rect x="394" y="64" width="300" height="420" rx="16" fill="#eeeaff" stroke="#c6bef2" stroke-width="1.5"/>
+  <text x="418" y="107" class="title" style="fill:#423497">Flask API</text>
+  <text x="418" y="136" class="p">校验身份，限定账号范围</text>
+  <path d="M418 157H670" stroke="#cec7f4"/>
+  <g fill="#604ac4">
+    <circle cx="434" cy="196" r="16"/><circle cx="434" cy="271" r="16"/>
+    <circle cx="434" cy="346" r="16"/><circle cx="434" cy="421" r="16"/>
+  </g>
+  <text x="434" y="202" class="seq">1</text>
+  <text x="434" y="277" class="seq">2</text>
+  <text x="434" y="352" class="seq">3</text>
+  <text x="434" y="427" class="seq">4</text>
+  <text x="464" y="202" class="h">分段与索引</text>
+  <text x="464" y="230" class="p">保存后异步计算向量</text>
+  <text x="464" y="277" class="h">检索与筛选</text>
+  <text x="464" y="305" class="p">识别范围，选取证据</text>
+  <text x="464" y="352" class="h">回答与核验</text>
+  <text x="464" y="380" class="p">映射编号，复查原文</text>
+  <text x="464" y="427" class="h">任务事务</text>
+  <text x="464" y="455" class="p">核对归属，保存关联</text>
+  <path d="M701 184H803" class="io" marker-start="url(#arrow)"/>
+  <text x="752" y="167" class="port">推理</text>
+  <path d="M701 392H803" class="io" marker-start="url(#arrow)"/>
+  <text x="752" y="375" class="port">读写</text>
+  <rect x="810" y="64" width="280" height="185" rx="16" class="box"/>
+  <g transform="translate(835 92)" fill="none" stroke="#12746f" stroke-width="2.3">
+    <path d="M0 14H7L12 2 20 27 25 14H34"/>
+  </g>
+  <text x="883" y="115" class="title">Ollama</text>
+  <text x="834" y="156" class="h" style="fill:#116960">Qwen3</text>
+  <text x="834" y="186" class="p">Embedding 0.6B · 1024 维</text>
+  <text x="834" y="216" class="p">4B · 理解问题与生成回答</text>
+  <rect x="810" y="269" width="280" height="215" rx="16" class="box"/>
+  <g transform="translate(835 300)" fill="none" stroke="#12746f" stroke-width="2.3">
+    <ellipse cx="16" cy="4" rx="16" ry="5"/>
+    <path d="M0 4V24C0 31 32 31 32 24V4M0 14C0 21 32 21 32 14"/>
+  </g>
+  <text x="883" y="323" class="title">PostgreSQL</text>
+  <text x="834" y="366" class="h" style="fill:#116960">pgvector</text>
+  <text x="834" y="397" class="p">文档、片段与向量</text>
+  <text x="834" y="427" class="p">任务与来源关联</text>
+  <text x="834" y="457" class="p">账号与回答偏好</text>
+  <rect x="30" y="505" width="1060" height="43" rx="10" fill="#e1efef"/>
+  <text x="560" y="533" text-anchor="middle" class="p" style="fill:#135b59;font-weight:600">无模型时仍可用关键词检索原文，并将选中的片段关联到任务。</text>
+</svg>

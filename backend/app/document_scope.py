@@ -42,6 +42,128 @@ _VERSION = re.compile(r"(?<![\d.])(?:\d{1,3}(?:\.\d+){1,3}|(?:19|20)\d\d)(?![\d.
 _GENERIC = re.compile(r"^(?:中文|英文|系统|数据|数据库|设计|报告|课设|课程|实验|项目|论文|文档|资料|操作|使用|要求|研究|参考|开发|说明|管理|技术|接口|应用|任务|软件|学习|课程设计|操作系统|毕业设计|毕业论文|实验报告)$")
 
 
+_AREA = re.compile(r"(?:^|年|全国|其中|关于|那|看|问|[，,])([\u4e00-\u9fff]{2,5}?(?:省|市|自治区|特别行政区))")
+
+
+_YEAR = re.compile(r"(?<![\d.])(?:19|20)\d\d(?![\d.])|(?<!\d)\d{2}(?=年)")
+_PRODUCT_ALIASES = {"postgresql": ("pg",)}
+_HOLIDAY = re.compile(r"放假|调休|补班|假期|元旦|春节|清明|端午|国庆|中秋|五一|劳动节|除夕")
+
+
+def _product_scope(query, names):
+    """保留原词边界，区分命令、选项及复合命令的首词。"""
+    raw = unicodedata.normalize("NFKC", query).lower()
+    found = []
+    for key, name in names.items():
+        match = re.fullmatch(r"([a-z]+)(\d{1,3})([a-z_]+)", name)
+        if not match:
+            continue
+        product, version, command = match.groups()
+        labels = (product, *_PRODUCT_ALIASES.get(product, ()))
+        for marker in re.finditer(r"(?<![a-z])(?:" + "|".join(labels) + r")\s*(\d{1,3})(?![\d.])", raw):
+            for word in re.finditer(r"(?<![a-z_])" + command + r"(?![a-z_])", raw):
+                gap = raw[marker.end():word.start()]
+                # 优先绑定紧邻产品版本的命令。允许“命令 in 产品版本”。
+                adjacent = word.start() >= marker.end() and not gap.strip(" 的中")
+                found.append((word.start(), marker.start(), adjacent, marker[1], version, key))
+    if not found:
+        return []
+    if len({r[1] for r in found}) > 1 and len({r[0] for r in found}) == 1:
+        raise ScopeMismatch(_AMBIGUOUS)
+    if any(r[2] for r in found):
+        # “工具 8 命令 的 选项甲 和 选项乙”不能让同名选项扩充来源。
+        # 只有紧接命令的并列词才能引入同版本的另一份手册。
+        direct = {r[0] for r in found if r[2]}
+        following = set()
+        for pos in direct:
+            chain = re.match(r"[a-z_]+(?:\s*(?:和|与|、|以及)\s*[a-z_]+)+", raw[pos:])
+            if chain:
+                following.update(pos+m.start() for m in re.finditer(r"[a-z_]+", chain[0]))
+        found = [r for r in found if r[0] in direct | following]
+    commands = sorted({r[0] for r in found})
+    result = []
+    for pos in commands:
+        options = [r for r in found if r[0] == pos]
+        nearest = min(options, key=lambda r: (not r[2], abs(pos-r[1])))[1]
+        keys = {r[5] for r in options if r[1] == nearest and r[3] == r[4]}
+        if len(keys) != 1:
+            raise ScopeMismatch(_AMBIGUOUS)
+        key, = keys
+        if key not in result:
+            result.append(key)
+    return result
+
+
+def edition_scope(text, names, query=None):
+    """版本与主题分别消歧。表号后的年份是列条件，不再当作来源年份。"""
+    if _QUOTED.search(text) or re.search(r"比较|对比|差异|区别", text):
+        return []
+    products = _product_scope(query or text, names)
+    if products:
+        return products
+    lead = re.split(r"表\d+", text, maxsplit=1)[0]
+    years = list(dict.fromkeys(m[0] for m in _YEAR.finditer(lead)
+                               if not re.match(r"元|人|吨|米|字|次|%|公里|公斤|万", lead[m.end():])))
+    if not years or len(years) > 5:
+        return []
+    if len(years) > 1 and not re.search(r"分别|各|两份|两年|每年", text):
+        return []
+    families = {}
+    for key, name in names.items():
+        m = re.search(r"((?:19|20)\d\d)年", name)
+        if not m or name[:m.start()] not in text:
+            continue
+        family = name[:m.start()], name[m.end():]
+        families.setdefault(family, []).append((key, m[1]))
+
+    def score(label, suffix):
+        hits = sum(suffix[i:i+2] in label for i in range(len(suffix)-1))
+        if len(suffix) >= 2 and suffix[:2] in label:
+            hits += 1
+        if "节假日" in suffix and _HOLIDAY.search(label):
+            hits += 2
+        return hits
+
+    def choose(label):
+        scores = {f: score(label, f[1]) for f in families}
+        best = max(scores.values(), default=0)
+        if not best:
+            return None
+        winners = [f for f in scores if scores[f] == best]
+        if len(winners) != 1:
+            raise ScopeMismatch(_AMBIGUOUS)
+        return winners[0]
+
+    # 同年并列主题必须各自命中可区分的标题词，不能按公共的“公告”等后缀猜测。
+    selected = []
+    if len(years) == 1 and re.search(r"两份|同年|分别|各", text) and not re.search(r"表\d|表里|表中", text):
+        first = re.split(r"[,。;?]", text)[0]
+        parts = re.split(r"和|与|、|以及", first)
+        if len(parts) > 1:
+            for part in parts:
+                label = re.sub(r"公告|报告|通知|资料|调查|情况|年报|简报", "", part)
+                if family := choose(label):
+                    if family not in selected:
+                        selected.append(family)
+            if len(selected) < 2:
+                if selected and re.search(r"两份|同年", first):
+                    raise ScopeMismatch(_AMBIGUOUS)
+                selected.clear()
+    if not selected:
+        family = choose(text)
+        if not family:
+            return []
+        selected.append(family)
+    keys = []
+    for year in years:
+        for family in selected:
+            matches = [k for k, number in families[family] if number.endswith(year)]
+            if len(matches) != 1 or matches[0] in keys:
+                raise ScopeMismatch(_AMBIGUOUS)
+            keys.extend(matches)
+    return keys
+
+
 def versions(text, names):
     """版本限定只在来源位置生效。小数、原文中的修订年份和引用标题分开解析。"""
     result = []
@@ -120,8 +242,8 @@ def resolve(query, titles, hints=()):
         topic = topic.replace(label, "", 1)
         return matches[0]
 
-    requested = versions(_QUOTED.sub(" ", text), names)
-    if requested and re.search(r"之外|排除|以外|不要用|别查|不用|不看|不要引", text):
+    requested = edition_scope(text, names, query) or versions(_QUOTED.sub(" ", text), names)
+    if requested and re.search(r"之外|排除|以外|不要用|(?<!分)别查|不用|不看|不要引", text):
         raise ScopeMismatch(_UNCLEAR)
     if requested and not _QUOTED.search(text):
         if re.search(r"只|仅|限定",text) and len(requested)>1 and not re.search(r"和|与|、",text):
@@ -264,6 +386,16 @@ def resolve(query, titles, hints=()):
                 references.append(options[0])
         if len(references) == 2:
             ids.extend(references)
+    # “资料简称 + 版次”须为本人文档唯一的标题前缀，不能用通用词锁定来源。
+    if not ids and not hints and not limits and not _QUOTED.search(text) and not _COMPARE.search(text):
+        edition = re.match(r"^([\u3400-\u9fff]{4,24}?)(?:的)?(?=第[一二三四五六七八九十\d]+版|首版|初版|最初那版|刚开始那版)", text)
+        if edition and not _GENERIC.fullmatch(edition[1]):
+            matches = [k for k, name in names.items() if name.startswith(edition[1])]
+            if len(matches) > 1:
+                raise ScopeMismatch(_AMBIGUOUS)
+            if matches:
+                ids.append(matches[0])
+                topic = text[edition.end():]
     if hints:
         if ids:
             raise ScopeMismatch(_UNCLEAR)
@@ -308,8 +440,38 @@ def _media(text):
 def guard(query, rows, *, scoped=False, compare=False):
     """先保留限定条件，再判断不同文档是否给出了互不相同的数值。"""
     text = compact(query)
-    # 单独询问一种媒体时，另一种媒体的专属条款不能作为其依据。
-    # 标题可能同时提到两种媒体，优先使用段落中更具体的限定。
+    regions = {m[1] for m in _AREA.finditer(text) if not m[1].endswith(("城市", "跨省", "跨市", "全省", "全市"))}
+    # 无行政后缀的地名也可能直接修饰统计对象。不能拿全国值代替。
+    if match := re.match(r"^(?:\d{2,4}年)?([\u4e00-\u9fff]{2,4}?)居民人均", text):
+        if match[1] not in {"全国", "全体", "城乡", "农村", "城镇", "全国农村", "全国城镇"}:
+            regions.add(match[1])
+    if rows and all(r.get("_table") for r in rows):
+        # 标题、分组与数值行须整体留存。具体地区须能在行名或分组中复核。
+        labels = [compact(r["content"]).split("|")[0] for r in rows if r["_table"] in ("data", "group")]
+        if not all(any(area.rstrip("省市") in label for label in labels) for area in regions):
+            return []
+        return rows
+    if len(regions) == 1 and re.search(r"多少|占比|几[万人吨元户]|产量|面积|里程|收入", text):
+        region = next(iter(regions))
+        rows = [r for r in rows if region.rstrip("省市") in compact(r["content"])]
+    if re.search(r"多少|占比|几成|平均", text) and not re.search(r"以及|和|与|、|分别|表", text):
+        for pair in (("城镇居民", "农村居民"), ("本地农民工", "外出农民工"), ("男性", "女性")):
+            target = [word for word in pair if word in text]
+            if len(target) == 1:
+                rows = [r for r in rows if target[0] in compact(r["content"]) or
+                        ("|" in r["content"] and not re.search(r"\d", r["content"]))]
+    # 光有数字行不能证明列义或单位。未指明表格时优先带完整口径的叙述。
+    if not re.search(r"表|列|行", text) and re.search(r"占比|增速|增长多少|中位数|多少(?:元|万人|万吨|千公顷)", text):
+        rows = [r for r in rows if not (re.search(r"\|\s*[-+]?\d+(?:\.\d+)?\s*(?:\||$)", r["content"])
+                                      and not r.get("_table"))]
+    # 即使同时问金额和增速，也不能用未标明分组的统计段落。
+    population = {term for term in ("农村居民", "城镇居民", "全国居民") if term in text}
+    if len(population) == 1 and re.search(r"多少元|名义增速|实际增速", text):
+        target, = population
+        rows = [r for r in rows if target in compact(r["content"])]
+    if "中位数" in text and not re.search(r"平均|均值|分别|以及|和|与|、", text):
+        rows = [r for r in rows if "中位数" in r["content"]]
+    # 单一媒体只允许其对应条款。
     wanted = _media(text)
     if len(wanted) == 1:
         def relevant(row):
@@ -333,6 +495,16 @@ def guard(query, rows, *, scoped=False, compare=False):
         # 平台网址、工具名列表本身不能证明在哪里提交，要有提交或上传条款。
         rows = [r for r in rows if re.search(r"提交|上传|推送", r["content"])]
     if not scoped and not _COMPARE.search(text):
+        # 口语问题可能没有标题用词。只有全部候选均属同一年度系列时，
+        # 才可在候选内按显式年份缩小范围，缺失或同年重名仍要求澄清。
+        year = re.match(r"^((?:19|20)?\d\d)年", text)
+        if year and len(_YEAR.findall(text)) == 1 and rows:
+            titles = [compact(r.get("document_title", "")) for r in rows]
+            if (all(re.match(r"^(?:19|20)\d\d年", t) for t in titles)
+                    and len({t[4:] for t in titles}) == 1):
+                rows = [r for r, t in zip(rows, titles) if t[:4].endswith(year[1])]
+                if len({r.get("document_id") for r in rows}) != 1:
+                    raise ScopeMismatch(_AMBIGUOUS)
         families = {}
         for row in rows:
             title = compact(row.get("document_title", ""))

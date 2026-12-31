@@ -44,7 +44,10 @@ def present(answer, mode, citations, preferences):
     order = preferences.get("answer_order")
     # 单条摘录的出处已在下方按钮中，简明模式或结论优先时不在句首重复。
     if mode == "excerpt" and len(citations) == 1 and (detail == "brief" or order == "conclusion_first"):
-        answer = citations[0]["content"]
+        # 只移除真实题名，保留已经筛出的原句。旧版没有题名的展示内容仍按原规则处理。
+        prefix = f"《{citations[0]['document_title']}》"
+        excerpt = answer.removeprefix(prefix)
+        answer = excerpt if excerpt and excerpt in citations[0]["content"] else citations[0]["content"]
     if order == "conclusion_first":
         applied["answer_order"] = order
         answer = "结论\n" + answer

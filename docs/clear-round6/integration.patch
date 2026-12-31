@@ -1,0 +1,423 @@
+--- a/backend/app/rag.py
++++ b/backend/app/rag.py
+@@ -7,7 +7,8 @@
+ from sqlalchemy.exc import SQLAlchemyError
+ 
+ from . import (answer_style, custom_style, db, document_scope, embedding_jobs, generation, memories,
+-               conversation, cross_document, excerpts, facets, intent, ollama, reasoning, report_scope, semantic)
++               conversation, cross_document, english_brief, excerpts, facets, intent, ollama, reasoning,
++               report_scope, semantic)
+ from .openapi import ApiBlueprint
+ from .models import Chunk, Document, User
+ from .schemas.qa import AnswerSchema, ConversationQuestion
+@@ -225,7 +226,9 @@
+             answer, citations, mode = generation.generate(query, selected, message, topic=topic)
+         if citations:
+             scope.check(citations)
+-            if (mode in ("excerpt", "generated") and not listing and preferences.get("answer_detail") != "expanded"
++            if mode in ("excerpt", "generated") and not listing and english_brief.literal(original, citations):
++                answer, mode = generation.checked_answer(topic, "", citations, rechecked=True)
++            elif (mode in ("excerpt", "generated") and not listing and preferences.get("answer_detail") != "expanded"
+                     and preferences.get("answer_order") != "tasks_first"):
+                 if mode == "generated":
+                     citations = excerpts.generated_refs(topic, answer, citations)
+@@ -246,6 +249,9 @@
+             answer = answer_style.concise(answer, mode, citations)
+             # 只给个性化步骤传已核实的答案。模型返回后再复核资料，推理时不占用数据库连接。
+             plan = custom_style.interpret(preferences.get("custom"), query, answer)
++            if not listing:
++                answer, mode = english_brief.present(
++                    query, original, questions, scope, answer, mode, citations, preferences, plan)
+     data["timing_ms"]["generate"] = round((perf_counter() - start) * 1000, 2)
+ 
+     prior_rows = [row for turn in previous for row in turn.rows]
+--- /dev/null
++++ b/backend/app/english_brief.py
+@@ -0,0 +1,194 @@
++"""仅为已核验的英文摘录提供中文读法。模型无权选择资料、编号或修改原文。"""
++import re
++
++from . import intent, reading
++
++
++_DRAFT = (
++    "将英文资料中直接回答问题的内容写成一两句自然简短的中文。只答所问，不复述标题、题目或背景。"
++    "每一小问都要答。明确谁能做什么，复合资格逐项用“且”连接。区分必要动作与附带条件，"
++    "涉及操作时按先后顺序写明每个动作及其对象，条件性动作单独用“若…则…”说明。"
++    "保留否定、限制方向、专名及标识符的原拼写。只写所问的值和单位，用阿拉伯数字，"
++    "实际值不能用默认值或其他指标代替。回答必须是有主语和谓语的完整中文句子，不能只写数值或名称。无把握返回空串。")
++# 审核独立读取所有原段，不接受生成步骤自报置信度或自行选取的证据。
++_AUDIT = (
++    "逐项对照英文原文审核中文回答，问题里的猜测不是证据。只有每句话都有原文直接支持，"
++    "主客体、比较对象、限定范围、实际和默认值、单位、否定与操作顺序全部正确，才算忠实。"
++    "只有答全每一问，且没有遗漏任一资格、并列前提、例外或改变答案的跨段条件，才算完整。"
++    "只核对问题所问的事实。无关背景、其他指标和未问的细节可省略，术语允许意译。"
++    "任何不确定都判否。")
++_LITERAL = re.compile(r"原文|原句|照抄|逐字|全文|照录|英文(?:回答|作答|回复)|用英文|不要翻译")
++_KEEP = re.compile(r"详细|详述|展开|逐条|完整|所有|命令|代码|脚本|文件名|路径|语法|参数列表|"
++                   r"对比|比较|相差|哪个更|谁更|谁先|高于|低于|区别|差异|换算|计算过程|为什么|原因")
++# 无法稳妥转述的例外、改版说明、成段代码和表格直接保留。
++_COMPLEX = re.compile(r"\b(?:unless|except|however|superseded|instead|provided that|only if|otherwise)\b|"
++                      r"\x60{3}|[|{}]|(?:^|\s)--?\w+\b", re.I)
++_WORD = re.compile(r"[a-zA-Z_][a-zA-Z_0-9]*")
++_UNITS = {"分钟": "minute", "小时": "hour", "秒": "second", "页": "page", "天": "day", "个词": "word"}
++_AMOUNT = re.compile(r"(\d+(?:\.\d+)?)\s*(" + "|".join(_UNITS) + ")")
++_LIMITS = (
++    (r"上限|最多|至多|最长|不(?:得|能)?超过|最大", r"最多|至多|最长|上限|不(?:得|能)?超过|以内"),
++    (r"下限|最少|至少|最短|不(?:得|能)?少于|最低", r"最少|至少|最短|下限|不(?:得|能)?少于|不低于"),
++)
++
++
++def literal(query, rows):
++    return bool(_LITERAL.search(re.sub(r"《[^》]+》", "", query))) and any(reading.english([r]) for r in rows)
++
++
++def _quantity_ok(question, body, answer):
++    """只允许原文中唯一的所问量，不从示例、阈值或无单位的默认值借数字。"""
++    amounts = _AMOUNT.findall(answer)
++    if not amounts:
++        return not re.search(r"\d", answer) and not re.search(r"多少|几[分钟小时天页个]|多久|上限|下限", question)
++    if len(amounts) != 1 or re.search(r"\d|负|[-+~%−]|默认|约|大概|左右", _AMOUNT.sub("", answer)):
++        return False
++    value, unit = amounts[0]
++    if not {u for u in _UNITS if u in question} <= {unit}:
++        return False
++    pattern = r"(?<![\w.,+~-])(\d+(?:\.\d+)?)\s*" + _UNITS[unit] + r"s?\b"
++    numbers = "zero one two three four five six seven eight nine ten eleven twelve".split()
++    for i, word in enumerate(numbers):
++        body = re.sub(r"\b" + word + r"(?=\s+" + _UNITS[unit] + r"s?\b)", str(i), body, flags=re.I)
++    if set(re.findall(pattern, body, re.I)) != {value}:
++        return False
++    if "默认" in question or re.search(r"\bdefault\w*\b[^,.;]{0,40}" + pattern, body, re.I):
++        return False
++    # 区间、严格不等式及近似值不能当作精确值，不能把开区间写成闭区间。
++    if re.search(r"(?:\b(?:under|over|about|approximately|between|less than|longer than|shorter than)"
++                 r"|[<>~−]|\d\s*(?:to|[-–—]))\s*" + pattern, body, re.I):
++        return False
++    for i, (cue, wording) in enumerate(_LIMITS):
++        if re.search(cue, question):
++            if not re.search(wording, answer) or re.search(_LIMITS[1-i][1], answer):
++                return False
++            if not reading.english_bounds(question, [{"content": body}]):
++                return False
++    return True
++
++
++def _faithful(question, rows, text):
++    body = " ".join(" ".join(r["content"].split()) for r in rows)
++    if (not isinstance(text, str) or not 3 <= len(text) <= 150 or not text.isprintable()
++            or not re.search(r"[\u3400-\u9fff]", text) or re.search(r"[\[\]【】《》<>]|未说明|无法确定", text)
++            or not set(_WORD.findall(text)) <= set(_WORD.findall(body))
++            or not _quantity_ok(question, body, text)):
++        return False
++    if re.search(r"\bif\b[^,.;]*\band\b[^,.;]*,", body, re.I) and "且" not in re.split("[，,。]", text)[0]:
++        return False
++    # 区分祈使句中的禁令与叙述中的条件从句。
++    forbidden = r"\b(?:must not|cannot|never|prohibited|may not|should not)\b|(?:^|[.!?;,:]\s+)(?:please )?do not\b"
++    if re.search(forbidden, body, re.I) and not re.search("不|禁止|严禁", text):
++        return False
++    if len(rows) > 1 and re.search(r"\b(?:before|after|until)\b", body, re.I):
++        if not re.search("先|之前|之后|前|后", text) or not re.search("若|如果|当|如为", text):
++            return False
++        # 多段操作说明中的方法名不能被翻译、替换或合并。
++        symbols = set(re.findall(r"\b[a-z]+[A-Z]\w*\b", re.sub(r"<[^>]+>\w+</[^>]+>", "", body), re.ASCII))
++        if not symbols <= set(_WORD.findall(text)):
++            return False
++    return True
++
++
++def _quantity_candidate(question, rows):
++    """单一实际值或含端点的数量限制可以直接组织成候选句，仍要审核对象与适用条件。"""
++    if len(rows) != 1:
++        return None
++    if not reading.english_bounds(question, rows):
++        if not re.search(r"多少|几", question) or re.search(r"和|及|、|还|分别|上限|下限|默认|至少|最多|最少|不|若|如果", question):
++            return None
++        for unit, word in _UNITS.items():
++            if re.search(r"(?:几|多少)" + unit, question):
++                values = set(re.findall(r"(?<![\w.,+~-])(\d+(?:\.\d+)?)\s*" + word + r"s?\b",
++                                        rows[0]["content"], re.I))
++                if len(values) == 1:
++                    return f"{values.pop()} {unit}。"
++        return None
++    body = " ".join(rows[0]["content"].lower().split())
++    if re.search(r"\b(?:if|when|only|unless|except|under|over|less than|longer than|shorter than)\b", body):
++        return None
++    for unit, word in _UNITS.items():
++        if unit in question:
++            for pattern, phrase in (
++                (r"not (?:to )?exceed|at most|up to|maximum(?: of)?|no more than", "不超过"),
++                (r"at least|minimum(?: of)?|no fewer than", "至少"),
++            ):
++                match = re.search(r"\b(?:" + pattern + r")\s+(\d+(?:\.\d+)?)\s*" + word + r"s?\b", body)
++                if match:
++                    return f"{phrase} {match[1]} {unit}。"
++
++
++def _translate(question, rows, titles=()):
++    question = re.sub("各(?=是什么)", "", question)
++    # 只调整阅读顺序，API 返回顺序及引用身份始终由服务器保留。
++    data = {"问题": question, "原文": [r["content"] for r in sorted(rows, key=lambda r: r["position"])]}
++    if (sum(len(s.encode()) for s in data["原文"]) + len(question.encode()) > 2400
++            or any(_COMPLEX.search(s) for s in data["原文"])):
++        return None
++    limit = _quantity_candidate(question, rows)
++    prompt = _DRAFT
++    if len(rows) > 1:
++        prompt += ("把多段中互补的规定合起来，保留操作的英文方法名。用“先…；若…则…”的句式，不复述问题的假设。"
++                   "一个动作只用一个动词，对原文没有明说的实现细节不要猜测。")
++    else:
++        prompt += "只写直接结论，禁止扩展讲解原理。"
++        if "是什么" in question:
++            prompt += "直接写出所问名称或类型，控制在25字以内，不解释。"
++    draft = {"回答": limit} if limit else intent._infer(prompt, [], data, {"回答": {"type": "string"}})
++    if not draft or not isinstance(draft["回答"], str):
++        return None
++    draft["回答"] = draft["回答"].replace("，且若", "；若")
++    if not _faithful(question, rows, draft["回答"]):
++        return None
++    checks = {"忠实": {"type": "boolean"}, "完整": {"type": "boolean"}}
++    check_data = {**data, **draft}
++    if titles:
++        check_data["原文"] = [[t, rows[0]["content"]] for t in titles]
++        check_data["回答"] = "\n".join(f"《{t}》{draft['回答']}" for t in titles)
++    if len(rows) > 1:
++        checks["每个动作的对象、顺序和触发条件都正确"] = {"type": "boolean"}
++    audit = intent._infer(_AUDIT, [], check_data, checks)
++    if audit and all(audit.get(k) is True for k in checks):
++        return draft["回答"]
++
++
++def present(query, original, questions, scope, answer, mode, citations, preferences, plan):
++    """只能替换正文；跨资料按已绑定的小问分组，任一项无法验证则整题沿用旧版。"""
++    fallback = answer, mode
++    if (mode != "excerpt" or not re.search(r"[\u3400-\u9fff]", re.sub(r"《[^》]+》", "", original))
++            or literal(original, citations) or _KEEP.search(original)
++            or preferences.get("answer_detail", plan.get("detail")) == "expanded"
++            or preferences.get("answer_order", plan.get("order")) == "tasks_first"):
++        return fallback
++    groups = {}
++    for i, row in enumerate(citations, 1):
++        groups.setdefault(row["document_id"], []).append((i, row))
++    topics = dict(zip(scope.ids, questions)) if questions else {}
++    if len(groups) > 1 and not topics:
++        # 共享谓语时，只接受每份资料都逐字给出同一依据的情形。
++        if len(groups) != len(citations) or len({r["content"] for r in citations}) != 1:
++            return fallback
++    if len(groups) > 3:
++        return fallback
++    lines, translated = [], {}
++    for key, group in groups.items():
++        rows = [r for _, r in group]
++        if not all(reading.english([r]) and not re.search(r"[\u3400-\u9fff]", r["content"]) for r in rows):
++            if any(reading.english([r]) or r["content"] not in answer for r in rows):
++                return fallback
++            lines.extend(f"[{i}] 《{r['document_title']}》{r['content']}" for i, r in group)
++            continue
++        question = topics.get(key, scope.topic if scope.ids else query)
++        titles = [r["document_title"] for r in citations] if len(groups) > 1 and not topics else ()
++        cache_key = (question, tuple(r["content"] for r in rows))
++        if cache_key not in translated:
++            translated[cache_key] = _translate(question, rows, titles)
++        text = translated[cache_key]
++        if not text:
++            return fallback
++        if len(groups) > 1:
++            numbers = "".join(f"[{i}]" for i, _ in group)
++            text = f"{numbers} 《{rows[0]['document_title']}》{text}"
++        lines.append(text)
++    result = "\n".join(lines)
++    return (result, "generated") if translated and len(result) < len(answer) else fallback
+--- /dev/null
++++ b/backend/tests/test_english_brief.py
+@@ -0,0 +1,190 @@
++"""英文长摘录的中文展示。使用独立例句和可重复的故障注入。"""
++import copy
++import unittest
++from unittest.mock import patch
++
++from app import db, document_scope, english_brief as brief, intent, ollama
++from app.models import Document
++from tests.isolated_app import isolated_app
++from tests.test_excerpts import record
++from tests.test_semantic import DIGEST, account, document, put, vector
++
++RULE = ("Each talk may last at most 12 minutes. Please check in at the information desk "
++        "before the conference begins.")
++GATE = ("If a visitor has a valid pass and is accompanied by a member, the visitor may enter "
++        "the library through the main entrance.")
++OK = {"忠实": True, "完整": True}
++
++
++def display(q, refs, questions=(), mode="excerpt", prefs=None, plan=None, original=None):
++    ids = tuple(dict.fromkeys(r["document_id"] for r in refs))
++    scope = document_scope.Scope(ids, q, tuple(f"资料{i}" for i in ids))
++    answer = "\n".join(f"《{r['document_title']}》{r['content']}" for r in refs)
++    return brief.present(q, original or q, questions, scope, answer, mode, refs, prefs or {}, plan or {})
++
++
++class BriefTests(unittest.TestCase):
++    def test_limit_still_requires_review(self):
++        refs = [record(RULE)]
++        with patch.object(intent, "_infer", return_value=OK) as infer:
++            self.assertEqual(display("发言最多几分钟", refs), ("不超过 12 分钟。", "generated"))
++            self.assertEqual(infer.call_count, 1)
++            self.assertEqual(infer.call_args.args[2]["原文"], [RULE])
++        for raw in ("{}", '{"完整":1,"忠实":true}', '{"完整":false,"忠实":true}', "bad"):
++            with patch.object(ollama, "chat", return_value=raw):
++                self.assertIn(RULE, display("发言最多几分钟", refs)[0])
++        with patch.object(ollama, "chat", side_effect=ollama.GenerationError):
++            self.assertIn(RULE, display("发言最多几分钟", refs)[0])
++
++    def test_number_unit_direction_and_default(self):
++        for text in ("不超过2分钟。", "至少12分钟。", "不超过12小时。", "不超过-12分钟。",
++                     "约12分钟。", "不超过12分钟或15分钟。"):
++            self.assertFalse(brief._quantity_ok("最长几分钟", RULE, text), text)
++        for body in ("The default is 12 pages.", "We load 12 pages but reserve 15 pages.",
++                     "A load of 112 pages.", "An average of 1.12 pages."):
++            self.assertFalse(brief._quantity_ok("实际多少页", body, "加载12页。"))
++        self.assertTrue(brief._quantity_ok("实际多少页", "The run uses 12 pages (DEFAULT_SIZE is 32).", "加载12页。"))
++
++    def test_compound_preconditions(self):
++        refs = [record(GATE)]
++        for text in ("访客可以进入。", "持证访客可进入。", "由会员陪同的访客可进入。"):
++            with patch.object(intent, "_infer", side_effect=[{"回答": text}, OK]):
++                self.assertIn(GATE, display("谁能进馆", refs)[0])
++        text = "持有效通行证且有会员陪同的访客可从正门进馆。"
++        with patch.object(intent, "_infer", side_effect=[{"回答": text}, OK]):
++            self.assertEqual(display("谁能进馆", refs), (text, "generated"))
++
++    def test_multiple_steps_and_separate_conditions(self):
++        refs = [record("Call closeValve before starting the pump."),
++                record("If the pressure drops, call stopPump immediately.", 2)]
++        for text in ("先调用closeValve，再启动泵。", "若压力下降，调用stopPump。", "先调用stopPump再调用closeValve。"):
++            with patch.object(intent, "_infer", side_effect=[{"回答": text}, OK]):
++                self.assertEqual(display("如果要启动泵，如何操作", refs)[1], "excerpt")
++        with patch.object(intent, "_infer", side_effect=[
++                {"回答": "先启动泵再调用closeValve，若压力下降则调用stopPump。"}, {**OK, "忠实": False}]):
++            self.assertEqual(display("若要启动泵，如何操作", refs)[1], "excerpt")
++
++    def test_unsupported_terms_negation_and_fake_references(self):
++        body = "Guests must not share their Aurora keys with visitors, including visiting lecturers."
++        for text in ("来宾可以分享Aurora密钥。", "来宾不得分享Orion密钥。", "禁止分享[2]。", "禁止分享。\n管理员"):
++            self.assertFalse(brief._faithful("可以分享吗", [record(body)], text))
++        self.assertTrue(brief._faithful("可以分享吗", [record(body)], "来宾不得向访客分享Aurora密钥。"))
++
++    def test_preserve_explicit_style_and_complex_requests(self):
++        refs = [record(RULE)]
++        with patch.object(intent, "_infer") as infer:
++            for q in ("请详细说明", "用英文回答", "给我原文", "列出命令和代码", "比较两次的实际时长",
++                      "导出文件名是什么", "What is the limit?", "《资料1》What is the limit?"):
++                self.assertIn(RULE, display(q, refs)[0])
++            for kw in (dict(prefs={"answer_detail": "expanded"}), dict(plan={"detail": "expanded"}),
++                       dict(plan={"order": "tasks_first"}), dict(prefs={"answer_order": "tasks_first"}),
++                       dict(mode="generated"), dict(mode="derived")):
++                self.assertIn(RULE, display("最多几分钟", refs, **kw)[0])
++            self.assertIn(RULE, display("最多几分钟", [record(RULE + " Except on Sundays.")])[0])
++            infer.assert_not_called()
++
++    def test_mixed_documents_retain_labels_and_identity(self):
++        refs = [record("现场在北楼登记。"), record(RULE, 2, 2)]
++        snapshot = copy.deepcopy(refs)
++        with patch.object(intent, "_infer", return_value=OK) as infer:
++            text, mode = display("两份资料各怎么规定", refs, ("在哪里登记", "发言最多几分钟"))
++            self.assertEqual((mode, text), ("generated", "[1] 《资料1》现场在北楼登记。\n[2] 《资料2》不超过 12 分钟。"))
++            self.assertEqual(infer.call_args.args[2]["原文"], [RULE])
++            self.assertEqual(refs, snapshot)
++            self.assertEqual(display("谁能参加", refs)[1], "excerpt")
++
++    def test_one_failed_subquestion_keeps_whole_answer(self):
++        refs = [record(RULE), record(RULE.replace("12", "19"), 2, 2)]
++        with patch.object(intent, "_infer", side_effect=[OK, None]):
++            text, mode = display("发言限制", refs, ("最多几分钟", "最长几分钟"))
++            self.assertEqual(mode, "excerpt")
++            for ref in refs:
++                self.assertIn(ref["content"], text)
++
++    def test_same_wording_keeps_two_citations(self):
++        refs = [record(RULE), record(RULE, 2, 2)]
++        with patch.object(intent, "_infer", return_value=OK) as infer:
++            text, mode = display("各自最多几分钟", refs)
++            self.assertEqual(mode, "generated")
++            self.assertEqual(text.count("12 分钟"), 2)
++            self.assertEqual(infer.call_count, 1)
++
++    def test_strict_bounds_ranges_and_estimates_do_not_become_exact(self):
++        for expression in ("under 12", "approximately 12", "8 to 12", "8–12", "< 12"):
++            body = f"During the summer session the presentation will last {expression} minutes."
++            self.assertFalse(brief._quantity_ok("发言时长是多少分钟", body, "12 分钟。"))
++
++    def test_distinct_values_or_roles_keep_original(self):
++        rows = [record("The prototype uses 6 pages. The default setting reserves 14 pages for each trial.")]
++        for answer in ("6 页。", "14 页。", "6 页，默认14页。"):
++            with patch.object(intent, "_infer", side_effect=[{"回答": answer}, OK]):
++                self.assertEqual(display("实际使用多少页", rows)[1], "excerpt")
++
++    def test_invalid_translation_or_truncated_input(self):
++        refs = [record(GATE)]
++        for raw in ('{"回答":null}', '{"回答":"持证且有人陪同。","编号":1}', '{"回答":"\\ud800"}'):
++            with patch.object(ollama, "chat", return_value=raw):
++                self.assertIn(GATE, display("谁可以进馆", refs)[0])
++        with patch.object(intent, "_infer") as infer:
++            self.assertEqual(display("谁可以进馆", [record(GATE * 32)])[1], "excerpt")
++            infer.assert_not_called()
++
++    def test_read_in_order_without_reordering_citations(self):
++        a = record("Call openLatch before connecting the line.", 1)
++        b = record("If the lamp is red, call resetValve before connecting.", 2)
++        refs = [b, a]
++        text = "先调用openLatch；若灯为红色则调用resetValve，然后接线。"
++        for passed in (True, False):
++            audit = {**OK, "每个动作的对象、顺序和触发条件都正确": passed}
++            with patch.object(intent, "_infer", side_effect=[{"回答": text}, audit]) as infer:
++                result, mode = display("接线前如何操作？", refs)
++                self.assertEqual(mode, "generated" if passed else "excerpt")
++                self.assertEqual(infer.call_args.args[2]["原文"], [a["content"], b["content"]])
++                self.assertEqual(refs, [b, a])
++                if passed:
++                    self.assertEqual(result, text)
++
++
++class BriefApiTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.app = cls.enterClassContext(isolated_app())
++
++    def setUp(self):
++        self.client = self.app.test_client()
++        with self.app.app_context():
++            uid, self.headers = account()
++            self.key, = document(uid, "交流会须知", [RULE])
++            put(self.key, vector(1, 0))
++            db.session.commit()
++        self.enterContext(patch.object(ollama, "model_digest", return_value=DIGEST))
++        self.enterContext(patch.object(ollama, "embed", return_value=[vector(1, 0)]))
++        self.enterContext(patch.object(intent, "direct_sources", side_effect=lambda q, rows: rows))
++        self.enterContext(patch.object(ollama, "chat", return_value='{"忠实":true,"完整":true}'))
++
++    def ask(self, query="《交流会须知》发言最长几分钟？", context=""):
++        res = self.client.post("/api/qa", headers=self.headers, json=dict(query=query, context=context))
++        self.assertEqual(res.status_code, 200)
++        return res.json["data"]
++
++    def test_full_citation_and_context(self):
++        with patch("app.memories.enabled_preferences", return_value={"answer_detail": "brief"}):
++            data = self.ask()
++        ref, = data["citations"]
++        self.assertEqual((ref["chunk_id"], ref["content"]), (self.key, RULE))
++        self.assertEqual((data["answer"], data["answer_mode"]), ("不超过 12 分钟。", "generated"))
++        self.assertEqual(data["applied_preferences"]["answer_detail"], "brief")
++        follow = self.ask("《交流会须知》发言最长几分钟？请给出原文", data["context"])
++        self.assertEqual(follow["answer_mode"], "excerpt")
++        self.assertIn(RULE, follow["answer"])
++        self.assertEqual(follow["citations"][0]["chunk_id"], self.key)
++
++    def test_changed_during_review(self):
++        def rename(*args, **kwargs):
++            db.session.execute(db.update(Document).where(Document.title == "交流会须知").values(title="新须知"))
++            db.session.commit()
++            return OK
++        with patch.object(intent, "_infer", side_effect=rename):
++            data = self.ask()
++        self.assertEqual(data["status"], "sources_changed")
++        self.assertFalse(data["answer"] or data["citations"] or data["candidates"])

@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 from flask_jwt_extended import create_access_token
 
-from app import db, ollama, semantic
+from app import db, document_scope, embeddings, hybrid, ollama, semantic
 from app.models import Chunk, ChunkEmbedding, Document, User
 from tests.isolated_app import isolated_app
 
@@ -68,7 +68,6 @@ class SemanticTests(unittest.TestCase):
         return result.json["data"]
 
     def test_hybrid_scope_and_neighbors(self):
-        from app import document_scope, hybrid, semantic
         with self.app.app_context():
             sources = db.session.execute(db.select(Document.id, Document.title).where(
                 Document.user_id == self.uid)).all()
@@ -76,6 +75,71 @@ class SemanticTests(unittest.TestCase):
             items = hybrid.retrieve(semantic._ranked,self.uid,DIGEST,"私有片段和待生成",scope)
             self.assertEqual({r["chunk_id"] for r in items},set(self.keys[:-1]))
             self.assertTrue(all(r["document_id"] == sources[0][0] for r in items))
+
+    def test_hybrid_small_or_scoped_skips_statistics(self):
+        with self.app.app_context(), patch.object(db.session, "scalar") as estimate:
+            self.assertFalse(hybrid._allow_index(hybrid.MIN_INDEX_ROWS - 1, False))
+            self.assertFalse(hybrid._allow_index(50000, True))
+            estimate.assert_not_called()
+
+    def test_hybrid_unknown_and_selective_scopes_stay_exact(self):
+        with self.app.app_context(), patch.object(db.session, "scalar") as estimate:
+            for count in (None, -1, 0, 500000):
+                estimate.return_value = count
+                self.assertFalse(hybrid._allow_index(9000, False))
+            estimate.return_value = 50000
+            self.assertTrue(hybrid._allow_index(9000, False))
+            self.assertTrue(hybrid._allow_index(40900, False))
+
+    def test_hybrid_underfill_retries_once_with_same_permissions(self):
+        original = embeddings.nearest
+        def truncated(base, distance, limit, *, exact=False):
+            stmt = original(base, distance, limit, exact=exact)
+            return stmt if exact else stmt.limit(1)
+
+        with self.app.app_context(), patch.object(embeddings, "nearest", side_effect=truncated) as build:
+            base, distance = semantic._ranked(self.uid, DIGEST, vector(1, 0))
+            dense, sparse = hybrid._views(base, distance, [], use_index=True)
+            self.assertEqual([r["chunk_id"] for r in dense], [self.keys[i] for i in (1, 0, 2, 3)])
+            self.assertEqual(sparse, [])
+            self.assertEqual(build.call_count, 2)
+            self.assertTrue(build.call_args.kwargs["exact"])
+            self.assertIs(build.call_args.args[0], base)
+
+    def test_hybrid_full_count_and_local_search_width(self):
+        with self.app.app_context():
+            keys = document(self.uid, "更多", [str(i) for i in range(30)])
+            for key in keys:
+                put(key, vector(0, 1))
+            db.session.commit()
+            base, distance = semantic._ranked(self.uid, DIGEST, vector(1, 0))
+            db.session.execute(db.text("SET LOCAL hnsw.ef_search = 320"))
+            with patch.object(embeddings, "nearest", wraps=embeddings.nearest) as build:
+                rows = hybrid._dense(base, distance, True)
+                self.assertEqual(len(rows), hybrid.DENSE_LIMIT)
+                self.assertEqual(build.call_count, 1)
+                self.assertEqual(db.session.scalar(db.text("SHOW hnsw.ef_search")), "320")
+                self.assertEqual(rows[0]["chunk_id"], self.keys[1])
+                self.assertTrue({r["chunk_id"] for r in rows} <= set(keys+self.keys[:4]))
+            db.session.rollback()
+            with db.session.begin():
+                db.session.execute(db.text("SET LOCAL hnsw.ef_search = 30"))
+                hybrid._dense(base, distance, True)
+                self.assertEqual(int(db.session.scalar(db.text("SHOW hnsw.ef_search"))),
+                                 hybrid.EF_SEARCH)
+
+    def test_search_passes_ready_without_broadening_document_filter(self):
+        with self.app.app_context():
+            scope = document_scope.Scope((), "摘要", ())
+            with patch("app.embedding_jobs.coverage", return_value=(9000, 10000)), \
+                    patch.object(hybrid, "_allow_index", return_value=False) as route:
+                semantic.search(self.uid, "摘要", 5, scope=scope)
+                route.assert_called_once_with(9000, False)
+                doc = db.session.get(Chunk, self.keys[0]).document_id
+                result = semantic.search(self.uid, "摘要", 5, scope=document_scope.Scope(
+                    (doc,), "摘要", ("报告要求",)))
+                route.assert_called_with(9000, True)
+                self.assertEqual({r["chunk_id"] for r in result["items"]}, set(self.keys[:4]))
 
     def test_version_owner_order_ties_and_coverage(self):
         data = self.call()

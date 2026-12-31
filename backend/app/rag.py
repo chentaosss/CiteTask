@@ -6,8 +6,9 @@ from flask import current_app
 from flask_jwt_extended import get_jwt_identity, jwt_required
 from sqlalchemy.exc import SQLAlchemyError
 
-from . import (answer_style, custom_style, db, document_scope, embedding_jobs, generation, memories,
-               conversation, facets, intent, ollama, reasoning, report_scope, semantic)
+from . import (answer_style, citation_review, custom_style, db, document_scope, embedding_jobs, generation, memories,
+               conversation, cross_document, english_brief, excerpts, facets, intent, ollama, reasoning,
+               report_scope, semantic)
 from .openapi import ApiBlueprint
 from .models import Chunk, Document, User
 from .schemas.qa import AnswerSchema, ConversationQuestion
@@ -67,6 +68,26 @@ def scope_current(user_id, query, scope):
         db.session.remove()
 
 
+def _by_document(scope, questions, rows):
+    for key, question in zip(scope.ids, questions, strict=True):
+        yield question, [row for row in rows if row["document_id"] == key]
+
+
+def _cross_answer(scope, questions, selected):
+    """模型只在单一来源内挑选编号。每一项都必须独立通过核验，且只展示原文。"""
+    citations, lines = [], []
+    for question, group in _by_document(scope, questions, selected):
+        report_scope.verify(question, group)
+        refs = intent.direct_sources(question, group)
+        if not refs:
+            raise report_scope.ScopeMismatch("部分子问题缺少直接依据，请核对资料或分开提问")
+        refs = generation._complete(refs, group)
+        line, _ = generation.checked_answer(question, "", refs, rechecked=True)
+        citations.extend(refs)
+        lines.append(line)
+    return "\n".join(lines), citations, "excerpt"
+
+
 def ask(user_id, query, context=None):
     # 每轮只读一次本人已启用的选项，推理期间不持有读取事务。
     preferences = memories.enabled_preferences(user_id)
@@ -98,8 +119,9 @@ def ask(user_id, query, context=None):
                       timing_ms=dict(prepare=round((perf_counter() - start) * 1000, 2), retrieve=0))
     else:
         db.session.remove()
-        calculate = reasoning.operation(reasoning.compact(query))
         listing = facets.plan(scope.topic, scope.titles) if scope.ids else None
+        questions = () if listing else cross_document.subquestions(query, scope)
+        calculate = None if questions else reasoning.operation(reasoning.compact(query))
         result = semantic.search(user_id, query, 16 if calculate else 5, scope=scope,
                                  **({"listing": listing} if listing else {}))
         if calculate and not listing and result["ready"] <= 48:
@@ -145,9 +167,17 @@ def ask(user_id, query, context=None):
     topic = scope.topic if scope.ids else query
     try:
         scope.check(items)
-        eligible = document_scope.guard(topic, items, scoped=bool(scope.ids),
-                                        compare=calculate in ("差值", "相等"))
-        eligible = report_scope.candidates(topic, eligible)
+        if questions:
+            allowed = set()
+            for question, group in _by_document(scope, questions, items):
+                group = document_scope.guard(question, group, scoped=True)
+                allowed.update(r["chunk_id"] for r in report_scope.candidates(question, group))
+            eligible = [r for r in items if r["chunk_id"] in allowed]
+            scope.check(eligible)
+        else:
+            eligible = document_scope.guard(topic, items, scoped=bool(scope.ids),
+                                            compare=calculate in ("差值", "相等"))
+            eligible = report_scope.candidates(topic, eligible)
         if result.get("overflow"):
             raise report_scope.ScopeMismatch("相关条款较多，请限定项目、阶段或资料范围。")
         if query != original and not listing:
@@ -164,7 +194,14 @@ def ask(user_id, query, context=None):
     if not eligible:
         return finish("insufficient", "未找到符合问题限定条件的片段，请补充对应原文或核对资料范围")
 
-    selected, message = generation.context(query, eligible)
+    if questions:
+        # 每份资料独立核对，按每次推理分别计算预算，长段落不挤占另一份的名额。
+        selected = []
+        for question, group in _by_document(scope, questions, eligible):
+            local, _ = generation.context(question, group)
+            selected.extend(local)
+    else:
+        selected, message = generation.context(query, eligible)
     data["context_count"] = len(selected)
     data["candidates"] = eligible
     if parts and len(selected) != len(eligible):
@@ -175,8 +212,12 @@ def ask(user_id, query, context=None):
     start = perf_counter()
     try:
         scope.check(selected)
-        report_scope.verify(topic, selected)
-        if parts:
+        if not questions:
+            report_scope.verify(topic, selected)
+        if questions:
+            cross_document.check_leads(scope, eligible, selected)
+            answer, citations, mode = _cross_answer(scope, questions, selected)
+        elif parts:
             citations = selected
             answer, mode = generation.checked_answer(topic, "", citations, rechecked=True)
             if note:
@@ -185,6 +226,17 @@ def ask(user_id, query, context=None):
             answer, citations, mode = generation.generate(query, selected, message, topic=topic)
         if citations:
             scope.check(citations)
+            if mode in ("excerpt", "generated") and not listing and english_brief.literal(original, citations):
+                answer, mode = generation.checked_answer(topic, "", citations, rechecked=True)
+            elif (mode in ("excerpt", "generated") and (not listing or listing.kind == "其他")
+                    and preferences.get("answer_detail") != "expanded"
+                    and preferences.get("answer_order") != "tasks_first"):
+                answer, citations = citation_review.simplify(query, questions, scope, answer, mode, citations)
+                if not listing and mode == "generated":
+                    citations = excerpts.generated_refs(topic, answer, citations)
+                elif not listing:
+                    answer, citations = excerpts.focus(query, questions, scope, answer, citations)
+                scope.check(citations)
     except report_scope.ScopeMismatch as error:
         status = "needs_review"
         review_message = str(error)
@@ -199,6 +251,9 @@ def ask(user_id, query, context=None):
             answer = answer_style.concise(answer, mode, citations)
             # 只给个性化步骤传已核实的答案。模型返回后再复核资料，推理时不占用数据库连接。
             plan = custom_style.interpret(preferences.get("custom"), query, answer)
+            if not listing:
+                answer, mode = english_brief.present(
+                    query, original, questions, scope, answer, mode, citations, preferences, plan)
     data["timing_ms"]["generate"] = round((perf_counter() - start) * 1000, 2)
 
     prior_rows = [row for turn in previous for row in turn.rows]

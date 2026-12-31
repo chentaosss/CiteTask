@@ -1,4 +1,5 @@
 """按登录身份和当前编码版本检索候选原文。"""
+import re
 from time import perf_counter
 
 from flask import current_app
@@ -6,12 +7,31 @@ from flask_jwt_extended import get_jwt_identity, jwt_required
 from sqlalchemy import func
 from sqlalchemy.exc import SQLAlchemyError
 
-from . import db, document_scope, embedding_jobs, embeddings, hybrid, ollama
+from . import cross_document, db, document_scope, embedding_jobs, embeddings, hybrid, ollama, option_list, tables
 from .openapi import ApiBlueprint
 from .models import Chunk, ChunkEmbedding, Document, User
 from .schemas.qa import SemanticQuery, SemanticResult
 
 semantic = ApiBlueprint("semantic", __name__, url_prefix="/api/search", description="语义检索")
+
+
+def _table_rows(user_id, digest, query, document_id, items):
+    """仅按本人同一文档的当前向量版本核对连续表格或选项清单。"""
+    stmt = embeddings.user_embeddings(user_id, digest).with_only_columns(
+        Document.id.label("document_id"), Document.title.label("document_title"),
+        Chunk.id.label("chunk_id"), Chunk.position, Chunk.content,
+    ).where(Document.id == document_id).order_by(Chunk.position).limit(tables.MAX_ROWS + 1)
+    rows = [dict(r, similarity=0.0) for r in db.session.execute(stmt).mappings()]
+    if option_list.requested(query):
+        # 其它清单还未编码时也不能声称整个文档只有这一张表。
+        count = db.session.scalar(db.select(func.count(Chunk.id)).join(Document)
+                                  .where(Document.user_id == user_id, Document.id == document_id))
+        proof = option_list.locate(rows) if len(rows) == count <= tables.MAX_ROWS else []
+        return proof or [dict(r, _wrong_table=True) for r in items]
+    proof = tables.locate(query, rows) if len(rows) <= tables.MAX_ROWS else []
+    if not proof:
+        return [dict(r, _wrong_table=True) for r in items]
+    return [dict(r, _table_size=len(proof)) for r in proof]
 
 
 def _ranked(user_id, digest, vector):
@@ -26,13 +46,7 @@ def _ranked(user_id, digest, vector):
 
 def nearest_statement(user_id, digest, vector, top_k, *, exact=False):
     base, distance = _ranked(user_id, digest, vector)
-    if exact:
-        # 按计算后的相似度排序，遍历本人当前版本的全部候选，绕开近似索引。
-        return base.order_by((1.0 - distance).desc(), Chunk.id).limit(top_k)
-
-    # 内层直接按 <=> 升序，允许 PostgreSQL 选用 HNSW。外层对边界同分项按 ID 取舍。
-    nearest = base.order_by(distance).fetch(top_k, with_ties=True).subquery()
-    return db.select(nearest).order_by(nearest.c.similarity.desc(), nearest.c.chunk_id).limit(top_k)
+    return embeddings.nearest(base, distance, top_k, exact=exact)
 
 
 def retrieve(user_id, digest, vector, top_k, ready):
@@ -72,7 +86,7 @@ def search(user_id: int, query: str, top_k: int, *, scope=None, listing=None):
     ready, total = embedding_jobs.coverage(user_id, digest)
     db.session.remove()
     items = []
-    # 小库沿用低延迟路径。大库另取词法候选及连续片段，公开的纯向量接口不变。
+    # 大库和独立跨文档小问另取词法候选及连续片段。其他小库请求沿用低延迟路径。
     overflow = False
     if ready and listing and scope.ids and listing.signal:
         # 按文档和类别补齐分散条款。只查询当前账号、当前模型已就绪的向量行。
@@ -89,9 +103,9 @@ def search(user_id: int, query: str, top_k: int, *, scope=None, listing=None):
         dense = scoped_retrieve(user_id, digest, vector, scope, max(top_k, 3 * len(scope.ids)))
         seen = {r["chunk_id"] for r in items}
         items.extend(r for r in dense if r["chunk_id"] not in seen)
-    elif scope is not None and ready > 48:
+    elif scope is not None and ready and (ready > 48 or cross_document.subquestions(query, scope)):
         encoded = perf_counter()
-        items = hybrid.retrieve(_ranked, user_id, digest, query, scope)
+        items = hybrid.retrieve(_ranked, user_id, digest, query, scope, ready=ready)
     elif ready:
         vector, = ollama.embed([query], digest)
         encoded = perf_counter()
@@ -101,6 +115,9 @@ def search(user_id: int, query: str, top_k: int, *, scope=None, listing=None):
             items = retrieve(user_id, digest, vector, top_k, ready)
     else:
         encoded = perf_counter()
+    if (scope and len(scope.ids) == 1 and items and not listing
+            and (tables.requested(document_scope.compact(scope.topic)) or option_list.requested(scope.topic))):
+        items = _table_rows(user_id, digest, scope.topic, scope.ids[0], items)
     return {
         **({"overflow": True} if overflow else {}),
         "top_k": top_k, "ready": ready, "total": total, "items": items,

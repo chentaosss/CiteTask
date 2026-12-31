@@ -1,0 +1,12 @@
+{
+  "server_version": "18.7",
+  "shared_buffers": "128MB",
+  "work_mem": "4MB",
+  "maintenance_work_mem": "768MB",
+  "max_parallel_workers_per_gather": "0",
+  "max_parallel_maintenance_workers": "0",
+  "jit": "off",
+  "random_page_cost": "4",
+  "effective_cache_size": "4GB",
+  "vector": "1.0.0"
+}

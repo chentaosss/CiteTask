@@ -1,0 +1,302 @@
+{
+  "start": "2026-12-31T22:46:01+08:00",
+  "code": {
+    "answer_style.py": "584058b44eae3981344e1a2a42326780e7e2c7ab73c0908b30ab0058816032c8",
+    "auth.py": "0462da902f7387804f9e31cde14abdc72d7a5d8a4f724602baf1b0468abd0a34",
+    "commands.py": "d2ea8b62a9efde18f0d5283519f63761ec79b0e84bdb4b53553e14608428fef5",
+    "config.py": "4a79525c4b6474d9dde04fb6c20c01f58a4a4088c695cd488d319d90205e3334",
+    "conversation.py": "5df14ddbea69095c161527e17a896bab7998c84fe33cb5692f0ce886ea685a2e",
+    "cross_document.py": "ee812988a886f394c87525985ff851ccf5907435a080e1c79d26b414ca133d5c",
+    "custom_style.py": "fbabd1c24a5015fccea920cabda3295de6f7e73ca0a0bed1aa48486e698c6712",
+    "demo.py": "8576af7524d40f022e9cf22aaf5734472d4c71c98b8883cb98afe2e965d52b98",
+    "documents.py": "a6653b8753e4114d0aea35b7464ee8c64ec86eea7082e5a0d3497c93cf7316ee",
+    "document_scope.py": "a8af28d5492d132f015b6666357334f63f1baae4480d36c90b086aa79c67721d",
+    "embeddings.py": "ed6d7620477db114656ed1598bf5a3ad48844aebf998f546235305f416ab2117",
+    "embedding_jobs.py": "4f0075259da6b87285bc5c44baaecaec05c8cdd8b121ee7f488918283a87eeae",
+    "english_brief.py": "bcecee0c865e11397618f8a50e9c081a951ecb7a6fe6515f8a6a21e374b0d033",
+    "errors.py": "c3347dfdf404cfb829cf45e130dadc24a03c434181f828a282307bdc15d4071c",
+    "evidence.py": "ce059290b21c1168cb687e1c287eb90e7b955200ad70c2ecaa98bf055e225405",
+    "excerpts.py": "6f748edec0e476686687ab62e4c23a309da6228e7d2af71a8cebd9454fe09332",
+    "facets.py": "252a276a7fd6f71fbdce25cce25de0d4ee2ef70881d2832c28cbb41a791f1fdb",
+    "generation.py": "7d55d6b7a171430d86fe249e7b2f70d458e08ec00de128159c95bc4214b7835b",
+    "hybrid.py": "af975edde76ebb6e3f1422e952ba3ea1bb01b8e4b6a17fcc91b9f035ea7369ed",
+    "intent.py": "585d725a65207c927637603ba2464abc4983e4d6bbaa97205ed699087040819b",
+    "memories.py": "93998d458ca42fa662d1d0654a42ce3e94cf9e7f9c776b12561e4b259e56ce46",
+    "memory_api.py": "7c32edee742fb48e1ee2a2b42a326ffb713146cd24bbef1a9a2be7de9910dcb6",
+    "memory_suggestions.py": "b892c5282ea56e6e9eb373b32c4d49295dae2c22d7ec9e4858e75759711ce823",
+    "models.py": "7fd411173d7c53ead8f42e91bad253b29dba0bb60b7144867a6c7ba66aecbe02",
+    "ollama.py": "666050c639531b954a0487461bcb504633ed783a09dae7e4216ca28a6c335e9f",
+    "openapi.py": "9fb3a2c83b1bb23f76c3392110ec6d59f5496b5edb66df496894db132a2d9e00",
+    "quantities.py": "89dc2f976238a99975c05243cffb7ce9d45a5d0b7211d72b579b4cb4fdb00272",
+    "rag.py": "7006be30c2a33050993ef6b9a17585d7f2883d02586b1c8621df6400eccd2637",
+    "reading.py": "c82c167ca6dad64ae58f484e5d9a270b8d18fa2afc94be78fadb27deeaebd650",
+    "reasoning.py": "9648c448bdadbc396c432b9ab65a6ba71c37d41ec6aa37df36643ea72216a0eb",
+    "references.py": "2cb579c5c7bbd66faf72e61b134192cbc8fd20816122a8f9fed8244ec26fe441",
+    "report_scope.py": "ec0478080557919c01bb8aed8651cd5accb578f1b20e6a6222113844daee0ef7",
+    "semantic.py": "c62d2ca18beb2a61c9265862744dbc25d683bf23107f4758285edc75c4fb97c2",
+    "tables.py": "e055cae55c78c122f9e660dde7bb579cad64731551924e65bac9c08d69455306",
+    "tasks.py": "c58060a240b354e02e5fa6ae27c1f5056dad7497db4b6a8888c4616b16bd383f",
+    "__init__.py": "bd78c69fefe7b4aabf027ff5830b8a1a27f8ba282c17dbd73b23ddfe2bb80265"
+  },
+  "holdout_sha256": "d9b2d1be36b6ce4e688898982f34db2c557f08e0befcdb66044ee487f4a59587",
+  "run": "NewDocs7Fix89664d604303e4ab98f92bcf12e812138",
+  "models": {
+    "qwen3-embedding:0.6b": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+    "qwen3:4b-instruct-2507-q4_K_M": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "version": "0.40.25"
+  },
+  "main": {
+    "start": "2026-12-31T22:46:08+08:00",
+    "pg": "18.7",
+    "vector": "1.0.0",
+    "imports": [
+      {
+        "key": "I4",
+        "http": 201,
+        "chars": 3508,
+        "chunks": 85,
+        "save_read_ms": 15.94
+      },
+      {
+        "key": "I5",
+        "http": 201,
+        "chars": 3458,
+        "chunks": 85,
+        "save_read_ms": 10.36
+      },
+      {
+        "key": "G4",
+        "http": 201,
+        "chars": 2923,
+        "chunks": 68,
+        "save_read_ms": 10.53
+      },
+      {
+        "key": "G5",
+        "http": 201,
+        "chars": 2915,
+        "chunks": 68,
+        "save_read_ms": 9.22
+      },
+      {
+        "key": "M4",
+        "http": 201,
+        "chars": 4476,
+        "chunks": 103,
+        "save_read_ms": 11.81
+      },
+      {
+        "key": "M5",
+        "http": 201,
+        "chars": 4374,
+        "chunks": 102,
+        "save_read_ms": 10.83
+      },
+      {
+        "key": "C4",
+        "http": 201,
+        "chars": 1704,
+        "chunks": 49,
+        "save_read_ms": 8.14
+      },
+      {
+        "key": "C5",
+        "http": 201,
+        "chars": 1709,
+        "chunks": 51,
+        "save_read_ms": 7.49
+      },
+      {
+        "key": "P6",
+        "http": 201,
+        "chars": 27030,
+        "chunks": 142,
+        "save_read_ms": 13.01
+      },
+      {
+        "key": "P7",
+        "http": 201,
+        "chars": 28341,
+        "chunks": 148,
+        "save_read_ms": 13.97
+      },
+      {
+        "key": "P8",
+        "http": 201,
+        "chars": 29342,
+        "chunks": 151,
+        "save_read_ms": 13.82
+      },
+      {
+        "key": "T",
+        "http": 201,
+        "chars": 4861,
+        "chunks": 32,
+        "save_read_ms": 7.33
+      },
+      {
+        "key": "V",
+        "http": 201,
+        "chars": 13574,
+        "chunks": 57,
+        "save_read_ms": 8.29
+      },
+      {
+        "key": "A",
+        "http": 201,
+        "chars": 9320,
+        "chunks": 44,
+        "save_read_ms": 8.29
+      },
+      {
+        "key": "L",
+        "http": 201,
+        "chars": 2887,
+        "chunks": 23,
+        "save_read_ms": 5.96
+      },
+      {
+        "key": "N",
+        "http": 201,
+        "chars": 6579,
+        "chunks": 30,
+        "save_read_ms": 6.7
+      },
+      {
+        "key": "E",
+        "http": 201,
+        "chars": 14204,
+        "chunks": 68,
+        "save_read_ms": 10.08
+      },
+      {
+        "key": "U",
+        "http": 201,
+        "chars": 1233,
+        "chunks": 23,
+        "save_read_ms": 6.83
+      }
+    ],
+    "embed_ms": 26822.7,
+    "ready": 1329,
+    "total": 1329,
+    "saved": 1329,
+    "stale": 0,
+    "rejected": 0,
+    "end": "2026-12-31T22:49:25+08:00"
+  },
+  "blind": {
+    "start": "2026-12-31T22:49:29+08:00",
+    "pg": "18.7",
+    "vector": "1.0.0",
+    "imports": [
+      {
+        "key": "H3",
+        "http": 201,
+        "chars": 500,
+        "chunks": 13,
+        "save_read_ms": 9.91
+      },
+      {
+        "key": "H4",
+        "http": 201,
+        "chars": 548,
+        "chunks": 14,
+        "save_read_ms": 5.63
+      },
+      {
+        "key": "H5",
+        "http": 201,
+        "chars": 692,
+        "chunks": 15,
+        "save_read_ms": 5.07
+      },
+      {
+        "key": "H6",
+        "http": 201,
+        "chars": 524,
+        "chunks": 12,
+        "save_read_ms": 6.18
+      },
+      {
+        "key": "D0",
+        "http": 201,
+        "chars": 4587,
+        "chunks": 42,
+        "save_read_ms": 7.84
+      },
+      {
+        "key": "D1",
+        "http": 201,
+        "chars": 8211,
+        "chunks": 58,
+        "save_read_ms": 10.61
+      },
+      {
+        "key": "D2",
+        "http": 201,
+        "chars": 18428,
+        "chunks": 177,
+        "save_read_ms": 18.08
+      },
+      {
+        "key": "D3",
+        "http": 201,
+        "chars": 11764,
+        "chunks": 112,
+        "save_read_ms": 14.75
+      }
+    ],
+    "embed_ms": 7893.7,
+    "ready": 443,
+    "total": 443,
+    "saved": 443,
+    "stale": 0,
+    "rejected": 0,
+    "end": "2026-12-31T22:50:58+08:00"
+  },
+  "holdout": {
+    "start": "2026-12-31T22:51:01+08:00",
+    "pg": "18.7",
+    "vector": "1.0.0",
+    "imports": [
+      {
+        "key": "a",
+        "http": 201,
+        "chars": 42,
+        "chunks": 2,
+        "save_read_ms": 7.99
+      },
+      {
+        "key": "b",
+        "http": 201,
+        "chars": 42,
+        "chunks": 2,
+        "save_read_ms": 4.32
+      },
+      {
+        "key": "c",
+        "http": 201,
+        "chars": 24,
+        "chunks": 1,
+        "save_read_ms": 4.18
+      },
+      {
+        "key": "d",
+        "http": 201,
+        "chars": 24,
+        "chunks": 1,
+        "save_read_ms": 3.43
+      }
+    ],
+    "embed_ms": 340.65,
+    "ready": 6,
+    "total": 6,
+    "saved": 6,
+    "stale": 0,
+    "rejected": 0,
+    "end": "2026-12-31T22:51:08+08:00"
+  },
+  "end": "2026-12-31T22:51:08+08:00",
+  "verified": true
+}

@@ -1,0 +1,129 @@
+--- a/backend/app/embeddings.py
++++ b/backend/app/embeddings.py
+@@ -61,3 +61,14 @@
+                ChunkEmbedding.model_digest == model_digest,
+                ChunkEmbedding.input_version == INPUT_VERSION)
+     )
++
++
++def nearest(base, distance, limit, *, exact=False):
++    """在已经限定归属和版本的查询内取近邻，保持两种路径的同分顺序一致。"""
++    if exact:
++        return base.order_by((1.0 - distance).desc(), Chunk.id).limit(limit)
++    # 内层必须直接按距离升序才能利用 HNSW，外层再按 ID 截断边界同分项。
++    candidates = base.order_by(distance).fetch(limit, with_ties=True).subquery()
++    return db.select(candidates).order_by(
++        candidates.c.similarity.desc(), candidates.c.chunk_id
++    ).limit(limit)
+--- a/backend/app/hybrid.py
++++ b/backend/app/hybrid.py
+@@ -2,11 +2,18 @@
+ import re
+ from collections import defaultdict
+ 
+-from sqlalchemy import func, tuple_
++from sqlalchemy import func, text, tuple_
+ 
+-from . import db, document_scope, intent, ollama
++from . import db, document_scope, embeddings, intent, ollama
+ from .document_scope import compact
+ from .models import Chunk, Document
++
++
++DENSE_LIMIT = 24
++# 保守边界，详见 docs/hnsw-round1。中小语料的精确检索避免跨文档近邻丢失。
++MIN_INDEX_ROWS = 8192
++MIN_INDEX_SHARE = 1 / 6
++EF_SEARCH = 240
+ 
+ 
+ def topics(query, scope):
+@@ -32,10 +39,37 @@
+     return list(dict.fromkeys(words + document_scope.keywords(text)))[:20]
+ 
+ 
+-def _views(base, distance, terms):
++def _allow_index(ready, scoped):
++    """小库、指定资料、过滤比例过高或没有统计信息时，保留精确路径。"""
++    if scoped or ready < MIN_INDEX_ROWS:
++        return False
++    # 复用 coverage 的本人就绪数。全表估算只参与选路，不作为权限或补查依据。
++    estimate = db.session.scalar(text(
++        "SELECT reltuples FROM pg_catalog.pg_class WHERE oid = 'chunk_embeddings'::regclass"
++    ))
++    return bool(estimate and estimate > 0 and ready >= estimate * MIN_INDEX_SHARE)
++
++
++def _dense(base, distance, use_index):
++    if use_index:
++        # 仅限本次读取事务，保留管理员配置的更高搜索宽度。不强制优化器选图。
++        db.session.execute(text("""
++            SELECT set_config('hnsw.ef_search',
++                greatest(nullif(current_setting('hnsw.ef_search', true), '')::int, :ef)::text,
++                true)
++        """), {"ef": EF_SEARCH})
++        stmt = embeddings.nearest(base, distance, DENSE_LIMIT)
++        rows = db.session.execute(stmt).mappings().all()
++        if len(rows) == DENSE_LIMIT:
++            return rows
++        # 只有本人就绪数远大于 K 的全库请求能到这里。过滤后不足时按原范围重算一次。
++    stmt = embeddings.nearest(base, distance, DENSE_LIMIT, exact=True)
++    return list(db.session.execute(stmt).mappings())
++
++
++def _views(base, distance, terms, *, use_index=False):
+     # 独立保留两路候选，避免向量前 K 中没有精确标识符时无法补救。
+-    dense = base.order_by((1.0 - distance).desc(), Chunk.id).limit(24)
+-    rows = [dict(row) for row in db.session.execute(dense).mappings()]
++    rows = [dict(row) for row in _dense(base, distance, use_index)]
+     if not terms:
+         return rows, []
+     body = func.lower(func.replace(Chunk.content, " ", ""))
+@@ -95,18 +129,19 @@
+     return [rows[k] for k in sorted(scores,key=lambda k:(-scores[k],k))]
+ 
+ 
+-def retrieve(ranked, user_id, digest, query, scope):
++def retrieve(ranked, user_id, digest, query, scope, *, ready=0):
+     prompts, split = topics(query, scope)
+     # 大库对不同子问题批量编码。原问保留完整命名和限定。
+     texts = list(dict.fromkeys([query, *prompts] if split else [query]))
+     vectors = dict(zip(texts, ollama.embed(texts,digest), strict=True))
++    use_index = _allow_index(ready, bool(scope.ids))
+     groups = []
+     for key, topic in zip(scope.ids or (None,), prompts, strict=True):
+         base, distance = ranked(user_id,digest,vectors[topic if split else query])
+         if key is not None:
+             base = base.where(Document.id == key)
+         terms = _terms(topic)
+-        dense, sparse = _views(base,distance,terms)
++        dense, sparse = _views(base,distance,terms,use_index=use_index)
+         nearby = set()
+         for row in dense[:8]+sparse[:6]:
+             radius = 14 if re.search(r"扣分|计0分|清零|酌情扣|扣除",row["content"]) else 1
+--- a/backend/app/semantic.py
++++ b/backend/app/semantic.py
+@@ -26,13 +26,7 @@
+ 
+ def nearest_statement(user_id, digest, vector, top_k, *, exact=False):
+     base, distance = _ranked(user_id, digest, vector)
+-    if exact:
+-        # 按计算后的相似度排序，遍历本人当前版本的全部候选，绕开近似索引。
+-        return base.order_by((1.0 - distance).desc(), Chunk.id).limit(top_k)
+-
+-    # 内层直接按 <=> 升序，允许 PostgreSQL 选用 HNSW。外层对边界同分项按 ID 取舍。
+-    nearest = base.order_by(distance).fetch(top_k, with_ties=True).subquery()
+-    return db.select(nearest).order_by(nearest.c.similarity.desc(), nearest.c.chunk_id).limit(top_k)
++    return embeddings.nearest(base, distance, top_k, exact=exact)
+ 
+ 
+ def retrieve(user_id, digest, vector, top_k, ready):
+@@ -91,7 +85,7 @@
+         items.extend(r for r in dense if r["chunk_id"] not in seen)
+     elif scope is not None and ready > 48:
+         encoded = perf_counter()
+-        items = hybrid.retrieve(_ranked, user_id, digest, query, scope)
++        items = hybrid.retrieve(_ranked, user_id, digest, query, scope, ready=ready)
+     elif ready:
+         vector, = ollama.embed([query], digest)
+         encoded = perf_counter()

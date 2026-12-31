@@ -61,3 +61,14 @@ def user_embeddings(user_id: int, model_digest: str):
                ChunkEmbedding.model_digest == model_digest,
                ChunkEmbedding.input_version == INPUT_VERSION)
     )
+
+
+def nearest(base, distance, limit, *, exact=False):
+    """在已经限定归属和版本的查询内取近邻，保持两种路径的同分顺序一致。"""
+    if exact:
+        return base.order_by((1.0 - distance).desc(), Chunk.id).limit(limit)
+    # 内层必须直接按距离升序才能利用 HNSW，外层再按 ID 截断边界同分项。
+    candidates = base.order_by(distance).fetch(limit, with_ties=True).subquery()
+    return db.select(candidates).order_by(
+        candidates.c.similarity.desc(), candidates.c.chunk_id
+    ).limit(limit)

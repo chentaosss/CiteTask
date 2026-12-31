@@ -363,6 +363,48 @@ def resolve(query, history, titles, pending=""):
     if not history or _SWITCH.match(text) or (not names and _independent_listing(text)):
         return _bind_titles(query, names), history
     last = history[-1]
+    if not names and not pending and len(last.titles) == 1:
+        prior = re.sub(r"^.*?》[，,]?", "", last.question)
+        # 仅在上轮有明确计量单位和单一指标时继承。
+        count = re.fullmatch(r"(?:全国)?([\u4e00-\u9fff]{2,8}?)(总量|人数|数量)(?:是|为)?多少(万?人|万?户|万?件)[?？]?", prior)
+        group = re.fullmatch(r"(?:其中|那)?([\u4e00-\u9fff]{2,8}?)的?呢\??", text)
+        ratio = re.fullmatch(r"(?:这批(.{1,8}?)的?人里|其中|这部分人中)([^，,、和与?]{2,14})(占比|比例|比重)(?:是|为)?多少\??", text)
+        if count and ratio:
+            if ratio[1] and ratio[1] not in count[1]:
+                raise ScopeMismatch(AMBIGUOUS)
+            return f"《{last.titles[0]}》，{count[1]}中{ratio[2]}{ratio[3]}多少？", history
+        level = re.fullmatch(r"([^，,、和与?？]{2,12}级别)(?:从几到几|范围是多少)[?？]?", prior)
+        if level and re.fullmatch(r"其中.{2,16}哪一?级\??", text):
+            return f"《{last.titles[0]}》，{level[1]}中{text[2:]}", history
+        delta = re.fullmatch(r"(?:这|那)(?:个|一)?(?:比例|比重|占比)(比(?:上年|去年|上月|上期).{0,8}个百分点)\??", text)
+        if delta:
+            metric = re.fullmatch(r"([^，,、和与?？]{2,32}(?:占比|比例|比重))(?:是|为)?多少[?？]?", prior)
+            if not metric:
+                raise ScopeMismatch(AMBIGUOUS)
+            return f"《{last.titles[0]}》，{metric[1]}{delta[1]}？", history
+        if re.fullmatch(r"那?(?:前后|假期前后)?各?哪(?:几|两)?天(?:补班|上班)\??", text):
+            events = re.findall(r"[\u4e00-\u9fff]{2,5}节|元旦", prior)
+            if len(events) == 1 and any(events[0] in r["content"] for r in last.rows):
+                return f"《{last.titles[0]}》，{events[0]}前后哪天上班？", history
+        if count and group and not re.search(r"多少|哪个|什么|怎么|时间|地点", group[1]):
+            noun = re.sub(r"^(?:本地|外出|城镇|农村)", "", count[1])
+            name = group[1] if group[1].endswith(noun) else group[1] + noun
+            return f"《{last.titles[0]}》，{name}{count[2]}是多少{count[3]}？", history
+        field = re.fullmatch(r"(?:那)?([^，,、和与？?]{2,24}?)(?:是|为)?多少(?:元|万人|户|吨|公斤)[?？]?", prior)
+        follow = re.fullmatch(r"(?:这|那)(?:一?项|个指标)(增长|下降|占.+?)(?:了)?多少\??", text)
+        if field and follow:
+            return f"《{last.titles[0]}》，{field[1]}{follow[1]}多少？", history
+    # 单一行政区替换，只有上一问明确给出指标时才沿用其单位。
+    switch = re.fullmatch(r"(?:那|换成|那么)?([\u4e00-\u9fff]{2,5}(?:省|市|自治区))呢[?。]?", text)
+    if switch and not names and not pending and len(last.titles) == 1:
+        prior = document_scope.compact(last.question)
+        areas = list(document_scope._AREA.finditer(prior))
+        if len(areas) == 1 and re.search("多少|几[万亿]|占比", prior):
+            start, end = areas[0].span(1)
+            revised = prior[:start] + switch[1] + prior[end:]
+            if "《" not in revised:
+                revised = f"《{last.titles[0]}》，" + revised
+            return revised, history
     if pending and not names and _attribute_only(text) and pending["title"] in [t for _, t in titles]:
         return _follow_topic(text, last, [references.Subject(pending["title"])]), history
     pending = pending["topic"] if pending else ""

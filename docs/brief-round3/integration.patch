@@ -1,0 +1,36 @@
+--- a/backend/app/answer_style.py
++++ b/backend/app/answer_style.py
+@@ -44,7 +44,10 @@
+     order = preferences.get("answer_order")
+     # 单条摘录的出处已在下方按钮中，简明模式或结论优先时不在句首重复。
+     if mode == "excerpt" and len(citations) == 1 and (detail == "brief" or order == "conclusion_first"):
+-        answer = citations[0]["content"]
++        # 只移除真实题名，保留已经筛出的原句。旧版没有题名的展示内容仍按原规则处理。
++        prefix = f"《{citations[0]['document_title']}》"
++        excerpt = answer.removeprefix(prefix)
++        answer = excerpt if excerpt and excerpt in citations[0]["content"] else citations[0]["content"]
+     if order == "conclusion_first":
+         applied["answer_order"] = order
+         answer = "结论\n" + answer
+--- a/backend/app/rag.py
++++ b/backend/app/rag.py
+@@ -7,7 +7,7 @@
+ from sqlalchemy.exc import SQLAlchemyError
+ 
+ from . import (answer_style, custom_style, db, document_scope, embedding_jobs, generation, memories,
+-               conversation, cross_document, facets, intent, ollama, reasoning, report_scope, semantic)
++               conversation, cross_document, excerpts, facets, intent, ollama, reasoning, report_scope, semantic)
+ from .openapi import ApiBlueprint
+ from .models import Chunk, Document, User
+ from .schemas.qa import AnswerSchema, ConversationQuestion
+@@ -225,6 +225,10 @@
+             answer, citations, mode = generation.generate(query, selected, message, topic=topic)
+         if citations:
+             scope.check(citations)
++            if (mode == "excerpt" and not listing and preferences.get("answer_detail") != "expanded"
++                    and preferences.get("answer_order") != "tasks_first"):
++                answer, citations = excerpts.focus(query, questions, scope, answer, citations)
++                scope.check(citations)
+     except report_scope.ScopeMismatch as error:
+         status = "needs_review"
+         review_message = str(error)

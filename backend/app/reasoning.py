@@ -21,7 +21,7 @@ _OP = "|".join(sorted(_OPERATORS, key=len, reverse=True))
 _LIMIT = re.compile(rf"(?P<op>{_OP})?(?:为|是)?{NUMBER}(?P<suffix>及以下|及以上|以下|以上|以内|之内)?")
 _SUM = re.compile(r"合计|总计|合起来|加起来|相加|总共|一共|加在一起|加上|之和|共需|共要|合共|总(?:距离|长度|里程|时长|重量|容量|价|费用)")
 _DIFF = re.compile(r"相差|差距|差额|差值|相隔|间隔|隔了|隔多久|差了|差(?:是|为)?(?:几|多少|多久)|之差|"
-                   r"(?<![最至时重长])(?:早|晚|贵|便宜|快|慢|长|短|重|轻|远|近|节省|节约|省|多|少)(?:拿|花|用|付|走|等)?了?(?:多少|多久|几)|"
+                   r"(?<![最至时重长增])(?:早|晚|贵|便宜|快|慢|长|短|(?<![查去])重|轻|远|近|节省|节约|省|多|少)(?:拿|花|用|付|走|等)?了?(?:多少|多久|几)|"
                    r"(?:从|之间).{1,65}(?:经过|过去|多久|多少分钟|几小时)")
 _RELATIVE = re.compile(r"比.{1,35}(?:提前|推迟|延后|延迟|晚|早)(?:了)?(?:多少|多久|几)")
 _EQUAL = re.compile(r"(?:一样|相同|相等|一致|等长|等价|同样多|同样长)")
@@ -77,6 +77,8 @@ def operation(text):
         return "筛选"
     if _DIFF.search(text) or _RELATIVE.search(text):
         return "差值"
+    if re.search(r"由哪.{1,12}相加|哪.{1,12}之和", text):
+        return None
     if _SUM.search(text):
         return "合计"
     if _CONVERT.search(text):

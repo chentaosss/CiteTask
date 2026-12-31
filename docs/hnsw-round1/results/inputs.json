@@ -1,0 +1,51 @@
+{
+  "models": {
+    "qwen3-embedding:0.6b": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+    "qwen3:4b-instruct-2507-q4_K_M": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "version": "0.40.25"
+  },
+  "parts": "92631c39a67db9c6afbd190bfe77af693b5e33ad81e5ca5fead206ef3c16c264",
+  "cases": "62fe55181712ca913bbe9c33544321b000aa796a64cae1b6c6d8852c90316b97",
+  "imports": "69b52e5a161b90caa7346ee6fa640a90520e7b8532090dff1ddb7d337813e945",
+  "protocol": "bb04ebd83df0aae952993d6b7647743421cebaf34d987ef6da6f28d02008f222",
+  "files": {
+    "queries.bin": "1748433e2b4a6f6a6cc94a0c7d89a37d8d7f1479de7ac22da4d33869ee769b69",
+    "corpus.bin": "f8ef297f99eaed493fcd830e300d378bd08520949152f5d28b658362d61e874d"
+  },
+  "sample": [
+    "A01",
+    "A04",
+    "A10",
+    "A24",
+    "B01",
+    "B06",
+    "B13",
+    "B18",
+    "C02",
+    "C06",
+    "C19",
+    "C23",
+    "D05",
+    "D10",
+    "D13",
+    "D15",
+    "E01",
+    "E09",
+    "E15",
+    "E19",
+    "G01",
+    "G05",
+    "G10",
+    "G13",
+    "F01",
+    "F02",
+    "F03",
+    "F04"
+  ],
+  "source": {
+    "backend/app/embeddings.py": "ed6d7620477db114656ed1598bf5a3ad48844aebf998f546235305f416ab2117",
+    "backend/app/hybrid.py": "1bf228c14f0768bbd3ca293d209395e767e0824b898676a40a8102a54549f04d",
+    "backend/app/semantic.py": "bd26b5169909c44bd499088e8b40ffc026f10eefd9e049f3926a4f81eb769c47",
+    "backend/tests/test_semantic.py": "dc78644a9ae09748265cb5697edf4d965e84b95edb505028633736b0526e6ee8"
+  }
+}

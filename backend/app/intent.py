@@ -39,11 +39,31 @@ _SCOPE_SIGNAL = re.compile(
 )
 
 
-def rank_passages(topic, group):
+def english_query(topic):
+    """生成英文检索短语，不允许模型改变来源或引入新数值。失败时沿用原检索。"""
+    prompt = ("把中文问题译成简短的英文检索问句，保留技术术语、否定、单位和上下限方向。"
+              "另列出所问对象在英文技术文档中常见的同义词或缩写。不要回答或添加事实。")
+    data = _infer(prompt, [], {"问题":topic}, {"英文":{"type":"string"},
+                  "同义词":{"type":"array","items":{"type":"string"},"maxItems":4}})
+    result = data and data["英文"]
+    if (isinstance(result, str) and 3 <= len(result) <= 300 and result.isascii()
+            and re.search("[a-zA-Z]", result)
+            and re.findall(r"\d+", result) == re.findall(r"\d+", topic)):
+        synonyms = data["同义词"]
+        if isinstance(synonyms, list):
+            words = [s for s in synonyms[:4] if isinstance(s, str) and re.fullmatch("[A-Za-z -]{2,40}", s)]
+            return " ".join([result, *words])
+        return result
+    return None
+
+
+def rank_passages(topic, group, *, focused=False, evidence_only=False):
+    """只要直接命中时，空选择或无效结果必须可与原顺序区分。"""
     passages = []
     for row in group[:14]:
         text = row["content"]
-        sample = text if len(text) <= 125 else text[:82] + "…" + text[-40:]
+        head = 155 if focused else 82
+        sample = text if len(text) <= head + 43 else text[:head] + "…" + text[-40:]
         if sum(len(p[1].encode()) for p in passages) + len(sample.encode()) > 2580:
             break
         passages.append([len(passages)+1, sample])
@@ -52,15 +72,29 @@ def rank_passages(topic, group):
               "目标是检索，允许英文原文。不要补全未出现的事实。按相关性从高到低，最多三项；没有则为空。")
     result = _infer(prompt, [], {"问题":topic,"文档":group[0]["document_title"],"段落":passages}, {
         "编号":{"type":"array","items":{"type":"integer","minimum":1,"maximum":len(passages)},"maxItems":3}})
+    fallback = [] if evidence_only else group
     if result is None:
-        return group
+        return fallback
     try:
         selected = _indices(result,group[:len(passages)])
     except ScopeMismatch:
-        return group
+        return fallback
     if len(selected) > 3:
-        return group
+        return fallback
+    if evidence_only:
+        return selected
     return selected + [row for row in group if row not in selected]
+
+
+def covering_source(question, answer, rows):
+    """只核对已经生成的答案，不改写内容。无法单独证明每项事实时返回空。"""
+    prompt = ("检查是否有一段原文能独立证明回答中的所有事实，包括主体、动作、对象、条件及每个列举项。"
+              "允许中英文同义表达。不得用问题本身或其他段落补充证据。仅提及相关术语不算证明。"
+              "若需要合并段落、证据不确定或有矛盾，返回0，否则返回最直接的一段的编号。")
+    data = {"问题": question, "回答": answer, "原文": [[i, r["content"]] for i, r in enumerate(rows, 1)]}
+    result = _infer(prompt, [], data, {"编号": {"type": "integer", "minimum": 0, "maximum": len(rows)}})
+    index = result and result["编号"]
+    return rows[index-1] if type(index) is int and 1 <= index <= len(rows) else None
 
 
 def lookup(query, operation):
@@ -125,6 +159,34 @@ def _indices(row, rows):
             or len(set(ids)) != len(ids)):
         raise ScopeMismatch("无法确认依据，请核对候选原文")
     return [rows[i-1] for i in ids]
+
+
+def direct_sources(question, rows):
+    """针对已按来源隔离的独立小问核对完整原文，只允许返回组内编号。"""
+    prompt = ("逐段核对原文，选出能直接回答问题的最少依据，通常只需一段。"
+              "允许同义表达、英文、表格和代码。须同时对应所问对象和具体属性，"
+              "只有标题、相关术语或其他对象的数值都不算。没有明确答案或有小问缺失时返回空数组。")
+    examples = [
+        ({"问题": "入场最晚几点", "证据": [[1, "须知", "入场前登记。"], [2, "须知", "18点停止入场。"]]},
+         {"回答": "18点停止入场", "编号": [2]}),
+        ({"问题": "入场票多少钱", "证据": [[1, "须知", "停车10元。"]]},
+         {"回答": "未说明票价", "编号": []}),
+    ]
+    # 独立小问不再指向多个对象。保留同一问内的并列主语。
+    if not re.search(r"与|和|及|、|两|各自", question):
+        question = re.sub(r"各(?=是什么$)", "", question)
+    # 核对函数命名时也要识别调用签名中的名字，不能只找“命名要求”字样。
+    question = re.sub(r"(函数|方法)的?命名要求是什么$", r"\1的名称是什么", question)
+    data = {"问题": question, "资料": rows[0]["document_title"],
+            "证据": [[n, r["content"]] for n, r in enumerate(rows, 1)]}
+    result = _infer(prompt, examples, data, {
+        "回答": {"type": "string"},
+        "编号": {"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": len(rows)}}})
+    refs = _indices(result, rows)
+    if refs and (not isinstance(result["回答"], str) or not result["回答"].strip()
+                 or re.match(r"^(?:资料|原文|文中)?未(?:说明|提及|提供)", result["回答"].strip())):
+        raise ScopeMismatch("缺少分项核对结果，请核对候选原文")
+    return refs
 
 
 def review(query, rows):
@@ -291,6 +353,8 @@ def comparison(query, names, values):
 
 def compare(query, rows):
     """模型选择同一属性的两条原文并摘录对象，数值和大小关系由程序复算。"""
+    if re.search(r"(?:啥|哪(?:个|种|一)?)(?:选项|开关|参数|命令|标志|模式|级别|一级)", query) and not re.search(r"哪个(?:更|先)|谁|两者|相差", query):
+        return None
     if not _CHOICE.search(query):
         return None
     # 分别查询地点、类型等事实时，候选中的其他数值不能把问题变成排序题。

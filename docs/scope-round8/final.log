@@ -1,0 +1,62 @@
+D0 网页外壳有变化，正文摘要一致
+D1 网页外壳有变化，正文摘要一致
+D2 网页外壳有变化，正文摘要一致
+D3 网页外壳有变化，正文摘要一致
+study Ollama 18840 61291
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+main 1329 1329
+main 10 2026-12-31T14:38:53+08:00
+main 20 2026-12-31T14:38:59+08:00
+main 30 2026-12-31T14:39:07+08:00
+main 40 2026-12-31T14:39:19+08:00
+main 50 2026-12-31T14:39:27+08:00
+main 60 2026-12-31T14:39:39+08:00
+main 70 2026-12-31T14:39:49+08:00
+main 80 2026-12-31T14:40:01+08:00
+main 90 2026-12-31T14:40:18+08:00
+main 100 2026-12-31T14:40:36+08:00
+main 110 2026-12-31T14:40:51+08:00
+main 120 2026-12-31T14:41:08+08:00
+main 130 2026-12-31T14:41:24+08:00
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+D0 网页外壳有变化，正文摘要一致
+D1 网页外壳有变化，正文摘要一致
+D2 网页外壳有变化，正文摘要一致
+D3 网页外壳有变化，正文摘要一致
+blind 443 443
+blind 10 2026-12-31T14:41:49+08:00
+blind 20 2026-12-31T14:42:01+08:00
+blind 30 2026-12-31T14:42:15+08:00
+blind 40 2026-12-31T14:42:27+08:00
+blind 50 2026-12-31T14:42:42+08:00
+blind 60 2026-12-31T14:42:57+08:00
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0604ccf6cb1c, create users table
+INFO  [alembic.runtime.migration] Running upgrade 0604ccf6cb1c -> 85fba2adbc33, create tasks table
+INFO  [alembic.runtime.migration] Running upgrade 85fba2adbc33 -> 481c37fa85d9, create documents and chunks tables
+INFO  [alembic.runtime.migration] Running upgrade 481c37fa85d9 -> e87a3edc13fa, add chunk position constraints
+INFO  [alembic.runtime.migration] Running upgrade e87a3edc13fa -> 316d1e9766b5, create task sources table
+INFO  [alembic.runtime.migration] Running upgrade 316d1e9766b5 -> 5cd7b4f271aa, Store versioned 1024-dimensional chunk embeddings.
+INFO  [alembic.runtime.migration] Running upgrade 5cd7b4f271aa -> 9f4b2c73a8de, Store user-confirmed answer preferences.
+INFO  [alembic.runtime.migration] Running upgrade 9f4b2c73a8de -> af173bc2d1ef, Allow multiple user-written memories while preserving existing shortcuts.
+holdout 6 6
+study Ollama closed 18840

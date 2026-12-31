@@ -1,0 +1,295 @@
+{
+  "start": "2026-12-30T22:01:10+08:00",
+  "run": "NewDocs7Dec30Q",
+  "seal": "814feedd76db675426a5ccc56e5c93228a062c400b02124df6720d228359aaea",
+  "models": {
+    "qwen3-embedding:0.6b": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+    "qwen3:4b-instruct-2507-q4_K_M": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "version": "0.40.25"
+  },
+  "main": {
+    "start": "2026-12-30T22:01:16+08:00",
+    "pg": "18.7",
+    "vector": "1.0.0",
+    "imports": [
+      {
+        "key": "I4",
+        "http": 201,
+        "chars": 3508,
+        "chunks": 85,
+        "save_read_ms": 16.02
+      },
+      {
+        "key": "I5",
+        "http": 201,
+        "chars": 3458,
+        "chunks": 85,
+        "save_read_ms": 9.85
+      },
+      {
+        "key": "G4",
+        "http": 201,
+        "chars": 2923,
+        "chunks": 68,
+        "save_read_ms": 10.24
+      },
+      {
+        "key": "G5",
+        "http": 201,
+        "chars": 2915,
+        "chunks": 68,
+        "save_read_ms": 8.52
+      },
+      {
+        "key": "M4",
+        "http": 201,
+        "chars": 4476,
+        "chunks": 103,
+        "save_read_ms": 11.76
+      },
+      {
+        "key": "M5",
+        "http": 201,
+        "chars": 4374,
+        "chunks": 102,
+        "save_read_ms": 10.57
+      },
+      {
+        "key": "C4",
+        "http": 201,
+        "chars": 1704,
+        "chunks": 49,
+        "save_read_ms": 7.5
+      },
+      {
+        "key": "C5",
+        "http": 201,
+        "chars": 1709,
+        "chunks": 51,
+        "save_read_ms": 6.78
+      },
+      {
+        "key": "P6",
+        "http": 201,
+        "chars": 27030,
+        "chunks": 142,
+        "save_read_ms": 12.73
+      },
+      {
+        "key": "P7",
+        "http": 201,
+        "chars": 28341,
+        "chunks": 148,
+        "save_read_ms": 13.9
+      },
+      {
+        "key": "P8",
+        "http": 201,
+        "chars": 29342,
+        "chunks": 151,
+        "save_read_ms": 12.54
+      },
+      {
+        "key": "T",
+        "http": 201,
+        "chars": 4861,
+        "chunks": 32,
+        "save_read_ms": 5.84
+      },
+      {
+        "key": "V",
+        "http": 201,
+        "chars": 13574,
+        "chunks": 57,
+        "save_read_ms": 7.81
+      },
+      {
+        "key": "A",
+        "http": 201,
+        "chars": 9320,
+        "chunks": 44,
+        "save_read_ms": 8.84
+      },
+      {
+        "key": "L",
+        "http": 201,
+        "chars": 2887,
+        "chunks": 23,
+        "save_read_ms": 5.38
+      },
+      {
+        "key": "N",
+        "http": 201,
+        "chars": 6579,
+        "chunks": 30,
+        "save_read_ms": 6.82
+      },
+      {
+        "key": "E",
+        "http": 201,
+        "chars": 14204,
+        "chunks": 68,
+        "save_read_ms": 8.39
+      },
+      {
+        "key": "U",
+        "http": 201,
+        "chars": 1233,
+        "chunks": 23,
+        "save_read_ms": 4.78
+      }
+    ],
+    "embed_ms": 24773.53,
+    "ready": 1329,
+    "total": 1329,
+    "saved": 1329,
+    "stale": 0,
+    "rejected": 0,
+    "end": "2026-12-30T22:04:17+08:00"
+  },
+  "warmup_interrupts": [
+    {
+      "error": "GenerationError during ollama.chat warmup",
+      "requests": 0,
+      "start": "2026-12-30T22:04:21+08:00",
+      "pg": "18.7",
+      "vector": "1.0.0",
+      "imports": [
+        {
+          "key": "H3",
+          "http": 201,
+          "chars": 500,
+          "chunks": 13,
+          "save_read_ms": 8.25
+        },
+        {
+          "key": "H4",
+          "http": 201,
+          "chars": 548,
+          "chunks": 14,
+          "save_read_ms": 4.69
+        },
+        {
+          "key": "H5",
+          "http": 201,
+          "chars": 692,
+          "chunks": 15,
+          "save_read_ms": 5.68
+        },
+        {
+          "key": "H6",
+          "http": 201,
+          "chars": 524,
+          "chunks": 12,
+          "save_read_ms": 6.42
+        },
+        {
+          "key": "D0",
+          "http": 201,
+          "chars": 4587,
+          "chunks": 42,
+          "save_read_ms": 8.14
+        },
+        {
+          "key": "D1",
+          "http": 201,
+          "chars": 8211,
+          "chunks": 58,
+          "save_read_ms": 8.45
+        },
+        {
+          "key": "D2",
+          "http": 201,
+          "chars": 18428,
+          "chunks": 177,
+          "save_read_ms": 17.84
+        },
+        {
+          "key": "D3",
+          "http": 201,
+          "chars": 11764,
+          "chunks": 112,
+          "save_read_ms": 12.55
+        }
+      ],
+      "embed_ms": 7968.88,
+      "ready": 443,
+      "total": 443,
+      "saved": 443,
+      "stale": 0,
+      "rejected": 0
+    }
+  ],
+  "blind": {
+    "start": "2026-12-30T22:05:21+08:00",
+    "pg": "18.7",
+    "vector": "1.0.0",
+    "imports": [
+      {
+        "key": "H3",
+        "http": 201,
+        "chars": 500,
+        "chunks": 13,
+        "save_read_ms": 9.07
+      },
+      {
+        "key": "H4",
+        "http": 201,
+        "chars": 548,
+        "chunks": 14,
+        "save_read_ms": 5.89
+      },
+      {
+        "key": "H5",
+        "http": 201,
+        "chars": 692,
+        "chunks": 15,
+        "save_read_ms": 4.68
+      },
+      {
+        "key": "H6",
+        "http": 201,
+        "chars": 524,
+        "chunks": 12,
+        "save_read_ms": 6.64
+      },
+      {
+        "key": "D0",
+        "http": 201,
+        "chars": 4587,
+        "chunks": 42,
+        "save_read_ms": 6.97
+      },
+      {
+        "key": "D1",
+        "http": 201,
+        "chars": 8211,
+        "chunks": 58,
+        "save_read_ms": 7.25
+      },
+      {
+        "key": "D2",
+        "http": 201,
+        "chars": 18428,
+        "chunks": 177,
+        "save_read_ms": 15.82
+      },
+      {
+        "key": "D3",
+        "http": 201,
+        "chars": 11764,
+        "chunks": 112,
+        "save_read_ms": 11.12
+      }
+    ],
+    "embed_ms": 9860.46,
+    "ready": 443,
+    "total": 443,
+    "saved": 443,
+    "stale": 0,
+    "rejected": 0,
+    "end": "2026-12-30T22:06:31+08:00"
+  },
+  "end": "2026-12-30T22:06:32+08:00",
+  "verified": true
+}

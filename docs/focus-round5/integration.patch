@@ -1,0 +1,311 @@
+--- a/backend/app/excerpts.py
++++ b/backend/app/excerpts.py
+@@ -1,7 +1,7 @@
+ """对核验后的摘录做保守选句。只展示已引用的连续原文，不改写引用载荷。"""
+ import re
+ 
+-from . import generation
++from . import generation, intent, reading
+ from .document_scope import compact, keywords
+ from .report_scope import ScopeMismatch
+ 
+@@ -83,7 +83,7 @@
+         if not ("状态码" in topic and "返回" in chosen):
+             return body
+     # 不割断先决条件、追加限制、依赖上文的指代或尚未结束的句子。
+-    if re.match(r"^(?:这|其|上述|该|此|另|因此|若|否则|同时|其中|it\b|they\b|these\b)", chosen, re.I):
++    if re.match(r"^(?:这|其|上述|该|此|另|因此|若|否则|同时|其中|if\b|it\b|they\b|these\b)", chosen, re.I):
+         return body
+     if "|" in body:
+         if any(s.count("|") != 3 for s in units) or index == 0 or len(units[0]) > 45:
+@@ -98,6 +98,64 @@
+     if not re.search(r"[。！？.]$", chosen):
+         return body
+     return chosen
++
++
++def generated_refs(topic, answer, refs):
++    """仅对同一英文来源的简短生成回答检查冗余。证据不足、核验失败都保留全部。"""
++    if (not 2 <= len(refs) <= 4 or len({r["document_id"] for r in refs}) != 1
++            or not reading.english(refs) or len(answer) > 180 or _KEEP.search(topic)
++            or re.search(r"\d|分别|[；;]|如果|不得|除非|不允许|不能|仅限|条件", answer + topic)
++            or any(_EXCEPTION.search(r["content"]) or re.search(
++                r"\d|\b(?:if|unless|only|except|not|neither|before|after)\b", r["content"], re.I)
++                   for r in refs)):
++        return refs
++    tokens = set(re.findall(r"[a-z][a-z_]{2,}", answer.lower()))
++    if not tokens or sum(len(r["content"].encode()) for r in refs) > 2600:
++        return refs
++    match = intent.covering_source(topic, answer, refs)
++    if not any(match is row for row in refs):
++        return refs
++    if not tokens <= set(re.findall(r"[a-z][a-z_]{2,}", match["content"].lower())):
++        return refs
++    try:
++        checked, mode = generation.checked_answer(topic, answer, [match])
++        if mode != "generated" or checked != answer:
++            return refs
++    except (generation.UnsupportedAnswer, ScopeMismatch):
++        return refs
++    return [match]
++
++
++def _return_definition(topic, refs):
++    """指名函数某个分支的返回值，排除只拿它作对比的说明。不同取值不合并。"""
++    names = re.findall(r"[a-z_][a-z_0-9]+", topic)
++    if len(names) != 1 or "返回" not in topic or re.search(r"失败|异常|错误|所有|哪些|各种|不同", topic):
++        return refs
++    symbol = re.compile(r"(?<!\w)" + re.escape(names[0]) + r"\s*\(", re.I | re.ASCII)
++    related = re.compile(r"(?:与|同|和)\s*" + re.escape(names[0]) + r"\s*\([^)]*\).{0,10}(?:一样|相同|一致)", re.I)
++    primary = [r for r in refs if symbol.search(r["content"]) and not related.search(r["content"])]
++    if len(primary) != 1:
++        return refs
++    # 要求分支名称、返回动作和数值在同一短句；无名重复段必须能核对相同分支和值。
++    markers = [t for t in keywords(topic) if not t.isascii() and t not in ("返回", "回值")]
++
++    def facts(body):
++        return {(term, value) for part in re.split("[。；，,]", body) for term in markers if term in part
++                for value in re.findall(r"返回(?:值)?(?:是|为|的是)?\s*(-?\d+)(?![\d.]|\s*(?:或|至|到|~))", part)}
++
++    proof = facts(primary[0]["content"])
++    if not proof or len({value for _, value in proof}) != 1:
++        return refs
++    for row in refs:
++        body = row["content"]
++        values = facts(body)
++        if not values <= proof or not (values or related.search(body)):
++            return refs
++        if row is not primary[0] and re.search(r"[a-z_]\w*\(", body, re.I | re.ASCII) and not related.search(body):
++            return refs
++        if re.search(r"如果|若|仅当|否则仅|特殊|注意|不能|不可|不再|改为|此时|条件|当.+时", body):
++            return refs
++    return primary
+ 
+ 
+ def _dominant(topic, refs):
+@@ -112,6 +170,10 @@
+     if any(re.search(r"若|例外|除非|不含|仅限|另行|特殊|(?:\d|不得|同时应|以及|或者|必须|不低于|不少于|并)\s*$", b)
+            for b in bodies):
+         return refs
++    if "返回" in topic:
++        direct = _return_definition(topic, refs)
++        if len(direct) == 1:
++            return direct
+     # 返回值说明可能混入调用示例或其他函数的说明。只在失败码一致时保留明示失败分支的定义。
+     if re.search(r"失败.{0,8}返回|返回.{0,8}失败", topic):
+         direct = [r for r in refs if re.search(r"失败[^。；\n]{0,18}返回[^。；\n]{0,14}-\d+", r["content"])]
+@@ -122,6 +184,18 @@
+             return direct
+     if len(refs) != 2:
+         return refs
++    # 问工具名称时，带有相同专名的安装、开户等操作指引不必与定义重复展示。
++    if re.search(r"用什么|用哪种|叫什么", topic) and not re.search(r"如何|怎么|命令|步骤|配置", topic):
++        for i, body in enumerate(bodies):
++            heading = re.match(r"^([A-Z][A-Za-z -]{5,60}):\s+\S", body)
++            other = bodies[1-i]
++            if (heading and len(heading[1].split()) >= 2 and re.match(
++                    r"^To (?:create|install|configure|set up|enable|access|use)\b", other, re.I)
++                    and not re.search(r"\d|\b(?:if|only|must|not|without)\b", other, re.I)):
++                name = heading[1].lower().strip()
++                description = re.sub(r"['’]s\b", "", other.lower())
++                if re.search(r"\b" + re.escape(name) + r"(?=\s*[,.:;]|$)", description):
++                    return [refs[i]]
+     # 评分表中点名的单行已经包含分值，整份评分总览只是背景。
+     if re.search(r"(?:值|占)(?:几|多少)分", topic):
+         for i, body in enumerate(bodies):
+--- a/backend/app/generation.py
++++ b/backend/app/generation.py
+@@ -101,7 +101,12 @@
+             raise UnsupportedAnswer
+     # 同一段里汇报和交流可能各有时长。只查数字是否出现无法保证对象正确。
+     # 多个数值、时刻、否定或许可条款用服务器保存的原句，避免生成时错配或改写。
+-    if (scoped or rechecked or sum(len(_numbers(r["content"])) for r in citations) > 1
++    # 英文复合前提和跨段条件流程在转述时容易漏掉限制，保留已核验的完整原文。
++    conditional = (reading.english(citations) and (
++        any(re.search(r"\bif\b[^,.;\n]{1,140}\b(?:and|or)\b[^,.;\n]{1,140},", r["content"], re.I)
++            for r in citations)
++        or len(citations) > 1 and re.search(r"如果|假如|若|当.+时|除非", query)))
++    if (scoped or rechecked or conditional or sum(len(_numbers(r["content"])) for r in citations) > 1
+             or any(re.search(r"\d[:：]\d|不得|不允许|禁止|允许|无需|必须|不计入|不包括|不含|不收|免收|免费|只接受|仅接受|仅限|只限", s)
+                    for s in evidence)):
+         lines = [f"《{r['document_title']}》{r['content']}" for r in citations]
+--- a/backend/app/hybrid.py
++++ b/backend/app/hybrid.py
+@@ -124,6 +124,42 @@
+     return [rows[k] for k in sorted(scores,key=lambda k:(-scores[k],k))]
+ 
+ 
++def _english_leads(topic, base, dense):
++    """返回已核对的优先候选。None 才需要英文扩展，空列表仅表示未发现对应限制。"""
++    if re.search(r"分别|各自|以及|同时|[；;]|和.{1,20}(?:哪些|什么|多少)|如果|假如|若|当.+时|除非|例外", topic):
++        return None
++    if re.search("文件名|文件叫什么|文件命名", topic):
++        # 面向明确的文件名问题，用名称形态补回向量靠后的原句，不预设文件名或扩展名。
++        shape = r"(^|[^[:alnum:]_./-])[[:alnum:]_-]+\.[a-zA-Z][a-zA-Z0-9]{1,7}([^[:alnum:]_./-]|$)"
++        stmt = base.where(Chunk.content.op("~")(shape)).order_by(Chunk.position).limit(15)
++        rows = [dict(r) for r in db.session.execute(stmt).mappings()]
++        if 0 < len(rows) <= 14:
++            db.session.remove()
++            return intent.rank_passages(topic, rows, focused=True, evidence_only=True) or None
++        return None
++    bound = reading.bound_request(topic)
++    if bound:
++        # 单位是后续核验的必要条件。先在原权限和版本下查全包含该单位的候选。
++        # 不把近邻里缺少某个方向的规定等同于整份资料都没有。
++        if len(dense) < DENSE_LIMIT:
++            matches = reading.english_bounds(topic, dense)
++            return matches if matches is not None and len(matches) <= 1 else None
++        stmt = base.where(func.strpos(func.lower(Chunk.content), bound[1]) > 0).limit(DENSE_LIMIT + 1)
++        rows = [dict(r) for r in db.session.execute(stmt).mappings()]
++        if not rows or len(rows) > DENSE_LIMIT:
++            return None
++        matches = reading.english_bounds(topic, rows)
++        if matches is not None and len(matches) <= 1:
++            return matches
++        return None
++    # 前排只有标题或短语时，继续执行原来的扩展检索。
++    if len(dense) <= 5 or not any(len(r["content"]) > 80 for r in dense[:2]):
++        return None
++    db.session.remove()
++    leads = intent.rank_passages(topic, dense, focused=True, evidence_only=True)
++    return leads if leads and all(len(r["content"]) >= 40 for r in leads) else None
++
++
+ def _english_views(ranked, user_id, digest, key, topic, base, dense, sparse, terms):
+     """仅补充同一用户、同一指定资料的候选。译文不用于生成和计算返回的相似度。"""
+     db.session.remove()
+@@ -163,19 +199,21 @@
+     groups = []
+     nearest = []
+     bilingual = False
++    leads = None
+     for key, topic in zip(scope.ids or (None,), prompts, strict=True):
+         base, distance = ranked(user_id,digest,vectors[topic if split else lookup])
+         if key is not None:
+             base = base.where(Document.id == key)
+         terms = _terms(topic)
+         dense, sparse = _views(base,distance,terms,use_index=use_index)
+-        if (len(scope.ids) == 1 and reading.english(dense) and not reading.english_bounds(topic, dense)
++        if (len(scope.ids) == 1 and reading.english(dense)
+                 and re.search(r"[\u3400-\u9fff]", topic) and not re.search("[a-z_]", topic)):
+-            # 仅在指定资料的初始近邻确认为英文后增补一路检索。原文和译文各保留独立名额。
+-            expanded = _english_views(ranked, user_id, digest, key, topic, base, dense, sparse, terms)
+-            if expanded:
+-                dense, sparse, terms = expanded
+-                bilingual = True
++            leads = _english_leads(topic, base, dense)
++            if leads is None and not reading.english_bounds(topic, dense):
++                expanded = _english_views(ranked, user_id, digest, key, topic, base, dense, sparse, terms)
++                if expanded:
++                    dense, sparse, terms = expanded
++                    bilingual = True
+         nearest.append(dense[0] if dense else None)
+         nearby = set()
+         for row in dense[:8]+sparse[:6]:
+@@ -186,7 +224,10 @@
+         ranked_rows = rerank(topic,dense,sparse,neighbors,terms)
+         groups.append(cross_document.prioritize(topic, ranked_rows) if split else ranked_rows)
+     db.session.remove()
+-    if bilingual or len(groups) >= 2 or (scope.ids and any(
++    if leads is not None:
++        chosen = {r["chunk_id"] for r in leads}
++        groups[0] = leads + [r for r in groups[0] if r["chunk_id"] not in chosen]
++    elif bilingual or len(groups) >= 2 or (scope.ids and any(
+             sum(ch.isascii() for ch in r["content"]) > .88*len(r["content"])
+             for r in groups[0][:2] if len(r["content"]) > 80)):
+         # 模型只重排临时编号，不扩充范围、改写原文或提供答案。
+--- a/backend/app/intent.py
++++ b/backend/app/intent.py
+@@ -57,7 +57,8 @@
+     return None
+ 
+ 
+-def rank_passages(topic, group, *, focused=False):
++def rank_passages(topic, group, *, focused=False, evidence_only=False):
++    """只要直接命中时，空选择或无效结果必须可与原顺序区分。"""
+     passages = []
+     for row in group[:14]:
+         text = row["content"]
+@@ -71,15 +72,29 @@
+               "目标是检索，允许英文原文。不要补全未出现的事实。按相关性从高到低，最多三项；没有则为空。")
+     result = _infer(prompt, [], {"问题":topic,"文档":group[0]["document_title"],"段落":passages}, {
+         "编号":{"type":"array","items":{"type":"integer","minimum":1,"maximum":len(passages)},"maxItems":3}})
++    fallback = [] if evidence_only else group
+     if result is None:
+-        return group
++        return fallback
+     try:
+         selected = _indices(result,group[:len(passages)])
+     except ScopeMismatch:
+-        return group
++        return fallback
+     if len(selected) > 3:
+-        return group
++        return fallback
++    if evidence_only:
++        return selected
+     return selected + [row for row in group if row not in selected]
++
++
++def covering_source(question, answer, rows):
++    """只核对已经生成的答案，不改写内容。无法单独证明每项事实时返回空。"""
++    prompt = ("检查是否有一段原文能独立证明回答中的所有事实，包括主体、动作、对象、条件及每个列举项。"
++              "允许中英文同义表达。不得用问题本身或其他段落补充证据。仅提及相关术语不算证明。"
++              "若需要合并段落、证据不确定或有矛盾，返回0，否则返回最直接的一段的编号。")
++    data = {"问题": question, "回答": answer, "原文": [[i, r["content"]] for i, r in enumerate(rows, 1)]}
++    result = _infer(prompt, [], data, {"编号": {"type": "integer", "minimum": 0, "maximum": len(rows)}})
++    index = result and result["编号"]
++    return rows[index-1] if type(index) is int and 1 <= index <= len(rows) else None
+ 
+ 
+ def lookup(query, operation):
+--- a/backend/app/rag.py
++++ b/backend/app/rag.py
+@@ -225,9 +225,12 @@
+             answer, citations, mode = generation.generate(query, selected, message, topic=topic)
+         if citations:
+             scope.check(citations)
+-            if (mode == "excerpt" and not listing and preferences.get("answer_detail") != "expanded"
++            if (mode in ("excerpt", "generated") and not listing and preferences.get("answer_detail") != "expanded"
+                     and preferences.get("answer_order") != "tasks_first"):
+-                answer, citations = excerpts.focus(query, questions, scope, answer, citations)
++                if mode == "generated":
++                    citations = excerpts.generated_refs(topic, answer, citations)
++                else:
++                    answer, citations = excerpts.focus(query, questions, scope, answer, citations)
+                 scope.check(citations)
+     except report_scope.ScopeMismatch as error:
+         status = "needs_review"
+--- a/backend/app/reading.py
++++ b/backend/app/reading.py
+@@ -100,16 +100,24 @@
+ _UNITS = {"分钟":"minute", "小时":"hour", "秒":"second", "页":"page", "个词":"word"}
+ 
+ 
++def bound_request(topic):
++    directions = [p for cue, p in _BOUND if re.search(cue, topic)]
++    units = [en for zh, en in _UNITS.items() if zh in topic]
++    if len(units) == len(directions) == 1:
++        return directions[0], units[0]
++    return None
++
++
+ def english_bounds(topic, rows):
+     """检查同一句中的上下限方向、介质和单位，不能拿最大值回答最小值。"""
+-    directions = [p for cue, p in _BOUND if re.search(cue, topic)]
+-    units = [en for zh, en in _UNITS.items() if zh in topic]
+-    if len(units) != 1 or len(directions) != 1 or not english(rows):
++    request = bound_request(topic)
++    if not request or not english(rows):
+         return None
++    direction, unit = request
+     quantity = r"(?:\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)"
+-    amount = quantity + r"\s*(?:-\s*)?" + units[0] + r"s?\b"
+-    limit = re.compile(r"\b(?:" + directions[0] + r")\b(?:\s+[a-z]+){0,4}:?\s*" + amount)
+-    suffix = "maximum|at most" if directions[0] == _BOUND[0][1] else "minimum|at least"
++    amount = quantity + r"\s*(?:-\s*)?" + unit + r"s?\b"
++    limit = re.compile(r"\b(?:" + direction + r")\b(?:\s+[a-z]+){0,4}:?\s*" + amount)
++    suffix = "maximum|at most" if direction == _BOUND[0][1] else "minimum|at least"
+     trailing = re.compile(r"\b" + amount + r"\s+(?:" + suffix + r")\b")
+     found = []
+     for row in rows:

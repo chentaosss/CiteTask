@@ -1,5 +1,7 @@
 # CiteTask 第八轮验收
 
+> 本轮 133/190 是优化过程中的结果。下文列出的残余问题已在[后续复测](../scope-followup/README.md)中逐项核对。最新[引用精度与中文可读性复测](../precision-followup/README.md)沿用同一题集。
+
 ## 设计与边界
 
 第七轮存档是第六轮冻结实现的实测对照。实施前核对了全部 35 个应用文件的 SHA-256。第七轮 130 道主测和 60 道原盲测题在本轮均视为回归题，原盲测成绩不能代表独立泛化。新增 4 份合成资料及 8 题在改代码前写入 holdout.json，运行前强制核验的摘要见 replay.py 和 verify.py。小样本只检验指定场景，不能外推到任意文档。
@@ -53,11 +55,10 @@
 
 PostgreSQL 18.7，pgvector 1.0.0，Ollama 0.40.25。主测、原盲测、新题向量覆盖分别为 1329/1329、443/443、6/6。具体模型、时间与应用摘要见 run.json，进度见 final.log。初始并行试验在模型预热时超时，随后一次中间版主测结束后原盲测预热未正常完成。两次均未纳入最终成绩。修订后串行完整回放，最终三个组均未触发预热重试。原始运行记录的 holdout 字段记录新题组信息，预先校验的摘要被同名字段覆盖。归档脚本已将摘要键改为 holdout_sha256，不改变测量逻辑。
 
-在仓库根目录执行下列 PowerShell 命令可离线核验存档。
+在仓库根目录运行下列命令，按归档汇总复算第七、八轮对照。原 `verify.py` 还要求 `backend/app` 与第八轮 [run.json](run.json) 中的代码摘要逐一一致，只适用于当时的代码快照。核对当前代码请用[最新版验收脚本](../precision-followup/README.md#实测与重现)。
 
 ```powershell
 $py = (Resolve-Path backend/.venv/Scripts/python.exe).Path
-& $py -B -X utf8 docs/scope-round8/verify.py
 & $py -B -X utf8 docs/scope-round8/metrics.py
 ```
 

@@ -1,5 +1,7 @@
 # 第八轮遗留问题复测
 
+> 本版 189/190，唯一的误拒为 V04。后续补充了完整选项清单的核验，[最新回归](../precision-followup/README.md)中有据误拒为 0/170，严格引用精度为 229/248（92.34%）。
+
 ## 复测范围
 
 基于 [第八轮记录](../scope-round8/README.md) 修复。改动前应用目录 35 个 Python 文件与当时的 SHA-256 清单一致。原 [190 道题](../generalization-round7/cases.psv)、[口径](../generalization-round7/protocol.md)、[计分脚本](../generalization-round7/score.py) 和 [8 道合成题](../scope-round8/holdout.json) 均未改动。本次全是已知回归题，原盲测组也已用于诊断。
@@ -66,11 +68,11 @@
 
 ## 重现与核对
 
-在仓库根目录运行。离线核对读取 [逐题表](results.csv)、[汇总](summary.csv)、[运行清单](run.json) 和 [补充题记录](holdout.jsonl)。省略 `--current` 可以在应用后续变动后只复算档案。追加 `--raw` 可对照本地 `../tmp/scope-followup-replays.zip` 中的实际回答复算摘要。旧版 verify.py 对照旧代码摘要，保留原样。
+在仓库根目录运行。离线核对读取 [逐题表](results.csv)、[汇总](summary.csv)、[运行清单](run.json) 和 [补充题记录](holdout.jsonl)。当前代码已更新，下面只复算档案。只有切换到本轮对应的后端快照时才加 `--current`。追加 `--raw` 可对照本地 `../tmp/scope-followup-replays.zip` 中的实际回答复算摘要。旧版 verify.py 对照旧代码摘要，保留原样。
 
 ```powershell
 $py = (Resolve-Path backend/.venv/Scripts/python.exe).Path
-& $py -B -X utf8 docs/scope-followup/verify.py --current
+& $py -B -X utf8 docs/scope-followup/verify.py
 ```
 
 在同一台机器上可用工作区的本地语料快照，或省略解压步骤，由原脚本重新下载并校验公开正文。运行依赖保留的 `../tmp/round9/parts.json`、原模型和 PostgreSQL 工具。回放与后端测试串行执行。

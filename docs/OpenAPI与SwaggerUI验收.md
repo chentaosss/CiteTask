@@ -1,12 +1,10 @@
-# 第 84 步 · OpenAPI 与 Swagger UI 验收
+# OpenAPI 与 Swagger UI 调试
 
 ## 一、从浏览器发起一次真实问答
 
-按 [README](../README.md) 启动一次性预览。打开终端显示的 Flask 地址加 `/api/docs`。首次打开无需登录，展开带锁的操作后，仍需有效的 JWT 才能访问数据。预览停止后临时数据会丢弃。
+按[快速开始](../README.md#快速开始)启动本地问答模式。基础模式也能检查登录和接口文档，无法复现第 6 步的模型回答。打开终端显示的 Flask 地址加 `/api/docs`。首次打开无需登录，展开带锁的操作后，仍需有效的 JWT 才能访问数据。预览停止后临时数据会丢弃。
 
-![Swagger UI 首页，含调试说明、授权入口、认证和任务接口](swagger/swagger-ui.png)
-
-[查看 390 像素宽的页面截图](swagger/swagger-mobile.png)
+[第 84 步 Swagger 历史截图 · 桌面](swagger/swagger-ui.png) · [手机](swagger/swagger-mobile.png)。当前可用操作和输入字段见[接口规范](openapi.json)。
 
 | 顺序 | 在 Swagger UI 中操作 | 成功标志 |
 | --- | --- | --- |
@@ -20,7 +18,9 @@
 
 刷新只清除页面本轮授权，已签发的令牌仍按后端有效期管理。Swagger 的请求正文、响应和生成的 curl 命令可能包含密码或令牌，录屏和截图前请遮挡。界面下方 Responses 区的 Example Value 是示例，实际结果以 Execute 后的 Server response 为准。
 
-可选练习是在授权后用 `POST /api/memories` 保存默认示例，再次提问。成功回答的 `data.applied_preferences.answer_detail` 应为 `brief`。重复新增同一类别会得到 HTTP 409。可以通过列表查到编号，再用删除接口恢复初始状态。请只在临时实例中进行这项练习。
+检查偏好时先执行 `GET /api/memories`。SQL 演示中的 `demo` 已启用 `answer_detail=brief`，重复创建同一快捷设置会返回 409。可以直接查看成功回答的 `data.applied_preferences`。要练习新增，请使用临时实例的空白账号。
+
+检查追问时，第一次提交 `{"query":"《报告要求》规定的摘要篇幅是多少？","context":""}`。将返回的 `data.context` 原样填入下一次请求的 `context`，再问“那正文呢？”。查看 [问答接口](RAG问答接口设计与验收.md)中的状态、问题补全和引用规则。
 
 ## 二、自动生成的内容
 
@@ -32,9 +32,9 @@
 | documents | 资料管理与关键词检索 | 6 |
 | semantic | 语义检索 | 1 |
 | rag | 资料问答 | 1 |
-| memories | 回答偏好 | 5 |
+| memories | 快捷设置、自定义记忆和只读建议 | 6 |
 
-增加主动记忆建议后共 17 条路径、26 个 HTTP 操作、40 个可复用的 Schema。以 `/api/tasks` 为例，GET 查询列表、POST 创建任务，两者共用一个路径，分别拥有查询参数和请求体。文档自身和静态文件路由不计入业务操作。
+共 17 条路径、26 个 HTTP 操作、41 个可复用的 Schema。健康检查、注册和登录公开，其余 23 个操作需要授权。以 `/api/tasks` 为例，GET 查询列表、POST 创建任务，两者共用一个路径，分别拥有查询参数和请求体。文档自身和静态文件路由不计入业务操作。
 
 可以直接在 `POST /api/auth/register` 提交新的用户名和密码。成功时返回 HTTP 201，使用 `data.access_token` 授权后即可查看新账号的空工作区。重复使用同一用户名返回 409。检查初始演示资料时仍需使用 demo 登录。
 
@@ -62,7 +62,7 @@ def list_tasks(args):
 
 - 普通部署安装 [requirements.txt](../backend/requirements.txt)。本机验证使用 Flask-Smorest 0.47.0、Marshmallow 4.4.0、webargs 8.7.1 和 swagger-ui-bundle 1.1.0。Swagger 的脚本、样式和图标由 Flask 从已安装的包提供，关闭外部规范校验和授权持久化。
 - 文档默认可访问。若服务对外开放且不需要在线调试，在 `backend/.env` 或环境变量中设置 `API_DOCS_ENABLED=false` 并重启。UI、规范及静态资源地址都会返回 404。业务接口与本地命令行导出仍可用。
-- [本步规范快照](openapi.json) 供报告和离线阅读使用。网页实时使用当前应用生成的规范。接口变化后，若也要更新报告附件，可在已配置后端环境的项目根目录执行以下命令。导出不需要执行数据库迁移。
+- [当前规范快照](openapi.json) 供报告和离线阅读使用。网页实时使用当前应用生成的规范。接口变化后，若也要更新报告附件，可在已配置后端环境的项目根目录执行以下命令。导出不需要执行数据库迁移。
 
 ```powershell
 Push-Location backend
@@ -70,9 +70,11 @@ Push-Location backend
 Pop-Location
 ```
 
-## 四、自动验证记录
+## 四、第 84 步自动验证记录
 
-本次全量 **94 项通过，0 跳过**，用时 34.676 秒。新增的 [7 项 OpenAPI 测试](../backend/tests/test_openapi.py) 覆盖规范合法性、路由与响应、JWT、参数与示例、离线资源、关闭文档和命令行导出、临时库真实响应校验。22 个受保护操作逐一验证了无令牌返回 401。登录、任务、资料、偏好等代表性请求还用 OpenAPI 3.0 校验器比对了真实响应。规范验证与真实响应比对需要额外的测试依赖。
+下文保留当时的测试规模。当前全量结果见[后端验收日志](precision-followup/backend.log)。
+
+当时全量 **94 项通过，0 跳过**，用时 34.676 秒。新增的 [7 项 OpenAPI 测试](../backend/tests/test_openapi.py) 覆盖规范合法性、路由与响应、JWT、参数与示例、离线资源、关闭文档和命令行导出、临时库真实响应校验。22 个受保护操作逐一验证了无令牌返回 401。登录、任务、资料、偏好等代表性请求还用 OpenAPI 3.0 校验器比对了真实响应。规范验证与真实响应比对需要额外的测试依赖。
 
 按 README 启动本机模型服务后，从项目根目录执行。
 

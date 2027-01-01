@@ -10,24 +10,22 @@
 
 `memories` 表由迁移 `9f4b2c73a8de` 创建。使用自定义记忆前，请按[部署说明](数据库初始化与部署验收.md)升级至 `af173bc2d1ef`。所有管理操作都需要登录。通过 `POST /api/auth/login` 获得 `data.access_token`，随后发送 `Authorization: Bearer <令牌>`。新增、修改使用 `Content-Type: application/json`。
 
-| 方法与路径 | 输入 | 成功 HTTP 状态与 data |
-| --- | --- | --- |
-| `GET /api/memories` | 可选 `page`、`page_size`、`enabled` | 200，包含 `items` 和筛选后的总数 `total` |
-| `POST /api/memories/suggest` | `query`，去掉首尾空白后 1～1,000 字符 | 200，`suggestion` 为建议文本或 null，不写入偏好 |
-| `POST /api/memories` | 仅 `preference_key` 和 `value`，均必填 | 201，新记录，默认启用 |
-| `GET /api/memories/{id}` | 本人记录编号 | 200，完整偏好 |
-| `PUT /api/memories/{id}` | `value`、`enabled` 至少一项 | 200，修改后的完整偏好 |
-| `DELETE /api/memories/{id}` | 本人记录编号，无需请求体 | 200，形如 `{"id":1}` |
+- `GET /api/memories` 支持 `page`、`page_size`、`enabled`，成功返回 200，包含列表 `items` 和筛选后总数 `total`。
+- `POST /api/memories/suggest` 只接收 `query`，去掉首尾空白后允许 1～1,000 字符。成功返回 200，`suggestion` 是建议文本或 null，不写入偏好。
+- `POST /api/memories` 必须同时提交 `preference_key` 和 `value`。成功返回 201 和默认启用的新记录。
+- `GET /api/memories/{id}` 返回 200 和本人记录的详情。
+- `PUT /api/memories/{id}` 至少提交 `value` 或 `enabled` 中的一项。成功返回 200 和更新后的记录。
+- `DELETE /api/memories/{id}` 无需请求体。成功返回 200，`data` 包含被删除记录的编号。
 
 列表按 `preference_key` 升序，同类按更新时间和编号降序排列，默认包含停用项。页码从 1 开始，最大为 2147483647。每页默认 20 条，可选 1～100 条。超出最后一页时 `items` 为空，`total` 保持实际总数。状态筛选只接受小写 `true` 或 `false`，例如 `GET /api/memories?enabled=false&page=1&page_size=20`。未知或重复的列表参数返回 400。
 
-| 偏好键 | 可用的值 | 含义 |
-| --- | --- | --- |
-| `answer_order` | `tasks_first`、`conclusion_first` | 先列待办、先给结论 |
-| `answer_detail` | `brief`、`expanded` | 简明回答、详细说明 |
-| `custom` | 1～200 字符 | 自定义记忆，每个账号最多 10 条，含已停用项 |
+### 可保存的偏好
 
-快捷设置使用表中固定选项，区分大小写。修改时键和归属保持不变。请求体中的 `enabled` 必须是 JSON 布尔值，字符串 `"false"`、数字 `0` 和 `null` 都会被拒绝。只提交一个字段时，另一个字段保留原值。若两项同时提交且任一项不合法，整次修改失败。
+- 回答顺序 `answer_order` 可选 `tasks_first`（先列待办）或 `conclusion_first`（先给结论）。
+- 详略程度 `answer_detail` 可选 `brief`（简明回答）或 `expanded`（详细说明）。
+- 自定义记忆 `custom` 每条 1～200 字符，每个账号最多 10 条，含已停用项。
+
+快捷设置使用上述固定选项，区分大小写。修改时键和归属保持不变。请求体中的 `enabled` 必须是 JSON 布尔值，字符串 `"false"`、数字 `0` 和 `null` 都会被拒绝。只提交一个字段时，另一个字段保留原值。若两项同时提交且任一项不合法，整次修改失败。
 
 ## 2. 用一次实际请求理解保存与停用
 
@@ -60,17 +58,15 @@ Content-Type: application/json
 
 以下为同一次 HTTP 联调的后续结果，路径省略 `/api`。
 
-| 操作 | 请求 | 实测结果 |
-| --- | --- | --- |
-| 重复新增 | 再发一次相同 POST | 409，提示修改原记录 |
-| 换令牌读回 | 再次登录，使用新令牌 `GET /memories/1` | 200，编号、值、状态、两个时间与首次响应一致 |
-| 停用 | `PUT /memories/1` 提交 `{"enabled":false}` | 200，保留 `tasks_first` |
-| 查看生效项 | `GET /memories?enabled=true` | 200，`{"items":[],"total":0}` |
-| 修改停用项 | `PUT /memories/1` 提交 `{"value":"conclusion_first"}` | 200，新值已保存，仍为停用 |
-| 重新启用 | `PUT /memories/1` 提交 `{"enabled":true}` | 200，启用 `conclusion_first` |
-| 删除并复查 | `DELETE /memories/1`，随后 `GET /memories/1` | 删除返回 200，复查返回 404 |
+1. 再发一次相同的 POST，返回 409，提示修改原记录。
+2. 重新登录，使用新令牌执行 `GET /memories/1`，返回 200，编号、值、状态和两个时间与首次响应一致。
+3. 向 `PUT /memories/1` 提交 `{"enabled":false}`，返回 200，仍保留 `tasks_first`。
+4. 执行 `GET /memories?enabled=true`，返回 200，结果为 `{"items":[],"total":0}`。
+5. 向同一记录提交 `{"value":"conclusion_first"}`，返回 200，新值已保存，仍为停用。
+6. 再提交 `{"enabled":true}`，返回 200，启用 `conclusion_first`。
+7. 执行 `DELETE /memories/1`，返回 200，随后 GET 复查返回 404。
 
-后续前端应在用户确认保存后发送 POST 或 PUT，二次确认删除后再发送 DELETE。取消操作无需发请求。接口收到合法请求就会执行，无法从请求本身判断用户是否点击过确认。当前没有网页入口，`/api/qa` 仍按原有流程检索和生成，偏好管理不调用模型。
+当前[回答偏好页面](回答偏好界面与验收.md)在确认新增、修改或删除后才发送相应写请求。快捷设置的启停开关直接提交。问答会读取本人启用的偏好，自定义记忆和主动建议的处理见[确认保存流程](自定义记忆与确认保存.md)。
 
 ## 3. 错误处理和账号隔离
 

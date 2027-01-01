@@ -6,15 +6,13 @@
 
 [第 84 步 Swagger 历史截图 · 桌面](swagger/swagger-ui.png) · [手机](swagger/swagger-mobile.png)。当前可用操作和输入字段见[接口规范](openapi.json)。
 
-| 顺序 | 在 Swagger UI 中操作 | 成功标志 |
-| --- | --- | --- |
-| 1 | 展开 `GET /api/health`，点击 Try it out 和 Execute | HTTP 200，顶层 status 和 data.status 都为 ok |
-| 2 | 未授权时执行 `GET /api/auth/me` | HTTP 401，提示重新登录，data 为 null |
-| 3 | 展开 `POST /api/auth/login`，点击 Try it out，用终端的 demo 和本轮临时密码替换示例，点击 Execute | 在 Server response 下的 Response body 中找到 data.access_token |
-| 4 | 点击上方 Authorize，粘贴令牌值，点击弹窗内的 Authorize 和 Close | 无需复制双引号，也无需手动添加 Bearer |
-| 5 | 再次执行 `GET /api/auth/me` | HTTP 200，data.username 为 demo |
-| 6 | 在 `POST /api/qa` 使用默认问题“概要的篇幅有限制吗？” | 示例库返回 answered，引用《报告要求》第 2 段，原文含 100～200 字 |
-| 7 | 刷新页面，再次执行 `GET /api/auth/me` | 页面不再自动携带令牌，返回 401 |
+1. 展开 `GET /api/health`，点 **Try it out** 和 **Execute**。应返回 HTTP 200，顶层 `status` 和 `data.status` 都为 `ok`。
+2. 未授权时执行 `GET /api/auth/me`，应收到 401，`data` 为 null。
+3. 展开 `POST /api/auth/login`，点 **Try it out**，输入 `demo` 和本次临时密码。点 **Execute**，在响应正文中找到 `data.access_token`。
+4. 点页面上方的 **Authorize**，粘贴令牌值，依次点弹窗内的 **Authorize** 和 **Close**。请省略双引号和 Bearer 前缀。
+5. 再次执行 `GET /api/auth/me`，应收到 200，`data.username` 为 `demo`。
+6. 在 `POST /api/qa` 提交默认问题“概要的篇幅有限制吗？”。核对状态 `answered` 和《报告要求》第 2 段的 100～200 字。
+7. 刷新页面，再次执行 `GET /api/auth/me`。页面不再携带令牌，应收到 401。
 
 刷新只清除页面本轮授权，已签发的令牌仍按后端有效期管理。Swagger 的请求正文、响应和生成的 curl 命令可能包含密码或令牌，录屏和截图前请遮挡。界面下方 Responses 区的 Example Value 是示例，实际结果以 Execute 后的 Server response 为准。
 

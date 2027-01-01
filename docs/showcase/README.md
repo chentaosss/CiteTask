@@ -40,9 +40,11 @@
 
 从底部导航进入 **个人资料库**，点资料旁的 **指定提问** 将标题带回问答框。回答下方的 **查看原文** 可以定位命中段落。[换到空白账号](guest.png)后，首页提供导入入口。
 
-| [首页](mobile.png) | [指定资料](library-mobile.png) | [继续追问](follow-mobile.png) | [回看原文](source-mobile.png) |
-| --- | --- | --- | --- |
-| [![手机端的提问框和示例问题](mobile.png)](mobile.png) | [![个人资料库中每份资料都可指定提问](library-mobile.png)](library-mobile.png) | [![追问正文篇幅，引用第 3 段](follow-mobile.png)](follow-mobile.png) | [![原文弹窗高亮摘要所在的第 2 段](source-mobile.png)](source-mobile.png) |
+| [首页](mobile.png) | [指定资料](library-mobile.png) |
+| --- | --- |
+| [![手机端的提问框和示例问题](mobile.png)](mobile.png) | [![个人资料库中每份资料都可指定提问](library-mobile.png)](library-mobile.png) |
+| **[继续追问](follow-mobile.png)** | **[回看原文](source-mobile.png)** |
+| [![追问正文篇幅，引用第 3 段](follow-mobile.png)](follow-mobile.png) | [![原文弹窗高亮摘要所在的第 2 段](source-mobile.png)](source-mobile.png) |
 
 ## 无模型演示
 

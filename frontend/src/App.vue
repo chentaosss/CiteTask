@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { nextTick, provide, ref, watch } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
 import { createSourceSelection,sourceSelectionKey} from './sourceSelection.ts'
 import { expiredKey } from './composables/useWorkspaceApi'
 
 import AuthPanel from './components/AuthPanel.vue'
+import ThemeButton from './components/ThemeButton.vue'
 import AuthSky from './components/AuthSky.vue'
 import BookSpirit from './components/BookSpirit.vue'
 import TaskPanel from './components/TaskPanel.vue'
@@ -22,6 +23,7 @@ const expired = ref(false)
 const session = ref<{token:string;user:User} | null>(null);
 
 //资料库组件实例引用
+const questionPanel = ref<InstanceType<typeof QuestionPanel> | null>(null)
 const documentPanel = ref<InstanceType<typeof DocumentPanel> | null>(null)
 const taskPanel = ref<InstanceType<typeof TaskPanel> | null>(null)
 const panel = ref<Panel>('qa')
@@ -54,6 +56,22 @@ async function visitLibrary(action: 'search' | 'add') {
   await nextTick()
   if (action === 'search') documentPanel.value?.focusKeyword()
   else documentPanel.value?.openCreate()
+}
+
+function searchShortcut(event: KeyboardEvent) {
+  if (!session.value || event.isComposing || event.altKey || event.shiftKey ||
+      !(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 'k' ||
+      document.querySelector('dialog[open]')) return
+  event.preventDefault()
+  void visitLibrary('search')
+}
+onMounted(() => window.addEventListener('keydown', searchShortcut))
+onBeforeUnmount(() => window.removeEventListener('keydown', searchShortcut))
+
+async function askDocument(title: string) {
+  panel.value = 'qa'
+  await nextTick()
+  questionPanel.value?.insertTitle(title)
 }
 
 //创建来源选择状态
@@ -92,23 +110,19 @@ function sessionExpired() {
   <main :class="{ 'auth-page': !session }">
     <AuthSky v-if="!session" />
     <header v-if="!session" class="masthead">
-      <h1>
-        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
-          <rect width="32" height="32" rx="9" fill="#6939b5"/>
-          <path d="M6 9q5-1 10 2 5-3 10-2v14q-5-1-10 2-5-3-10-2zM16 11v14"
-            fill="none" stroke="white" stroke-width="1.8" stroke-linejoin="round"/>
-        </svg>
-        课程资料问答与任务管理系统
+      <h1><img src="/favicon.svg" width="38" height="38" alt="" />CiteTask
+        <span>课程资料问答与任务管理系统</span>
       </h1>
+      <ThemeButton />
     </header>
-    <WorkspaceShell v-if="session" v-model="panel" :token="session.token" v-slot="{ empty }"
+    <WorkspaceShell v-if="session" v-model="panel" :token="session.token" v-slot="{ empty, count }"
       :username="session.user.username" :library-version="libraryVersion" :stats="taskPanel?.stats"
       :selected="selection.selectedSources.value.length" @logout="Logout"
-      @open="documentPanel?.openDetail($event)" @add="visitLibrary('add')">
+      @search="visitLibrary('search')" @open="documentPanel?.openDetail($event)" @add="visitLibrary('add')">
 
-      <QuestionPanel v-show="panel === 'qa'" :token="session.token" :library-version="libraryVersion"
+      <QuestionPanel ref="questionPanel" v-show="panel === 'qa'" :token="session.token" :library-version="libraryVersion"
         :suggestions-enabled="suggestionsEnabled"
-        :username="session.user.username" :active="panel === 'qa'" :empty="empty"
+        :username="session.user.username" :active="panel === 'qa'" :empty="empty" :count="count"
         @locate-source="documentPanel?.openDetail($event)"
         @task-created="taskPanel?.refreshTasks(1)" @view-task="viewTask"
         @library="visitLibrary" @manage-memory="panel = 'memories'" />
@@ -127,6 +141,8 @@ function sessionExpired() {
       <DocumentPanel
         v-show="panel === 'documents'"
         ref="documentPanel"
+        :can-ask="questionPanel?.canInsert ?? false"
+        @ask="askDocument"
         :task-saving="taskPanel?.saving ?? false"
         @create-task="startTask"
         @changed="libraryVersion++"
@@ -136,7 +152,13 @@ function sessionExpired() {
     </WorkspaceShell>
 
     <div v-else class="auth-layout">
-      <BookSpirit />
+      <div class="cover">
+        <BookSpirit />
+        <div class="caption">
+          <strong>每个答案，都有出处。</strong>
+          <p>从课程资料中找答案，把引用的原文带进任务清单。</p>
+        </div>
+      </div>
       <AuthPanel :previous-username="previousUsername" :expired="expired"
         @authenticated="enterWorkspace" />
     </div>
@@ -144,68 +166,32 @@ function sessionExpired() {
 </template>
 
 <style scoped>
-main { --purple: #6939b5; font-size: 16px; line-height: 1.6; }
-:global(#app:has(> .auth-page)) { width: 100%; border: 0; }
 .auth-page {
-  position: relative;
-  isolation: isolate;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  overflow: clip;
-  background:
-    radial-gradient(ellipse at 70% 85%, #ffe7ee, transparent 48%),
-    radial-gradient(ellipse at 5% 30%, #d4d1ff, transparent 58%),
-    linear-gradient(140deg, #f4f2ff, #dcedff 53%, #e7ddff 87%);
-}
-.auth-page .masthead {
-  width: min(90%, 1320px);
-  margin: 0 auto;
-  padding: clamp(18px, 3.8vh, 38px) 0 0;
-}
-.auth-page h1 { color: #27204a; }
-.auth-layout {
-  flex: 1;
-  width: min(89%, 1190px);
-  margin: 0 auto;
-  padding: 24px 0 clamp(32px, 9vh, 100px);
-  display: grid;
-  align-items: center;
-  grid-template-columns: minmax(0, 1fr) clamp(330px, 36vw, 416px);
-  gap: clamp(20px, 4vw, 62px);
-}
-@media (min-width: 761px) and (max-height: 750px) {
-  .auth-layout { padding-block: 14px 28px; }
-  .auth-layout .spirit { max-width: clamp(400px, 90svh, 670px); }
-}
-@media (max-width: 760px) {
-  .auth-page .masthead { justify-content: center; padding: 16px 0 0; }
-  .auth-layout {
-    width: min(100% - 32px, 416px);
-    grid-template-columns: minmax(0, 1fr);
-    align-content: center;
-    gap: 0;
-    padding: 0 0 24px;
-  }
-  .auth-layout .spirit { width: clamp(152px, 30svh, 258px); }
-  .auth-layout:has(#confirmation) .spirit { width: clamp(134px, 100svh - 535px, 258px); }
-}
-@media (prefers-color-scheme: dark) {
-  .auth-page { background: radial-gradient(ellipse at 30% 58%, #604490, transparent 65%), linear-gradient(125deg,#252240,#141930); }
-  .auth-page h1 { color: #f2ebff; }
+  position: relative; isolation: isolate; min-height: 100svh;
+  display: flex; flex-direction: column; overflow: clip;
+  background: radial-gradient(ellipse at 22% 54%, var(--active), transparent 60%), var(--canvas);
 }
 .masthead, h1 { display: flex; align-items: center; gap: 12px; }
-.masthead {
-  padding: 20px 5% 14px;
-  justify-content: space-between;
-  flex-wrap: wrap;
+.masthead { justify-content: space-between; width: min(90%, 1340px); margin: 0 auto; padding-top: clamp(16px,4vh,40px); }
+h1 { font: bold 28px var(--serif); letter-spacing: -.9px; }
+h1 span { font: 14px var(--sans); color: var(--label); letter-spacing: .6px; border-left: 1px solid var(--line); padding-left: 16px; margin-left: 5px; }
+.auth-layout {
+  flex: 1; width: min(88%, 1140px); margin: 0 auto; display: grid;
+  grid-template-columns: minmax(0,1fr) clamp(336px,36vw,436px);
+  align-items: center; gap: 6%; padding: 20px 0 clamp(34px,9vh,104px);
 }
-h1 { margin: 0; letter-spacing: 0; font-size: 20px; font-weight: 650; }
-h1 svg { flex: none; }
-
-@media (prefers-color-scheme: dark) { main { --purple: #d1afff; } }
-@media (max-width: 600px) {
-  h1 { font-size: 16px; gap: 8px; }
-  .masthead { gap: 8px; padding-block: 14px 0; }
+.cover { text-align: center; }
+.cover .spirit { max-width: min(65vh,590px); }
+.caption { margin-top: 12px; font-size: 15px; color: var(--label); }
+.caption strong { font: bold clamp(25px,2.5vw,36px)/1.5 var(--serif); letter-spacing: 2px; }
+.caption p { margin-top: 6px; }
+@media(max-width:760px) {
+  .masthead { width: min(100% - 36px,420px); padding-top: 12px; }
+  h1 { font-size: 24px; gap: 8px; }
+  h1 img { width: 32px; height: 32px; }
+  h1 span, .caption { display: none; }
+  .auth-layout { width: min(100% - 32px,420px); grid-template-columns: minmax(0,1fr); align-content: center; gap: 4px; padding: 0 0 22px; }
+  .cover .spirit { width: clamp(136px,32svh,268px); }
+  .auth-layout:has(#confirmation) .spirit { width: clamp(94px,100svh - 565px,238px); }
 }
 </style>

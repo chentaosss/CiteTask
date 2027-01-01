@@ -139,7 +139,7 @@ onMounted(() => search(1))
 </template>
 
 <style scoped>
-.conflict { margin-top: 12px; padding: 12px; border: 1px solid var(--accent-border); border-radius: 8px; }
+.conflict { margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
 .conflict button { margin-top: 8px; }
 .target-name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 </style>

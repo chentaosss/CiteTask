@@ -13,8 +13,8 @@ import type { Task } from '../taskSources'
 type ChunkTarget = Pick<SearchHit, 'document_id' | 'chunk_id'>
 
 //接受父组件传递的令牌
-const props = defineProps<{ token: string; taskSaving: boolean }>()
-const emit = defineEmits<{ 'create-task': []; changed: [] }>()
+const props = defineProps<{ token: string; taskSaving: boolean; canAsk: boolean }>()
+const emit = defineEmits<{ 'create-task': []; changed: []; ask: [title: string] }>()
 const keywordInput = ref<HTMLInputElement>()
 
 function focusKeyword() {
@@ -36,7 +36,7 @@ const {
 
 const {
     api, keyword, active, pageSize, rows, total, loading, errorMessage, load, goTo, resetSearch, getDocument,
-} = useDocumentBrowser(props.token)
+} = useDocumentBrowser(props.token, 6)
 
 const targetSources = shallowRef<readonly SelectedSource[] | null>(null)
 
@@ -371,6 +371,17 @@ async function deleteDocument() {
     saveMessage.value = message
 }
 
+function jumpToHit() {
+    const box = dialog.value
+    const hit = box?.querySelector<HTMLElement>('.hit')
+    if (!box || !hit) return
+    const header = box.querySelector('header')?.offsetHeight ?? 0
+    const room = Math.max(0, box.clientHeight - header - hit.offsetHeight)
+    // 短文档优先保留完整操作栏。长段落从首行开始阅读。
+    const top = hit.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop
+    box.scrollTop = top + hit.offsetHeight <= box.clientHeight ? 0 : top - header - Math.max(8, room / 2)
+}
+
 //打开资料详情或定位指定原文片段
 async function openDetail(row: DocumentItem | ChunkTarget | SearchHit) {
     const box = dialog.value
@@ -433,7 +444,7 @@ async function openDetail(row: DocumentItem | ChunkTarget | SearchHit) {
         await nextTick()
 
         //自动滚动到命中段落
-        box.querySelector('.hit')?.scrollIntoView({block: 'center'})
+        jumpToHit()
     }catch(error) {
         if(current !== requestId || !box.open) return
 
@@ -507,7 +518,7 @@ onMounted(resetSearch)
                 />
 
             <button type="submit" :disabled="loading">
-                搜索资料
+                <Glyph name="search" :size="17" />搜索资料
             </button>
 
             <button type="button" :disabled="loading || !keyword.trim()" @click="load('search',keyword.trim(),1)">
@@ -530,7 +541,7 @@ onMounted(resetSearch)
 
         <!-- 查询结果 -->
         <template v-else>
-            <p aria-live="polite">
+            <p class="matches" aria-live="polite">
                 {{ active.q ? '“' + active.q + '”' : '全部资料' }}
                 ·共 {{ total }}
                 {{ active.mode === 'documents' ? '份资料' : '个原文片段' }}
@@ -577,15 +588,20 @@ onMounted(resetSearch)
                         · 正文首次命中第{{ row.match_position }}段
                     </span>
 
-                    <small>
-                        更新于{{ new Date(row.updated_at).toLocaleString('zh-CN') }}
-                    </small>
+                    <small>更新于 {{ new Date(row.updated_at).toLocaleString('zh-CN', { dateStyle: 'medium', timeStyle: 'short' }) }}</small>
                 </template>
 
                 <!-- 查看详情或定位原文 -->
-                <button type="button" @click="openDetail(row)">
-                    {{ 'chunk_id' in row ? '定位原文' : '查看详情' }}
-                </button>
+                <div class="row-actions">
+                    <button v-if="'id' in row && !/[《》]/.test(row.title)" type="button"
+                        :disabled="!canAsk" :title="canAsk ? '将资料标题插入提问框' : '请先完成正在处理的提问或记忆'"
+                        @click="emit('ask', row.title)">
+                        <Glyph name="qa" :size="16" />指定提问
+                    </button>
+                    <button type="button" @click="openDetail(row)">
+                        {{ 'chunk_id' in row ? '定位原文' : '查看详情' }}<Glyph name="right" :size="14" />
+                    </button>
+                </div>
             </article>
 
             <!-- 分页区域 -->
@@ -676,12 +692,13 @@ onMounted(resetSearch)
         </dialog>
 
         <!-- 资料详情弹窗 -->
-        <dialog ref="dialog" aria-labelledby="detail-title" @cancel="deleting && $event.preventDefault()">
+        <dialog class="reader" ref="dialog" aria-labelledby="detail-title" @cancel="deleting && $event.preventDefault()">
 
             <!-- 弹窗标题 -->
             <header>
                 <h3 id="detail-title"> {{ detail?.title ?? '资料详情' }} </h3>
 
+                <button v-if="hitId" type="button" class="jump" @click="jumpToHit">回到命中段</button>
                 <button type="button" :disabled="deleting" @click="dialog?.close()">
                     关闭
                 </button>
@@ -750,7 +767,7 @@ onMounted(resetSearch)
     margin-block: 16px;
     padding: 16px;
     background: var(--accent-bg);
-    border: 1px solid var(--accent-border);
+    border: 1px solid var(--line);
     border-radius: 12px;
 }
 .selection-tray h3 { margin: 0; font-size: 1rem; }
@@ -840,7 +857,7 @@ dialog header {
 dialog header h3 { font-size: 19px; margin: 0; max-height: 4.5em; overflow-y: auto; }
 dialog article { font-size: 16px; padding-inline: 10px; }
 dialog article label { display: inline-flex; gap: 4px; align-items: center; margin-left: 12px; font-size: 14px; color: var(--text); }
-dialog article input { flex: none; accent-color: #6939b5; }
+dialog article input { flex: none; width: 16px; height: 16px; margin: 0; accent-color: var(--action); }
 dialog article p { margin-top: 5px; }
 .detail-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; font-size: 14px; color: var(--text); }
 .detail-actions p { margin-right: auto; }
@@ -857,8 +874,8 @@ dialog button:hover { border-color: var(--accent); }
 
 /* 命中段落高亮 */
 .hit {
-    background: var(--accent-bg);
-    border-left: 4px solid var(--accent);
+    background: var(--highlight);
+    border-left: 4px solid var(--gold);
     padding-left: 12px;
     scroll-margin-top: 80px;
 }
@@ -878,7 +895,7 @@ dialog.document-editor { max-height: 92dvh; }
     justify-content: center;
     gap: 14px;
     background: var(--accent-bg);
-    border: 1px dashed var(--accent-border);
+    border: 1px dashed var(--line);
     color: var(--accent);
     text-align: left;
     padding: 14px;
@@ -890,7 +907,7 @@ dialog.document-editor { max-height: 92dvh; }
 .import-file small { margin-top: 4px; }
 .import-file.dragging, .import-file:hover { border-color: var(--accent); background: var(--social-bg); }
 .editor-form [role=alert] { color: light-dark(#b42318, #fda29b); margin: 0; font-size: 14px; }
-.editor-actions button[type=submit] { background: #6939b5; color: white; }
+.editor-actions button[type=submit] { background: var(--action); color: white; }
 .editor-form :disabled { opacity: .65; cursor: wait; }
 
 /* 标题和正文输入区域 */
@@ -921,5 +938,35 @@ dialog.document-editor { max-height: 92dvh; }
     display: flex;
     justify-content: flex-end;
     gap: 8px;
+}
+
+.reader header { z-index: 1; border-bottom: 1px solid var(--border); }
+.reader h3 { margin-right: auto; }
+.reader .jump { color: var(--accent); border: 0; background: var(--accent-bg); }
+.reader .detail-actions { padding-top: 12px; }
+.reader .detail-actions button:last-child { color: var(--danger); }
+.reader article { padding: 17px 14px; font-size: 14px; }
+.reader article .content { font-size: 16px; line-height: 1.85; margin-top: 8px; }
+.reader article label { float: right; margin: 0; cursor: pointer; }
+.reader .hit span { color: var(--gold); font-weight: 600; }
+.reader article:has(:checked) { box-shadow: inset 0 0 0 2px var(--accent); }
+.reader article:has(:checked), .reader .hit { border-radius: 8px; }
+.reader article .content { clear: both; }
+.matches { margin-bottom: 12px; color: var(--muted); }
+.row-actions { display: flex; gap: 8px; grid-column: 3; grid-row: 1 / 4; }
+@media(max-width:760px) {
+    .row-actions { grid-column: 1 / -1; grid-row: auto; margin-top: 6px; }
+    .reader header { flex-wrap: wrap; gap: 8px; }
+    .reader h3 { font-size: 17px; }
+    .reader .detail-actions p { flex-basis: 100%; }
+    .reader header { padding-block: 10px; }
+    .reader header button { font-size: 13px; padding: 7px; }
+    dialog.reader { width: 94vw; max-height: 86dvh; padding-inline: 14px; }
+    .reader article { padding: 12px 8px; }
+    .reader article label { min-height: 24px; }
+    .reader article .content { padding-top: 4px; }
+}
+@media(max-width:350px) {
+    .reader article label { display: flex; float: none; }
 }
 </style>

@@ -30,15 +30,15 @@ const stars = [
       <defs>
         <linearGradient id="sky-back" x2="0" y2="1">
           <stop stop-color="#fff" stop-opacity=".84"/>
-          <stop offset="1" stop-color="#d4d1ff" stop-opacity=".65"/>
+          <stop offset="1" stop-color="#e6e7cb" stop-opacity=".65"/>
         </linearGradient>
         <linearGradient id="sky-front" x2="0" y2="1">
-          <stop stop-color="#fff" stop-opacity=".9"/>
-          <stop offset="1" stop-color="#f4f2ff"/>
+          <stop stop-color="#b4d3b8"/>
+          <stop offset="1" stop-color="#8abb9f"/>
         </linearGradient>
         <linearGradient id="sky-middle" x2="0" y2="1">
-          <stop stop-color="#ffffff"/>
-          <stop offset="1" stop-color="#e1dfff"/>
+          <stop stop-color="#dbe8d3"/>
+          <stop offset="1" stop-color="#c8deca"/>
         </linearGradient>
       </defs>
       <path fill="url(#sky-back)" d="M0 24Q121-14 147 101Q211 85 233 144Q300 123 327 200Q437 161 471 252Q520 212 575 252Q670 169 769 238Q831 152 923 206Q988 113 1060 173Q1101 94 1190 120Q1266 16 1390 97Q1432 34 1499 54Q1540 -1 1600 14V410H0Z"/>
@@ -55,17 +55,18 @@ const stars = [
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb,var(--accent) 13%,transparent) .85px, transparent 1px) 0 0 / 22px 22px;
 }
-.dust { opacity: .75; }
+.dust { opacity: .35; }
 .star {
   position: absolute;
-  color: white;
+  color: #70ae94;
   opacity: .75;
   filter: drop-shadow(0 0 4px #fff);
   animation: twinkle 4.9s ease-in-out infinite;
 }
 .star:nth-child(3n) { animation-duration: 3.6s; }
-.star:nth-child(4n) { color: #fff1bc; animation-duration: 6.2s; }
+.star:nth-child(4n) { color: #ecac4a; animation-duration: 6.2s; }
 @keyframes twinkle {
   0%, 100% { opacity: .23; transform: scale(.55); }
   40% { opacity: .68; transform: scale(.85); }
@@ -76,7 +77,7 @@ const stars = [
 .clouds {
   position: absolute;
   width: 120%;
-  height: 41%;
+  height: 32%;
   left: -10%;
   bottom: -2%;
 }
@@ -103,11 +104,8 @@ const stars = [
   .clouds { height: 31%; width: 184%; left: -42%; }
   .star:nth-child(3n) { display: none; }
 }
-@media (prefers-color-scheme: dark) {
-  .clouds { opacity: .16; }
-  .dust { opacity: .38; }
-  .star { filter: drop-shadow(0 0 5px #c2bfff); }
-}
+:global([data-workspace=dark] .sky .clouds) { opacity: .13; }
+:global([data-workspace=dark] .sky .star) { filter: none; }
 @media (prefers-reduced-motion: reduce) {
   .star, .clouds path { animation: none; }
 }

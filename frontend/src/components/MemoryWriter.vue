@@ -115,7 +115,7 @@ label { color: var(--text-h); font-size: 16px; }
 textarea, .preview { display: block; width: 100%; margin-top: 9px; padding: 12px; border: 1px solid var(--border);
   border-radius: 12px; background: var(--code-bg); color: var(--text-h); font: inherit; box-sizing: border-box;
   resize: vertical; overflow-wrap: anywhere; white-space: pre-wrap; }
-textarea:focus { outline: 2px solid var(--purple); outline-offset: 1px; }
+textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .meta, footer { display: flex; align-items: center; gap: 12px; }
 .meta { justify-content: space-between; margin: 6px 0 12px; font-size: 13px; }
 .preview { margin-bottom: 14px; }
@@ -123,7 +123,7 @@ textarea:focus { outline: 2px solid var(--purple); outline-offset: 1px; }
 footer { margin-top: 20px; justify-content: flex-end; }
 button { cursor: pointer; border-radius: 9px; font: inherit; padding: 8px 16px; border: 1px solid var(--border);
   color: var(--text-h); background: var(--bg); }
-.primary, .remove { color: white; background: #6939b5; border-color: transparent; font-weight: 600; }
+.primary, .remove { color: white; background: var(--action); border-color: transparent; font-weight: 600; }
 .remove { background: #aa2e3b; }
 button:disabled { opacity: .55; cursor: not-allowed; }
 </style>

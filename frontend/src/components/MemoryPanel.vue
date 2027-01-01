@@ -2,6 +2,7 @@
 import { useWorkspaceApi } from '../composables/useWorkspaceApi'
 import axios from 'axios'
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
+import Glyph from './Glyph.vue'
 import MemoryWriter, { type CustomMemory } from './MemoryWriter.vue'
 
 const props = defineProps<{ token: string; active: boolean }>()
@@ -184,12 +185,12 @@ function submit() {
         <p>告诉我你喜欢怎样的回答。只记住你确认保存的内容。</p>
       </div>
       <svg class="sliders" viewBox="0 0 140 84" fill="none" aria-hidden="true">
-        <g stroke="#7853ba" stroke-width="2" stroke-linecap="round">
-          <rect x="26" y="14" width="92" height="63" rx="11" fill="#cdb8fe"/>
-          <rect x="19" y="7" width="92" height="63" rx="11" fill="#f3edff"/>
+        <g stroke="var(--accent)" stroke-width="2" stroke-linecap="round">
+          <rect x="26" y="14" width="92" height="63" rx="11" fill="var(--active)"/>
+          <rect x="19" y="7" width="92" height="63" rx="11" fill="var(--accent-bg)"/>
           <path d="M34 24h62M34 39h62M34 54h62"/>
           <g fill="white"><circle cx="48" cy="24" r="5"/><circle cx="66" cy="54" r="5"/></g>
-          <circle cx="82" cy="39" r="5" fill="#b697f0"/>
+          <circle cx="82" cy="39" r="5" fill="#f0bc78"/>
           <path d="M6 48v10M1 53h10M125 8v12m-6-6h12"/>
         </g>
       </svg>
@@ -203,14 +204,14 @@ function submit() {
     <div class="custom-head">
       <h3>自定义记忆 <small v-if="loaded">{{ customRows.length }} / 10</small></h3>
       <button class="add" :disabled="busy || !loaded || customRows.length >= 10" @click="writer?.open()">
-        <span aria-hidden="true">＋</span> 添加记忆
+        <Glyph name="add" :size="17" />添加记忆
       </button>
     </div>
     <div v-if="loaded && !customRows.length" class="starter">
-      <p>还没有自定义记忆。可以从下面的例子开始，也可以在智能问答里输入「记住……」。</p>
+      <p>还没有自定义记忆。选一个例子开始编辑，或在智能问答中输入「记住……」。</p>
       <div class="samples">
         <button v-for="sample in ['以后叫我小林', '讲新概念时用生活中的例子帮我理解', '答完后出一道自测题', '提醒我提交前核对原文']"
-          :key="sample" :disabled="busy" @click="writer?.open(sample)">{{ sample }}</button>
+          :key="sample" :disabled="busy" @click="writer?.open(sample)">{{ sample }}<Glyph name="enter" :size="14" /></button>
       </div>
     </div>
     <article v-for="(row, i) in customRows" :key="row.id" class="custom" :aria-label="'自定义记忆 ' + (i+1)">
@@ -232,7 +233,7 @@ function submit() {
     <div class="bar">
       <h3>快捷设置</h3>
       <span>{{ loaded ? (shortcuts.length ? '已保存 ' + shortcuts.length + ' 项偏好' : '尚未保存偏好') : '我的设置' }}</span>
-      <button :disabled="busy" @click="refresh">刷新</button>
+      <button :disabled="busy" @click="refresh"><Glyph name="refresh" :size="15" />刷新</button>
     </div>
     <p v-if="!loaded && busy" role="status">正在加载偏好…</p>
     <template v-if="loaded">
@@ -296,7 +297,7 @@ function submit() {
 
 <style scoped>
 .memories {
-  --tint: color-mix(in srgb, var(--purple) 8%, var(--bg));
+  --tint: color-mix(in srgb, var(--accent) 8%, var(--bg));
   --danger: light-dark(#ac303d, #ffa6ad);
   max-width: 760px; margin: 38px auto; padding: 0 5%; text-align: left;
 }
@@ -313,16 +314,17 @@ h3 { font-size: 18px; margin: 0 0 4px; color: var(--text-h); font-weight: 600; }
 .memories .suggest-setting { gap: 16px; justify-content: space-between; background: var(--bg); border-radius: 14px; padding: 15px 18px; }
 .suggest-setting strong { margin-bottom: 4px; }
 .suggest-setting span span { font-size: 13px; }
-.suggest-setting input { appearance: none; width: 39px; height: 23px; border-radius: 16px; background: #80798c; padding: 3px; cursor: pointer; }
-.suggest-setting input:checked { background: #795be7; }
+.suggest-setting input { appearance: none; width: 39px; height: 23px; border-radius: 16px; background: var(--muted); padding: 3px; cursor: pointer; }
+.suggest-setting input:checked { background: var(--action); }
 .suggest-setting input::before { content: ''; display: block; width: 17px; height: 17px; background: white; border-radius: 50%; transition: transform .16s; }
 .suggest-setting input:checked::before { transform: translateX(16px); }
 small { font: 14px var(--sans); color: var(--text); margin-left: 4px; }
 .starter { background: var(--tint); padding: 18px; border-radius: 14px; font-size: 15px; }
 .samples { margin-top: 12px; gap: 8px; }
-.samples button { border: 1px solid var(--border); background: var(--bg); padding: 6px 11px; border-radius: 16px; }
-.custom-head .add { background: #6939b5; color: white; padding: 9px 14px; }
-.custom-head .add:hover:not(:disabled) { background: #563096; }
+.samples button:hover { border-color: var(--accent); }
+.samples button { text-align: left; border: 1px solid var(--border); background: var(--bg); padding: 6px 11px; border-radius: 16px; }
+.custom-head .add { background: var(--action); color: white; padding: 9px 14px; }
+.custom-head .add:hover:not(:disabled) { background: var(--action); }
 .custom { padding: 15px 0; }
 .custom .info { min-width: 0; }
 .custom p { color: var(--text-h); white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -330,11 +332,11 @@ small { font: 14px var(--sans); color: var(--text); margin-left: 4px; }
 .policy { margin-top: 10px; font-size: 13px; line-height: 1.65; }
 article { gap: 16px; padding: 24px 0; border-bottom: 1px solid var(--border); }
 .icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
-  background: var(--tint); color: var(--purple); align-self: flex-start; }
+  background: var(--tint); color: var(--accent); align-self: flex-start; }
 .info { flex: 1; font-size: 15px; }
 time { display: block; margin-top: 4px; font-size: 13px; font-variant-numeric: tabular-nums; }
 .actions, footer { gap: 12px; }
-button { background: none; border: 0; border-radius: 8px; color: var(--purple); cursor: pointer;
+button { background: none; border: 0; border-radius: 8px; color: var(--accent); cursor: pointer;
   font: inherit; font-size: 14px; padding: 9px 6px; gap: 6px; font-weight: 550; }
 button:hover:not(:disabled), .set, .note, .chosen { background: var(--tint); }
 button:disabled { opacity: .55; cursor: not-allowed; }
@@ -343,11 +345,11 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 .danger, [role=alert] { color: var(--danger); }
 [role=switch] { margin-right: 10px; }
 [aria-checked=false] { color: var(--text); }
-.track { display: flex; align-items: center; padding: 3px; background: #80798c; width: 30px; border-radius: 16px; }
+.track { display: flex; align-items: center; padding: 3px; background: var(--muted); width: 30px; border-radius: 16px; }
 .track::before { content: ''; width: 15px; height: 15px; background: white; border-radius: 50%; }
-[aria-checked=true] .track { background: #6939b5; justify-content: flex-end; }
+[aria-checked=true] .track { background: var(--action); justify-content: flex-end; }
 [role=status], [role=alert], .note, dialog { font-size: 14px; }
-[role=status] { color: var(--purple); min-height: 1.6em; }
+[role=status] { color: var(--accent); min-height: 1.6em; }
 [role=status], [role=alert] { margin-top: 12px; }
 .note { margin-top: 14px; padding: 13px 16px; border-radius: 10px; }
 dialog { box-sizing: border-box; width: min(448px, 92vw); border: 1px solid var(--border); border-radius: 18px;
@@ -355,12 +357,12 @@ dialog { box-sizing: border-box; width: min(448px, 92vw); border: 1px solid var(
 dialog::backdrop { background: rgb(20 12 35 / 38%); }
 dialog h3 { margin-bottom: 18px; font-size: 21px; }
 label { gap: 12px; padding: 13px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; cursor: pointer; }
-.chosen { border-color: var(--purple); }
+.chosen { border-color: var(--accent); }
 strong { display: block; font-size: 16px; font-weight: 600; color: var(--text-h); }
-input { margin: 0; accent-color: #6939b5; width: 17px; height: 17px; flex: none; }
+input { margin: 0; accent-color: var(--action); width: 17px; height: 17px; flex: none; }
 footer { justify-content: flex-end; margin-top: 20px; }
 footer button { padding-inline: 16px; }
-.save, .save:hover:not(:disabled) { background: #6939b5; color: white; }
+.save, .save:hover:not(:disabled) { background: var(--action); color: white; }
 .remove, .remove:hover:not(:disabled) { background: #aa2e3b; color: white; }
 @media (max-width: 600px) {
   .custom .info { flex-basis: 100%; }
@@ -378,5 +380,9 @@ footer button { padding-inline: 16px; }
   [role=switch] { margin-right: auto; padding-left: 0; }
   .set { padding-inline: 8px; }
   dialog { padding: 20px; }
+}
+@media(min-width: 960px) {
+  .samples { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .samples button { justify-content: space-between; padding: 11px 14px; }
 }
 </style>

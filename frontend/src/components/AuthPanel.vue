@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Glyph from './Glyph.vue'
 import axios from 'axios'
 import { nextTick, ref } from 'vue'
 
@@ -11,6 +12,7 @@ const registering = ref(false)
 const username = ref(props.previousUsername)
 const password = ref('')
 const confirmation = ref('')
+const visible = ref(false)
 const busy = ref(false)
 const message = ref(props.expired ? '登录已过期，请重新登录' : '')
 const nameInput = ref<HTMLInputElement>()
@@ -19,6 +21,7 @@ const confirmationInput = ref<HTMLInputElement>()
 
 async function switchMode() {
   if (busy.value) return
+  visible.value = false
   registering.value = !registering.value
   message.value = password.value = confirmation.value = ''
   if (registering.value && username.value === props.previousUsername) username.value = ''
@@ -71,7 +74,7 @@ async function submit() {
     novalidate @submit.prevent="submit" @input="message = ''">
     <header>
       <h2 id="auth-heading">{{ registering ? '注册账号' : '登录工作区' }}</h2>
-      <p>{{ registering ? '注册后即可进入你的个人工作区。' : '继续查看你的资料、问答和任务。' }}</p>
+      <p>{{ registering ? '注册后即可进入你的个人工作区。' : '欢迎回来，继续上次的学习。' }}</p>
     </header>
     <div>
       <label for="username">用户名</label>
@@ -80,10 +83,15 @@ async function submit() {
     </div>
     <div>
       <label for="password">密码</label>
-      <input id="password" name="password" ref="passwordInput" v-model="password" type="password"
-        :autocomplete="registering ? 'new-password' : 'current-password'"
-        :placeholder="registering ? '请设置密码' : '请输入密码'"
-        :aria-describedby="registering ? 'password-hint' : undefined" :readonly="busy" required />
+      <div class="credential">
+        <input id="password" name="password" ref="passwordInput" v-model="password" :type="visible ? 'text' : 'password'"
+          :autocomplete="registering ? 'new-password' : 'current-password'"
+          :placeholder="registering ? '请设置密码' : '请输入密码'"
+          :aria-describedby="registering ? 'password-hint' : undefined" :readonly="busy" required />
+        <button type="button" :aria-label="visible ? '隐藏密码' : '显示密码'" :disabled="busy" @click="visible = !visible">
+          <Glyph :name="visible ? 'hide' : 'eye'" :size="18" />
+        </button>
+      </div>
       <p v-if="registering" id="password-hint">8～128 个字符，不能全为空格</p>
     </div>
     <div v-if="registering">
@@ -94,6 +102,7 @@ async function submit() {
     <p v-if="message" role="alert">{{ message }}</p>
     <button type="submit" :disabled="busy">
       {{ registering ? (busy ? '正在注册…' : '注册并进入工作区') : (busy ? '正在登录…' : '登录') }}
+      <Glyph v-if="!busy" name="forward" :size="18" />
     </button>
     <p class="switch">
       {{ registering ? '已有账号？' : '还没有账号？' }}
@@ -107,42 +116,34 @@ async function submit() {
   box-sizing: border-box;
   width: 100%;
   padding: clamp(24px, 3.2vw, 38px);
-  background: color-mix(in srgb, var(--bg) 94%, transparent);
-  text-align: left;
-  display: grid;
-  gap: 18px;
-  border: 1px solid color-mix(in srgb, var(--bg) 86%, #c8b9f5);
-  border-radius: 22px;
-  box-shadow: 0 22px 58px rgb(80 54 150 / 12%), 0 4px 12px rgb(80 54 150 / 4%);
-}
-h2 { font-size: 26px; font-weight: 650; }
-label { color: var(--text-h); font-size: 15px; font-weight: 550; }
-p { font-size: 14px; }
-input, button { font: inherit; border-radius: 8px; }
-input {
-  box-sizing: border-box;
-  width: 100%;
-  margin-top: 5px;
-  padding: 10px 12px;
-  border: 1px solid var(--border);
   background: var(--bg);
-  color: var(--text-h);
+  display: grid; gap: 20px; border: 1px solid var(--border); border-radius: 22px;
+  box-shadow: var(--shadow), 0 26px 80px #2c442a0d;
 }
-input:focus { outline: 2px solid var(--accent-border); border-color: var(--purple); }
+h2 { font-size: 28px; margin-bottom: 6px; }
+label { color: var(--text-h); font-size: 14px; font-weight: 600; }
+p { font-size: 14px; }
+input, button { font: inherit; border-radius: 10px; }
+input {
+  box-sizing: border-box; width: 100%; margin-top: 6px; padding: 10px 14px;
+  border: 1px solid var(--line); background: var(--social-bg); color: var(--text-h);
+}
+input::placeholder { color: var(--muted); font-size: 14px; }
+input:focus { outline: 3px solid var(--active); border-color: var(--accent); }
+.credential { position: relative; }
+.credential input { padding-right: 46px; }
+.credential button { position: absolute; right: 2px; inset-block: 8px 2px; width: 42px; display: grid; place-items: center; color: var(--text); }
 #password-hint { margin-top: 5px; font-size: 13px; }
-button { border: 0; cursor: pointer; font-weight: 600; }
+button { border: 0; font-weight: 600; background: none; color: var(--accent); }
 button[type=submit] {
-  color: white;
-  background: linear-gradient(110deg, #8055e8, #6636c4);
-  padding: 11px;
-  box-shadow: 0 5px 12px #6837be29;
+  color: white; background: var(--action); padding: 12px;
+  display: flex; align-items: center; gap: 10px; justify-content: center;
 }
-button[type=submit]:enabled:hover { background: #562b9c; }
-button:disabled { cursor: wait; opacity: .65; }
+button[type=submit]:enabled:hover { filter: brightness(.93); }
 .switch { text-align: center; }
-.switch button { background: none; color: var(--purple); padding: 3px; }
+.switch button { padding: 3px; }
 .switch button:hover { text-decoration: underline; }
-[role=alert] { color: #b42318; }
+[role=alert] { color: var(--danger); }
 @media (max-width: 760px) {
   .login { gap: 13px; padding: 22px; border-radius: 18px; }
   h2 { font-size: 23px; }
@@ -151,5 +152,4 @@ button:disabled { cursor: wait; opacity: .65; }
 @media (max-width: 760px) and (max-height: 740px) {
   .login { gap: 10px; padding-block: 17px; }
 }
-@media (prefers-color-scheme: dark) { [role=alert] { color: #fda29b; } }
 </style>

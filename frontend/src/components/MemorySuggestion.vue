@@ -57,7 +57,7 @@ function finish(confirmed: boolean) {
 
 <style scoped>
 .suggestion, .saved { margin-top: 16px; padding: 16px 18px; display: flex; align-items: flex-start; gap: 12px;
-  border: 1px solid var(--accent-border); border-radius: 15px; background: var(--accent-bg);
+  border: 1px solid var(--line); border-radius: 15px; background: var(--accent-bg);
   font-size: 14px; color: var(--accent); }
 .body { flex: 1; min-width: 0; }
 .body p { margin: 6px 0 10px; color: var(--text-h); font-size: 15px; line-height: 1.7; }

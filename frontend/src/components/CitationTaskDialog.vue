@@ -145,15 +145,15 @@ input:not([type=checkbox]), button {
 }
 .choice:has(:checked:enabled) { background: var(--tint); border-color: var(--line); }
 .choice:has(:disabled) { opacity: .65; }
-input[type=checkbox] { accent-color: #6939b5; margin: 3px 0; width: 17px; height: 17px; }
-strong { color: var(--purple); }
+input[type=checkbox] { accent-color: var(--action); margin: 3px 0; width: 17px; height: 17px; }
+strong { color: var(--accent); }
 .excerpt { display: block; margin-top: 4px; white-space: pre-wrap; }
 footer { border-top: 1px solid var(--border); justify-content: flex-end; }
 footer p { margin-right: auto; }
 [role=alert] { width: 100%; color: light-dark(#a13032, #ffaaaa); font-size: 14px; }
 button { cursor: pointer; padding-inline: 18px; }
-button.primary { background: #6939b5; border-color: transparent; color: white; }
-button:enabled:hover { border-color: var(--purple); }
+button.primary { background: var(--action); border-color: transparent; color: white; }
+button:enabled:hover { border-color: var(--accent); }
 button:disabled { opacity: .55; cursor: default; }
 @media (max-width: 540px) {
   .fields { grid-template-columns: minmax(0, 1fr); gap: 10px; }

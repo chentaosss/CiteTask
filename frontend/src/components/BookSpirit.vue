@@ -90,17 +90,17 @@ onUnmounted(() => {
     <defs>
       <radialGradient id="fur" cx=".4" cy=".24" r=".8">
         <stop offset=".45" stop-color="#fffefa"/>
-        <stop offset=".71" stop-color="#faf8ff"/>
-        <stop offset=".9" stop-color="#e5dfff"/>
-        <stop offset="1" stop-color="#c1aff7"/>
+        <stop offset=".71" stop-color="#fff0c8"/>
+        <stop offset=".9" stop-color="#ffdc9c"/>
+        <stop offset="1" stop-color="#e4a65f"/>
       </radialGradient>
       <radialGradient id="paw" cx=".45" cy=".2" r=".86">
         <stop offset=".35" stop-color="white"/>
-        <stop offset=".8" stop-color="#efecff"/>
-        <stop offset="1" stop-color="#c6b6fc"/>
+        <stop offset=".8" stop-color="#ffdc9c"/>
+        <stop offset="1" stop-color="#e4a65f"/>
       </radialGradient>
       <linearGradient id="violet" x2=".25" y2="1">
-        <stop stop-color="#ad91ff"/><stop offset=".52" stop-color="#8863f6"/><stop offset="1" stop-color="#5837cd"/>
+        <stop stop-color="#85bda2"/><stop offset=".52" stop-color="#488b79"/><stop offset="1" stop-color="#1a5046"/>
       </linearGradient>
       <linearGradient id="gold" x2=".28" y2="1">
         <stop stop-color="#fff7ad"/><stop offset=".45" stop-color="#ffcf5a"/><stop offset="1" stop-color="#ff9641"/>
@@ -109,10 +109,10 @@ onUnmounted(() => {
         <stop stop-color="#f8a1be"/><stop offset="1" stop-color="#ffdfdf"/>
       </linearGradient>
       <radialGradient id="iris" cy=".95" r=".92">
-        <stop stop-color="#a58aff"/><stop offset=".48" stop-color="#5a3fbb"/><stop offset="1" stop-color="#231646"/>
+        <stop stop-color="#85bda2"/><stop offset=".48" stop-color="#296859"/><stop offset="1" stop-color="#183c35"/>
       </radialGradient>
       <linearGradient id="socket" x2="0" y2="1">
-        <stop stop-color="#c6b4f0"/><stop offset=".32" stop-color="#f8f6ff"/><stop offset="1" stop-color="#fff"/>
+        <stop stop-color="#a4c5ad"/><stop offset=".32" stop-color="#fff8e7"/><stop offset="1" stop-color="#fff"/>
       </linearGradient>
       <radialGradient id="page-light">
         <stop stop-color="#fff"/><stop offset=".4" stop-color="#fff5bb" stop-opacity=".9"/>
@@ -122,44 +122,44 @@ onUnmounted(() => {
         <stop stop-color="#ff99ad"/><stop offset="1" stop-color="#ffb7cb" stop-opacity="0"/>
       </radialGradient>
       <linearGradient id="paper">
-        <stop stop-color="#f6f1ff"/><stop offset=".1" stop-color="#fff"/>
-        <stop offset=".7" stop-color="#fff8ef"/><stop offset="1" stop-color="#c6b5fa"/>
+        <stop stop-color="#fff8e7"/><stop offset=".1" stop-color="#fff"/>
+        <stop offset=".7" stop-color="#fff8ef"/><stop offset="1" stop-color="#a4c5ad"/>
       </linearGradient>
       <linearGradient id="edge" x2=".15" y2="1">
-        <stop stop-color="#fff"/><stop offset="1" stop-color="#aca1f2"/>
+        <stop stop-color="#fff"/><stop offset="1" stop-color="#85bda2"/>
       </linearGradient>
-      <radialGradient id="shadow"><stop stop-color="#7052cd" stop-opacity=".32"/><stop offset="1" stop-color="#9176e9" stop-opacity="0"/></radialGradient>
+      <radialGradient id="shadow"><stop stop-color="#296859" stop-opacity=".32"/><stop offset="1" stop-color="#488b79" stop-opacity="0"/></radialGradient>
       <radialGradient id="aura"><stop stop-color="#fffdeb"/><stop offset=".63" stop-color="#fff" stop-opacity=".58"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
       <path id="glint" d="M0 -15 Q2 -2 12 0 Q2 2 0 15 Q-2 2 -12 0 Q-2 -2 0 -15"/>
       <path id="star" d="M-3 -13 Q0 -18 3 -13 L6 -7 L13 -6 Q18 -5 14 -1 L9 4 L10 11 Q11 16 6 14 L0 11 L-6 14 Q-11 16 -10 11 L-9 4 L-14 -1 Q-18 -5 -13 -6 L-6 -7Z" fill="url(#gold)" stroke="#fff4bc" stroke-width="1.6"/>
       <g id="book-half">
-        <path d="M300 421 Q197 380 110 377 Q101 377 107 387 L143 445 Q230 445 281 469 Q291 478 300 478Z" fill="#4830af"/>
-        <path d="M300 423 Q209 373 107 378 L148 435 Q233 434 284 461 Q292 468 300 468" fill="url(#violet)" stroke="#9575ff" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M300 422 Q244 380 126 379 L148 421 Q251 424 300 451Z" fill="url(#edge)" stroke="#b4a2f2" stroke-width="2"/>
+        <path d="M300 421 Q197 380 110 377 Q101 377 107 387 L143 445 Q230 445 281 469 Q291 478 300 478Z" fill="#1a5046"/>
+        <path d="M300 423 Q209 373 107 378 L148 435 Q233 434 284 461 Q292 468 300 468" fill="url(#violet)" stroke="#488b79" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M300 422 Q244 380 126 379 L148 421 Q251 424 300 451Z" fill="url(#edge)" stroke="#a4c5ad" stroke-width="2"/>
         <path d="M138 397 Q252 396 300 437 M145 410 Q252 409 300 445" fill="none" stroke="#fff" stroke-width="2"/>
-        <path d="M300 424 Q239 376 123 385 L102 359 Q225 342 300 399Z" fill="#f6f1ff" stroke="#ccc0fe" stroke-width="2"/>
+        <path d="M300 424 Q239 376 123 385 L102 359 Q225 342 300 399Z" fill="#fff8e7" stroke="#a4c5ad" stroke-width="2"/>
         <path d="M300 426 C263 390 199 371 121 370 L92 333 C163 320 248 331 300 392Z" fill="url(#paper)" stroke="#fff" stroke-width="2.5"/>
-        <path d="M135 343 Q197 339 250 368 M147 353 Q216 352 266 388 M180 363 Q226 367 247 380" stroke="#dbd3fa" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M135 343 Q197 339 250 368 M147 353 Q216 352 266 388 M180 363 Q226 367 247 380" stroke="#dbd5b7" stroke-width="4" fill="none" stroke-linecap="round"/>
       </g>
       <linearGradient id="turn-paper" x2=".3" y2="1">
-        <stop stop-color="#fffef8"/><stop offset=".48" stop-color="#fcfaff"/>
-        <stop offset=".84" stop-color="#d9cffb"/><stop offset="1" stop-color="#a38bdd"/>
+        <stop stop-color="#fffef8"/><stop offset=".48" stop-color="#fff8e7"/>
+        <stop offset=".84" stop-color="#dbd5b7"/><stop offset="1" stop-color="#85bda2"/>
       </linearGradient>
       <clipPath id="eye-window"><ellipse rx="20" ry="23"/></clipPath>
       <path id="heart" fill="#ff8cab" stroke="#fff" stroke-width="2"
         d="M0 14 C-30 -5 -10 -23 0 -10 C10 -23 30 -5 0 14Z"/>
       <g id="ear">
-        <path d="M207 198 Q184 140 199 106 Q205 94 221 100 Q252 112 269 148Z" fill="url(#fur)" stroke="#d5c9fb" stroke-width="2"/>
+        <path d="M207 198 Q184 140 199 106 Q205 94 221 100 Q252 112 269 148Z" fill="url(#fur)" stroke="#d59d61" stroke-width="2"/>
         <path d="M213 171 Q201 136 210 117 Q228 120 248 148Z" fill="url(#inner-ear)"/>
       </g>
       <g id="foot">
-        <ellipse rx="23" ry="19" fill="url(#paw)" stroke="#d8ccff" stroke-width="2"/>
+        <ellipse rx="23" ry="19" fill="url(#paw)" stroke="#d59d61" stroke-width="2"/>
         <ellipse cy="4" rx="10" ry="7" fill="#ffbfcc"/>
         <circle cx="-10" cy="-5" r="3" fill="#ffbfcc"/><circle cy="-9" r="3" fill="#ffbfcc"/><circle cx="10" cy="-5" r="3" fill="#ffbfcc"/>
       </g>
       <g id="hand">
-        <path d="M-21 14 Q-32 -10 -17 -20 Q-10 -28 -2 -24 Q6 -30 14 -23 Q27 -22 27 -4 Q28 22 7 27 Q-12 32 -21 14Z" fill="url(#paw)" stroke="#d9cefe" stroke-width="2"/>
-        <path d="M-4 -23 L-5 -16 M13 -22 L12 -16" fill="none" stroke="#dfd5fd" stroke-linecap="round" stroke-width="2.5"/>
+        <path d="M-21 14 Q-32 -10 -17 -20 Q-10 -28 -2 -24 Q6 -30 14 -23 Q27 -22 27 -4 Q28 22 7 27 Q-12 32 -21 14Z" fill="url(#paw)" stroke="#d59d61" stroke-width="2"/>
+        <path d="M-4 -23 L-5 -16 M13 -22 L12 -16" fill="none" stroke="#d59d61" stroke-linecap="round" stroke-width="2.5"/>
       </g>
     </defs>
 
@@ -172,9 +172,9 @@ onUnmounted(() => {
     </g>
     <g class="notes">
       <g transform="translate(148 263) rotate(-16) scale(.8)" class="trinket plane">
-        <path d="M-37 -7 L45 -21 L-8 7 L-13 24Z" fill="#a38dfb"/>
-        <path d="M-37 -7 L45 -21 L-19 2Z M-8 7 L45 -21 L15 28Z" fill="white" stroke="#e1d7ff" stroke-width="1.4" stroke-linejoin="round"/>
-        <path d="M-8 7 L2 16 L-13 24Z" fill="#8973e0"/>
+        <path d="M-37 -7 L45 -21 L-8 7 L-13 24Z" fill="#85bda2"/>
+        <path d="M-37 -7 L45 -21 L-19 2Z M-8 7 L45 -21 L15 28Z" fill="white" stroke="#dbd5b7" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M-8 7 L2 16 L-13 24Z" fill="#488b79"/>
       </g>
     </g>
     <g class="sparkles" fill="white">
@@ -182,8 +182,8 @@ onUnmounted(() => {
       <use href="#glint" x="531" y="211"/><use href="#glint" x="490" y="305" fill="#f7b949"/>
       <use href="#glint" x="195" y="312" fill="#ffbf49"/><use href="#glint" x="339" y="66"/>
       <use href="#glint" x="54" y="246"/><use href="#glint" x="495" y="423"/>
-      <circle cx="152" cy="220" r="4"/><circle cx="514" cy="279" r="4" fill="#ad8ef4"/>
-      <circle cx="128" cy="443" r="5" fill="#b5a4fe"/><circle cx="277" cy="87" r="4"/>
+      <circle cx="152" cy="220" r="4"/><circle cx="514" cy="279" r="4" fill="#85bda2"/>
+      <circle cx="128" cy="443" r="5" fill="#a4c5ad"/><circle cx="277" cy="87" r="4"/>
     </g>
 
     <g class="summon">
@@ -199,12 +199,12 @@ onUnmounted(() => {
       <g class="flight">
         <g class="bob">
           <g class="tail" fill="none" stroke-linecap="round">
-            <path d="M345 313 Q423 329 446 269 Q456 228 425 228" stroke="#c9b5fb" stroke-width="39"/>
+            <path d="M345 313 Q423 329 446 269 Q456 228 425 228" stroke="#a4c5ad" stroke-width="39"/>
             <path d="M345 310 Q423 326 446 266 Q456 225 425 225" stroke="url(#paw)" stroke-width="36"/>
             <path d="M441 278 Q461 227 426 225" stroke="url(#violet)" stroke-width="36"/>
-            <path d="M428 215 Q442 214 444 230" stroke="#c7aeff" stroke-width="6"/>
+            <path d="M428 215 Q442 214 444 230" stroke="#a4c5ad" stroke-width="6"/>
           </g>
-          <ellipse class="belly" cx="300" cy="280" rx="73" ry="64" fill="url(#fur)" stroke="#cec0ff" stroke-width="2"/>
+          <ellipse class="belly" cx="300" cy="280" rx="73" ry="64" fill="url(#fur)" stroke="#a4c5ad" stroke-width="2"/>
           <g class="foot"><use href="#foot" transform="translate(254 325) rotate(-24)"/></g>
           <g class="foot other"><use href="#foot" transform="translate(346 325) rotate(24)"/></g>
           <path d="M246 258 Q286 273 354 258 L346 286 Q302 307 253 284Z" fill="url(#violet)"/>
@@ -220,24 +220,24 @@ onUnmounted(() => {
               <ellipse cx="373" cy="237" rx="24" ry="15" fill="url(#blush)"/>
               <g class="blink">
                 <g v-for="x in [254, 346]" :key="x" class="eye" :transform="'translate(' + x + ' 214)'">
-                  <ellipse rx="20" ry="23" fill="url(#socket)" stroke="#c0aee7" stroke-width="1.8"/>
+                  <ellipse rx="20" ry="23" fill="url(#socket)" stroke="#a4c5ad" stroke-width="1.8"/>
                   <g clip-path="url(#eye-window)">
                     <g class="pupil">
                       <ellipse rx="16" ry="19.5" fill="url(#iris)"/>
-                      <ellipse cy="-3.5" rx="11.5" ry="14" fill="#241842"/>
+                      <ellipse cy="-3.5" rx="11.5" ry="14" fill="#183c35"/>
                       <ellipse cx="-5" cy="-8" rx="5.2" ry="6" fill="white"/>
                       <circle cx="6" cy="7" r="2.7" fill="#fff6ea"/>
-                      <path d="M-6 14 Q0 17 6 14" fill="none" stroke="#c4abff" stroke-linecap="round" stroke-width="2"/>
+                      <path d="M-6 14 Q0 17 6 14" fill="none" stroke="#a4c5ad" stroke-linecap="round" stroke-width="2"/>
                     </g>
                   </g>
-                  <path d="M-19 -7 C-13 -30 13 -30 19 -7" stroke="#47316f" stroke-width="3.3" fill="none" stroke-linecap="round"/>
+                  <path d="M-19 -7 C-13 -30 13 -30 19 -7" stroke="#1a5046" stroke-width="3.3" fill="none" stroke-linecap="round"/>
                 </g>
               </g>
               <path class="smiling-eyes" d="M238 218 Q254 193 270 218 M330 218 Q346 193 362 218"
-                stroke="#442768" stroke-width="5" stroke-linecap="round" fill="none"/>
-              <path d="M285 234 Q291 244 300 233 Q309 244 315 234" fill="none" stroke="#442768" stroke-width="4" stroke-linecap="round"/>
-              <path d="M295 226 Q300 224 305 226 Q307 228 300 232 Q293 228 295 226" fill="#774876"/>
-              <path d="M198 229 L216 232 M200 242 L218 240 M402 229 L384 232 M400 242 L382 240" stroke="#a68ed8" stroke-width="2.7" stroke-linecap="round"/>
+                stroke="#1a5046" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <path d="M285 234 Q291 244 300 233 Q309 244 315 234" fill="none" stroke="#1a5046" stroke-width="4" stroke-linecap="round"/>
+              <path d="M295 226 Q300 224 305 226 Q307 228 300 232 Q293 228 295 226" fill="#296859"/>
+              <path d="M198 229 L216 232 M200 242 L218 240 M402 229 L384 232 M400 242 L382 240" stroke="#85bda2" stroke-width="2.7" stroke-linecap="round"/>
             </g>
             <g v-if="happy" class="hearts">
               <g><use href="#heart" x="355" y="128"/></g>
@@ -264,7 +264,7 @@ onUnmounted(() => {
           </g>
         </g>
         <path d="M300 380 L300 446" stroke="white" stroke-width="4" stroke-linecap="round"/>
-        <g fill="url(#turn-paper)" stroke="#c6b5f9" stroke-width="2" stroke-linejoin="round">
+        <g fill="url(#turn-paper)" stroke="#a4c5ad" stroke-width="2" stroke-linejoin="round">
           <path v-for="i in 4" :key="i" class="turn" :style="{ '--page': i - 1 }"
             d="M300 392 C340 319 404 287 458 283 L436 327 C377 347 328 381 300 426 Z"/>
         </g>
@@ -279,16 +279,16 @@ onUnmounted(() => {
     <g class="satellites">
       <g class="satellite" transform="translate(82 174)">
         <g class="trinket" transform="rotate(-18)">
-          <rect x="-34" y="-43" width="72" height="88" rx="10" fill="#a68bfa" transform="rotate(10)"/>
+          <rect x="-34" y="-43" width="72" height="88" rx="10" fill="#85bda2" transform="rotate(10)"/>
           <rect x="-39" y="-48" width="72" height="88" rx="10" fill="url(#paw)" stroke="white" stroke-width="3"/>
-          <path d="M-23 -28 H15 M-23 -15 H4" fill="none" stroke="#b7acfa" stroke-width="5" stroke-linecap="round"/>
+          <path d="M-23 -28 H15 M-23 -15 H4" fill="none" stroke="#a4c5ad" stroke-width="5" stroke-linecap="round"/>
           <circle cx="18" cy="24" r="21" fill="#54cfbd" stroke="white" stroke-width="4"/>
           <path d="M9 24 L16 31 L28 17" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
         </g>
       </g>
       <g class="satellite" transform="translate(508 92)">
         <g class="trinket" transform="rotate(12)">
-          <path d="M-42 -1 C-42 -52 44 -52 44 -1 Q44 34 1 36 L-24 50 L-22 32 Q-42 22 -42 -1Z" fill="url(#violet)" stroke="#e8dcff" stroke-width="3"/>
+          <path d="M-42 -1 C-42 -52 44 -52 44 -1 Q44 34 1 36 L-24 50 L-22 32 Q-42 22 -42 -1Z" fill="url(#violet)" stroke="#dbd5b7" stroke-width="3"/>
           <path d="M-11 -11 C-10 -26 14 -25 13 -11 C12 -2 0 -4 0 5" fill="none" stroke="white" stroke-width="7" stroke-linecap="round"/>
           <circle cy="17" r="4" fill="white"/>
         </g>
@@ -310,7 +310,7 @@ onUnmounted(() => {
   width: 100%;
   max-width: 670px;
   margin-inline: auto;
-  color: #9980e4;
+  color: #488b79;
   pointer-events: none;
   overflow: visible;
 }
@@ -530,7 +530,7 @@ onUnmounted(() => {
   to { transform: scaleX(1); opacity: 1; }
 }
 @keyframes pulse-shadow { 50% { transform: scaleX(.9); opacity: .65; } }
-.trinket { transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 8px 8px #7252bc33); }
+.trinket { transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 8px 8px #29685933); }
 .sparkles > * { animation: shine 2.8s ease-in-out infinite alternate; }
 .sparkles > :nth-child(2n) { animation-delay: -1.4s; }
 .sparkles > :nth-child(3n) { animation-delay: -2.3s; }
@@ -555,7 +555,8 @@ onUnmounted(() => {
   78%, 84% { translate: 5px -4px; }
 }
 @keyframes shine { from { opacity: .2; } to { opacity: 1; } }
-@media (prefers-color-scheme: dark) { .glow { opacity: .24; } }
+.glow { opacity: .45; }
+:global([data-workspace=dark] .glow) { opacity: .16; }
 @media (max-width: 760px) {
   /* 窄屏上下紧邻标题和表单，收小图标并给表单上方留出间隙。 */
   .satellites, .orbit { translate: 0 -12px; }

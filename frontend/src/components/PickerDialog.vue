@@ -88,8 +88,8 @@ function cancel() {
 .source-picker button:disabled, .source-actions button:disabled, .task-detail button:disabled { opacity: .5; }
 :is(.source-picker,.source-actions,.task-detail) button:enabled { cursor: pointer; }
 :is(.source-picker,.source-actions,.task-detail) button:enabled:hover { border-color: var(--accent); }
-:is(.source-picker,.source-actions,.task-detail) button.primary { background: #6c36b8; color: white; border-color: transparent; }
-.source-picker :is(input[type=radio],input[type=checkbox]) { accent-color: #733cc1; width: 1rem; height: 1rem; margin: 4px 0; }
+:is(.source-picker,.source-actions,.task-detail) button.primary { background: var(--action); color: white; border-color: transparent; }
+.source-picker :is(input[type=radio],input[type=checkbox]) { accent-color: var(--action); width: 1rem; height: 1rem; margin: 4px 0; }
 .source-picker .choice {
     display: grid;
     grid-template-columns: auto minmax(0,1fr);
@@ -107,10 +107,7 @@ function cancel() {
 .source-picker .summary { margin-right: auto; font-size: .88rem; }
 .source-picker .muted { font-size: .87rem; color: var(--text); }
 .source-picker [role=alert], .task-detail [role=alert], .source-alert {
-    width: 100%; color: #a13032;
-}
-@media (prefers-color-scheme: dark) {
-    .source-picker [role=alert], .task-detail [role=alert], .source-alert { color: #ffaaaa; }
+    width: 100%; color: var(--danger);
 }
 @media (max-width: 540px) {
     .source-picker :is(header, footer, .picker-controls, .picker-scroll) { padding: 8px 12px; }

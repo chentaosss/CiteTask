@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useWorkspaceApi } from '../composables/useWorkspaceApi'
-import { onMounted, ref } from 'vue'
+import Glyph from './Glyph.vue'
+import { nextTick, onMounted, ref } from 'vue'
 import SourcePickerDialog from './SourcePickerDialog.vue'
 import { type Task, type TaskSource, type TaskDetail, apiMessage, getTaskDetail,
     createTaskWithSources, listTasks, removeTaskSource } from '../taskSources'
@@ -29,7 +30,7 @@ const tasks = ref<Task[]>([])
 const title = ref('')
 const dueDate = ref('')
 const page = ref(1)
-const pageSize = 2
+const pageSize = 8
 const total = ref(0)
 const loading = ref(false)
 const saving = ref(false)
@@ -37,6 +38,7 @@ const updatingTaskId = ref<number | null>(null)
 const errorMessage = ref('')
 
 const editingTaskId = ref<number | null>(null)
+const editInput = ref<HTMLInputElement>()
 const editTitle = ref('')
 const editDueDate = ref('')
 
@@ -346,6 +348,7 @@ function startEditing(task: Task) {
     editingTaskId.value = task.id
     editTitle.value = task.title
     editDueDate.value = task.due_date ?? ''
+    nextTick(() => editInput.value?.focus())
     errorMessage.value = ''
 }
 
@@ -393,7 +396,7 @@ onMounted(() => {
             <p>跟踪学习进度，随时回看任务关联的原文。</p>
         </header>
         <section class="progress" aria-labelledby="task-progress-heading">
-            <h3 id="task-progress-heading">任务进度</h3>
+            <h3 id="task-progress-heading"><Glyph name="tasks" :size="20" />任务进度</h3>
             <p v-if="statsError" role="alert">{{ statsError }}</p>
             <div v-else-if="stats">
                 <p aria-live="polite">
@@ -426,7 +429,7 @@ onMounted(() => {
             </p>
 
             <p>
-                <label for="task-due-date">截止日期(选填)</label>
+                <label for="task-due-date">截止日期（选填）</label>
 
                 <input
                     id="task-due-date"
@@ -450,19 +453,19 @@ onMounted(() => {
 
             <!-- 提交任务 -->
             <button type="submit" :disabled="saving || loading || !title || hasUnavailable">
-                {{ saving ? '正在保存...' : '新增任务' }}
+                <Glyph name="add" :size="18" />{{ saving ? '正在保存...' : '新增任务' }}
             </button>
         </form>
 
         <!-- 编辑任务表单 -->
-        <form class="task-form" v-if="editingTaskId !== null" @submit.prevent="saveTaskEdit">
+        <form class="task-form" v-if="editingTaskId !== null" @keydown.esc.prevent="!saving && cancelTaskEdit()" @submit.prevent="saveTaskEdit">
             <h3>编辑任务</h3>
             <p>
                 <label for="edit-title">编辑标题</label>
-                <input id="edit-title" v-model.trim="editTitle" required maxlength="200" :disabled="saving"/>
+                <input ref="editInput" id="edit-title" v-model.trim="editTitle" required maxlength="200" :disabled="saving"/>
             </p>
             <p>
-                <label for="edit-due-date">编辑截止日期(选填)</label>
+                <label for="edit-due-date">编辑截止日期（选填）</label>
                 <input id="edit-due-date" v-model="editDueDate" type="date" :disabled="saving"/>
             </p>
             <button type="submit" :disabled=" saving || loading || !editTitle">
@@ -488,34 +491,36 @@ onMounted(() => {
 
         <p v-if="errorMessage" role="alert">{{ errorMessage }}</p>
         <p v-if="loading" role="status">正在加载任务...</p>
-        <p v-else-if="!errorMessage && tasks.length === 0">暂无任务</p>
+        <div v-else-if="!errorMessage && tasks.length === 0" class="empty-state">
+            <Glyph name="tasks" :size="32" />
+            <strong>{{ activeFilter.q || activeFilter.completed ? '没有匹配的任务' : '暂无任务' }}</strong>
+            <button v-if="activeFilter.q || activeFilter.completed" @click="clearFilters">查看全部任务</button>
+            <button v-else @click="focusCreateTask">填写第一条任务</button>
+        </div>
 
         <ul v-if="tasks.length" class="task-list">
             <li v-for="task in tasks" :key="task.id" class="task-row">
-                <span>{{ task.title }}</span>
-                <span aria-live="polite" :class="{ done: task.completed }">
-                    {{ task.completed ? '已完成' : '未完成' }}
-                </span>
-                <span v-if="task.due_date">截止 {{ task.due_date }}</span>
-
-                <!-- 查看任务详情 -->
-                <button type="button" :disabled="loading || saving " @click="openTaskDetail(task.id)">
-                    查看详情
-                </button>
-
-                <button type="button" :disabled="loading || saving" @click="changeTaskStatus(task)">
-                    <span v-if="updatingTaskId === task.id">正在保存…</span>
-                    <span v-else>{{ task.completed ? '恢复未完成' : '标记完成' }}</span>
-                </button>
-
-                <button type="button" :disabled="loading || saving || editingTaskId !== null" @click="startEditing(task)">
-                    编辑
-                </button>
-
-                <button type="button" :disabled="loading || saving || editingTaskId === task.id" @click="deleteTask(task)">
-                    删除
-                </button>
-
+                <div class="task-info">
+                    <strong>{{ task.title }}</strong>
+                    <span aria-live="polite" :class="{ done: task.completed }">
+                        {{ task.completed ? '已完成' : '未完成' }}
+                    </span>
+                    <span v-if="task.due_date" class="due"><Glyph name="calendar" :size="14" />截止 {{ task.due_date }}</span>
+                </div>
+                <div class="row-actions">
+                    <button type="button" :disabled="loading || saving" @click="openTaskDetail(task.id)">查看详情</button>
+                    <button type="button" class="toggle" :disabled="loading || saving" @click="changeTaskStatus(task)">
+                        <Glyph :name="task.completed ? 'reply' : 'check'" :size="16" />
+                        <span v-if="updatingTaskId === task.id">正在保存…</span>
+                        <span v-else>{{ task.completed ? '恢复未完成' : '标记完成' }}</span>
+                    </button>
+                    <button type="button" :disabled="loading || saving || editingTaskId !== null" @click="startEditing(task)">
+                        <Glyph name="edit" :size="15" />编辑
+                    </button>
+                    <button type="button" :disabled="loading || saving || editingTaskId === task.id" @click="deleteTask(task)">
+                        <Glyph name="trash" :size="15" />删除
+                    </button>
+                </div>
             </li>
         </ul>
 
@@ -550,7 +555,7 @@ onMounted(() => {
             <!-- 任务详情加载成功 -->
             <template v-else>
                 <!-- 任务基本信息 -->
-                <strong>{{ taskDetail.title }}</strong>
+                <strong class="detail-name">{{ taskDetail.title }}</strong>
 
                 <p>
                     状态：{{ taskDetail.completed?'已完成' : '未完成' }}
@@ -601,44 +606,35 @@ onMounted(() => {
     display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
 }
 .progress {
-    background: color-mix(in srgb, var(--purple) 7%, var(--bg));
-    padding: 14px 18px; border-radius: 12px; color: var(--purple);
+    background: color-mix(in srgb, var(--accent) 7%, var(--bg));
+    padding: 14px 18px; border-radius: 12px; color: var(--accent);
 }
 .progress h3, .task-form h3 { margin: 0; font-size: 16px; }
 .progress > div { flex: 1 1 auto; }
 .progress p, .pages p { margin-right: auto; color: var(--text); }
-.progress progress { accent-color: #6939b5; min-width: 0; }
+.progress progress { accent-color: var(--action); min-width: 0; }
 .task-form { align-items: flex-end; margin-block: 20px; }
 .task-form h3 { width: 100%; }
 .task-form p { flex: 1 1 175px; min-width: 0; }
 .task-form p:first-of-type { flex-grow: 3; }
 .task-form [role=status] { order: 1; flex-basis: 100%; }
 .task-form input { display: block; width: 100%; margin-top: 4px; }
-.tasks > form :is(input, button, select), .task-row button, .pages button {
+.tasks > form :is(input, button, select), .pages button {
     font: inherit; background: var(--bg); color: var(--text-h); border: 1px solid var(--border);
     min-width: 0; padding: 7px 11px; border-radius: 8px; box-sizing: border-box;
 }
 .tasks button { cursor: pointer; }
 .tasks button:disabled { cursor: default; opacity: .55; }
-.tasks button:enabled:hover { border-color: var(--purple); }
-.tasks .task-form button[type=submit] { background: #6939b5; color: white; }
+.tasks button:enabled:hover { border-color: var(--accent); }
+.tasks .task-form button[type=submit] { background: var(--action); color: white; }
 .filters { padding-top: 18px; border-top: 1px solid var(--border); margin-bottom: 14px; }
 .filters input { flex: 1; }
-.task-row > span:first-child { color: var(--text-h); font-size: 16px; font-weight: 600; flex: 1 1 140px; }
-.task-row > span[aria-live] { color: var(--purple); }
-.task-row > span.done { color: light-dark(#127257, #77d6b8); }
 .pages { gap: 6px; }
 .tasks > [role=alert] { color: light-dark(#a13032, #ffaaaa); }
 @media (max-width: 660px) {
     .filters { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; }
     .filters button[type=submit] { grid-column: 3; grid-row: 1; }
     .progress p, .pages p { flex-basis: 100%; }
-    .task-list .task-row { display: grid; grid-template-columns: 1.4fr 1.6fr 1fr 1fr; gap: 6px; }
-    .task-row > span:first-child { grid-column: 1 / -1; }
-    .task-row > span[aria-live] { grid-column: span 2; }
-    .task-row > span:nth-child(3) { grid-column: span 2; }
-    .task-row button:first-of-type { grid-column: 1; }
-    .task-row button { padding: 7px 2px; }
     .task-form p { flex-basis: 100%; }
 }
 .source-actions h4 { margin: 0 auto 0 0; }
@@ -655,8 +651,7 @@ onMounted(() => {
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    padding-block: 14px;
-    border-bottom: 1px solid var(--border);
+    justify-content: space-between;
     overflow-wrap: anywhere;
 }
 
@@ -701,5 +696,30 @@ onMounted(() => {
 .task-detail li {
     border-top: 1px solid var(--border);
     padding-block: 10px;
+}
+
+.progress h3, .task-info, .due, .row-actions { display: flex; align-items: center; gap: 8px; }
+.task-info { display: grid; grid-template-columns: auto 1fr; gap: 5px 10px; min-width: 0; flex: 1 1 210px; }
+.task-info strong { grid-column: 1 / -1; font-size: 16px; }
+.task-info [aria-live] { color: var(--gold); background: var(--highlight); padding: 1px 7px; border-radius: 6px; font-size: 12px; }
+.task-info .done { color: var(--accent); background: var(--accent-bg); }
+.task-info:has(.done) strong { color: var(--muted); text-decoration: line-through; }
+.due { color: var(--muted); font-size: 13px; gap: 5px; }
+.row-actions { flex-wrap: wrap; }
+.task-detail .detail-name { display: block; font-size: 21px; margin-bottom: 10px; }
+.task-detail > p:not([role=alert]) { font-size: 14px; color: var(--text); }
+.task-detail .source-actions { margin-block: 18px 10px; }
+.task-detail li { border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-top: 10px; }
+.task-detail li strong { color: var(--accent); }
+.task-detail .source-preview { margin-top: 6px; line-height: 1.8; }
+.task-detail li .source-actions { margin-block: 10px 0; }
+.task-detail li button:last-child { margin-left: auto; color: var(--danger); border-color: transparent; }
+.empty-state button { background: transparent; font: inherit; color: var(--accent); border: none; padding: 8px; }
+@media(max-width: 620px) {
+    .task-form button[type=submit] { flex: 1; }
+    .row-actions { gap: 3px; width: 100%; }
+    .task-info { flex-basis: 100%; }
+    .row-actions button { flex: 1 0 auto; }
+    .task-row .row-actions svg { display: none; }
 }
 </style>

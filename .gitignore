@@ -26,6 +26,10 @@ dist/
 *.log
 !docs/**/*.log
 
+# Local replays from the documented evaluation commands
+/docs/round[6-8]/recheck/
+/docs/round1[12]-replay-????????-??????/
+
 # Keep original student cover sheets out of the public project.
 /选题设计文档/*.pdf
 /docs/选题设计原始提交.pdf

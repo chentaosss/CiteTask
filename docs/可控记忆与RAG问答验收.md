@@ -22,7 +22,7 @@
 
 **详细说明的例子**　问“中期检查的进度摘要要写多少字？”，结论给出 300～500 字，展开的《中期检查通知》第 5 段还说明需写明已完成功能和遗留问题。这里使用现有引用中的上下文补充说明，避免模型为增加篇幅编造条件。
 
-历史截图 · [桌面待办](figures/memory-qa/tasks.png) · [窄屏结论与出处](figures/memory-qa/conclusion.png) · [窄屏中期检查示例](figures/memory-qa/detail.png)
+历史截图 · [桌面待办](acceptance/memory-qa-tasks.png) · [窄屏结论与出处](figures/memory-qa/conclusion.png) · [窄屏中期检查示例](figures/memory-qa/detail.png)
 
 ## 2. 读取与应用分开处理
 
